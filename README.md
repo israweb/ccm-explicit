@@ -108,7 +108,7 @@ Rows are run in parallel and resumably with `tools/rerun_one.sh tools/full.tsv <
 
 ## Known limitations
 
-* All rows of `tools/full.tsv` were executed (round-2 re-run, `certificates/RERUN_REPORT.md`); the commands that had been reconstructed (`~` marks) were corrected there. Partial: `r12_const_M` reproduces the 12 stored lines (n=4, rho=0.5, 0.6, 0.75) but the script's extra case rho=1.0 was not finished; `wkb_B` is a long row (see the report). Not re-run: exploratory logs (below).
+* All rows of `tools/full.tsv` were executed (round-2 re-run, `certificates/RERUN_REPORT.md`); the commands that had been reconstructed (`~` marks) were corrected there. Partial: `r12_const_M` reproduces the 12 stored lines (n=4, rho=0.5, 0.6, 0.75) but the script's extra case rho=1.0 was not finished; `wkb_B` passed (6214 s). Not re-run: exploratory logs (below).
 * Some stored logs are exploratory (earlier script versions, `finite/nsub_a.log`, `sig34.log`, `z1_recheck.log`, `fl34/grid*`, `weil/sub5_*`) and have no re-run row.
 * The comparison is textual: it detects changed output, it does not re-prove anything. The correctness of Arb/`python-flint` is assumed (as in the paper).
 * No Lean/formal verification is included.
