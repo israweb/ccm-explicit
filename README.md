@@ -32,17 +32,17 @@ Other versions of `python-flint` may change printed radii (ball arithmetic is ve
 
 ```
 make env      # pip install -r requirements.txt
-make quick    # about 1-2 minutes on one core: 22 representative checks against the stored logs
+make quick    # about 1-2 minutes on one core: 24 representative checks against the stored logs
 make full     # everything in tools/full.tsv; about 12 CPU hours (see certificates/RERUN_REPORT.md)
 make paper    # latexmk -> paper/main.pdf
 make clean    # remove build/ and LaTeX intermediates
 ```
 
-`tools/runcheck.py <manifest> [ids...]` runs the lines of a manifest (optionally only the given ids) and prints `PASS/FAIL/WARN`, the runtime and the comparison mode. Comparison is on normalised text (timings, `real/user/sys` footers removed). Modes: `exact` (identical), `subset` (every output line occurs in the stored log), `contains` (given substrings occur), `golden` (summary tables regenerated from stored pickles equal the stored reference), `nsubrig`/`nsublog` (per-`lambda^2` verdict `N = N_sub`, "all eigenvalues real, positive and simple: True", equal to the stored table or log). `RC_TIMEOUT=<seconds>` limits each command. In `full.tsv`, lines starting with `~` are best-effort: the command was reconstructed from script usage lines and log headers and a failure is reported as `WARN`, not as an error.
+`tools/runcheck.py <manifest> [ids...]` runs the lines of a manifest (optionally only the given ids) and prints `PASS/FAIL/WARN`, the runtime and the comparison mode. Comparison is on normalised text (timings, `real/user/sys` footers removed). Modes: `exact` (identical), `subset` (every output line occurs in the stored log), `contains` (given substrings occur), `golden` (summary tables regenerated from stored pickles equal the stored reference), `nsubrig`/`nsublog` (per-`lambda^2` verdict `N = N_sub`, "all eigenvalues real, positive and simple: True", equal to the stored table or log). `RC_TIMEOUT=<seconds>` limits each command.
 
 ## What `make quick` checks
 
-Quick rows were re-run in the round-2 revision (24 rows, see `certificates/RERUN_REPORT.md`; `make quick` last measured 2026-11-27: 21 of 21 PASS, 82 s, before `hlam` was added).
+`make quick` (24 rows) last measured 2026-11-29: 24 of 24 PASS, 209 s. All 147 rows of `full.tsv` were re-run and match the stored logs (`certificates/RERUN_REPORT.md`).
 
 | id | claim | stored log |
 |---|---|---|
@@ -60,9 +60,11 @@ Quick rows were re-run in the round-2 revision (24 rows, see `certificates/RERUN
 | `dhcount` | Sec. 8: 63 real zeros, 95 critical-line zeros | `data/dh_*.json` |
 | `covsum`, `r12sum`, `pt2sum` | summary tables of the cover-zone runs, regenerated from the stored pickles | `certificates/{cov,r12,pt2}/*_summary.golden` |
 | `remK` | Thm 3.7: `K(c)`, `K_R(c)` on `[20,40)`, `>=40`, `>=240` (87/75/53.71; 160/137/95.67) | `certificates/rou/rev_KB_arb.log` (analytic range `[100,oo)`: `A_4 = 2728.2`, `K(100) <= 59.486131`, `K_R(100) <= 106.635054`) |
-| `trEstar` | Thm 7.15: `E* <= 0.031280`; Tab. 5 (`A=B <= 5.93e-10` at `lambda^2=1040`) | `certificates/tr/tr_cert.log` |
+| `trEstar` | Thm 7.17: `E* <= 0.031280`; Tab. 5 (`A=B <= 5.93e-10` at `lambda^2=1040`) | `certificates/tr/tr_cert.log` |
 | `trEF` | Rem. 6.7: `E_F <= 0.0163` | `certificates/tr/tr_cert_F.log` |
 | `partV` | Thm 7.8 / Rem. 7.9: closed forms for the partner vertical margin | `certificates/rou/rev_partner_V.log` |
+| `pdGen` | Prop. 7.15 / 7.16: (P_d) for every prime `d = 3 mod 4`, `lambda_1(d)^2 = 10(ln d+20)^2` | `certificates/pd/pd_general.log` |
+| `trK_tail` | Thm 7.17 for all `t >= 0` (Step T of App. C.7), (H_delta) for `d=7` | `certificates/trK/trK_tail.log` |
 
 ## Paper claim, script, log
 
@@ -85,7 +87,9 @@ Numbers are those of `paper/main.pdf`. "Full id" refers to `tools/full.tsv` (a s
 | Lemma 5.2, Thm 5.4 (explicit Rouche), Tab. 1, 2, 3, 10; App. A(A6) | `rou/` (box assembly `rou_assemble.py`; closed forms `V(lambda)` and `eps_Pi` of Thm 5.4(1),(4): `rev_rou_box.py`; step function `delta(lambda)` of Thm 5.4(3), Tab. 1 and `ln delta <= -0.215 lambda^2/ln lambda^2`: `rev_rou_delta.py`; pole part below `lambda^2=100`: `rev_rou_lowK.py`), `sew/` (range `45.6 <= lambda^2 < 100`: `sew_zassemble.py`, `sew_zrefine.py`), `cov/` | `rou/*` (incl. `rev_rou_box_31.8_1.5.log`, `rev_rou_delta.log`, `rev_rou_lowK.log`, `rev_rou_*.pkl`), `sew/*` (`sew_zrefine.log`: box `[45.6,46.62]`, vertical margin `0.2047`, i.e. the paper's `0.204`) | quick `rouCartan`; full `rou_assemble`, `sew_*`, `rou_passemble` |
 | Thm 7.3, 7.5, 7.6, 7.8, Lemma 7.7, Rem. 7.9 (partner operator) | `pg3/`, `pt1/`, `pt2/`, `rou/rou_partner.py`, `rou/rou_passemble.py`, `rou/rev_partner_V.py`, `sew/sew_partner.py` | `pg3/`, `pt1/`, `pt2/`, `sew/sew_passemble.log`, `rou/rou_passemble.log`, `rou/rev_partner_V.log` | quick `pg3const`, `pg3gap`, `pt1G`, `pt1K`, `pt2sum`, `partV`; full `pg3_*`, `pt1_*`, `pt2_*`, `pt2A1` |
 | Thm 6.1 (trace formula), Tab. 12 (truncated traces `lambda^2=13`) | `trace/trace1.py`, `trace2.py`, `trace/flam*.py` | `trace/trace1_run.log`, `trace2_run.log` | quick `trace1` |
-| Thm 7.14, 7.15 (difference of traces; `E* <= 0.031280`), Tab. 5 (`A=B`, certified), Rem. 6.7 (`E_F <= 0.0163`), App. C (certification of the trace constants; tail parts for `d=3,23,10^6+3`; `delta_chi` for general `d`) | `tr/tr_cert.py` (run as `python3 tr_cert.py 0.03128`), `tr/tr_cert2.py`, `tr/tr_cert_F.py`, `tr/tr_cert_d.py`, `tr/tr_cert_delta.py`, `tr/tr_lib.py` (ball arithmetic) | `tr/tr_cert.log`, `tr_cert2.log`, `tr_cert_F.log`, `tr_cert_d.log`, `tr_cert_delta.log` | quick `trEstar`, `trEF` |
+| Thm 7.14, 7.17 (difference of traces; `E* <= 0.031280`), Tab. 5 (`A=B`, certified), Rem. 6.7 (`E_F <= 0.0163`), App. C (certification of the trace constants; tail parts for `d=3,23,10^6+3`; `delta_chi` for general `d`) | `tr/tr_cert.py` (run as `python3 tr_cert.py 0.03128`), `tr/tr_cert2.py`, `tr/tr_cert_F.py`, `tr/tr_cert_d.py`, `tr/tr_cert_delta.py`, `tr/tr_lib.py` (ball arithmetic) | `tr/tr_cert.log`, `tr_cert2.log`, `tr_cert_F.log`, `tr_cert_d.log`, `tr_cert_delta.log` | quick `trEstar`, `trEF` |
+| Prop. 7.15, 7.16 ((P_d) for every prime `d = 3 mod 4`) | `pd/pd_general.py` | `pd/pd_general.log` | full and quick `pdGen` |
+| Thm 7.17 for all `t >= 0`, (H_delta) for `d=7` (Step T of App. C.7) | `trK/trK_tail.py` | `trK/trK_tail.log` | full and quick `trK_tail` |
 | Tab. 13 (`d=7` check of `R_1`), earlier floating-point trace constants | `tr/tr_constants*.py`, `tr/tr_zero_side.py`, `tr/tr_operator.py`, `pt/` (floating point, not part of the certificates) | `tr/tr_constants*.log`, `tr/tr_zero_side_*.log`, `pt/pt_check_res.json` | quick `trReal7`; full `tr_constants*` |
 | Sec. 8 (Davenport-Heilbronn test) | `dh/` | `dh/dh_check.md`, `data/dh_*.json` | quick `dhcount` |
 | Partner `d=7` numerics (zeros of `F_lambda` at `lambda^2=13,30,65`, argument-principle counts); perturbation-series checks | `p7/`, `pert/` | `p7/*`, `pert/*`, `data/p7_Fzeros_*.json` | not re-run |
