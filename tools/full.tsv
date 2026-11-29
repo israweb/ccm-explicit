@@ -1,5 +1,5 @@
 # id	claim	est_s	mode	stored/expected	command
-# Superset of quick.tsv. Lines starting with ~ are best-effort: commands reconstructed from the script usage lines and the log headers, NOT re-executed end-to-end (see README).
+# Superset of quick.tsv. All rows were re-run in round 2 (certificates/RERUN_REPORT.md); the earlier ~ (best-effort) marks are gone.
 trace1	Sec.6 trace functional vs zeta zeros (operator trace check)	15	exact	trace1_run.log	python3 trace1.py
 fin13	App.A Prop. finite sections, control lam^2=13 (N=60, 51/51)	10	exact	recheck_13.log	NSUB=1 BRIEF=1 python3 cert2_recheck.py 13
 finrig	App.A Prop. finite sections, lam^2=3..16: real, positive, simple	60	nsubrig	nsub_rig.log	NSUB=1 BRIEF=1 python3 cert2_v6.py 3 4 5 6 7 8 9 10 11 12 13 14 15 16
@@ -19,7 +19,7 @@ r12sum	R1/R2 summary table (from stored r12_run pickles)	2	golden	r12_summary.go
 pt2sum	Partner (pt2) summary table	2	golden	pt2_summary.golden	python3 pt2_summary.py
 chi_bound	Thm chi: rigorous Kato-Temple constants	6	exact	chi_bound.log	python3 chi_bound.py
 l4_thmB	Lambda^4 Thm B assembly	1	exact	l4_thmB.log	python3 l4_thmB.py
-~g2_Mstar	Outer zone (G2): M* (grid parameters of the stored log: 64x128 cells, N=96x224)	120	exact	g2_Mstar.log	python3 g2_Mstar.py 64 96 224
+g2_Mstar	Outer zone (G2): M* (grid parameters of the stored log: 64x128 cells, N=96x224)	120	exact	g2_Mstar.log	python3 g2_Mstar.py 64 96 224
 g2_amp	Outer zone (G2): amplitudes A_1..A_3 (J=3 as in the stored log; J=4 exhausts 7 GB)	?	exact	g2_amp.log	python3 g2_amp.py 3
 g2_ampbound	Outer zone (G2): amplitude bound	4	exact	g2_ampbound.log	python3 g2_ampbound.py
 g2_junction	Outer zone (G2): junction	>45	exact	g2_junction.log	python3 g2_junction.py
@@ -32,7 +32,7 @@ g3_quasi	Compact zone: quasimodes	6	exact	g3_quasi.log	python3 g3_quasi.py
 j0_cmp	Liouville-Green constants: comparison	1	exact	j0_cmp.log	python3 j0_cmp.py
 j0_g3	Liouville-Green / G3 constants (j0)	21	exact	j0_g3.log	python3 j0_g3.py
 j0_kd	Liouville-Green: Kato-Davis constants	19	exact	j0_kd.log	python3 j0_kd.py
-~j0_lam	Liouville-Green: lambda(t) majorants	>45	exact	j0_lam.log	python3 j0_lam.py 200 144
+j0_lam	Liouville-Green: lambda(t) majorants	>45	exact	j0_lam.log	python3 j0_lam.py 200 144
 j0_symb	Liouville-Green: symbolic check of formulas	1	exact	j0_symb.log	python3 j0_symb.py
 mid_Mbound	Middle zone: M bound	41	exact	mid_Mbound.log	python3 mid_Mbound.py
 mid_formal	Middle zone: formal WKB coefficients	1	exact	mid_formal.log	python3 mid_formal.py
@@ -60,15 +60,15 @@ thm_Fquad	Thm A: quadrature for F	37	exact	thm_Fquad.log	python3 thm_Fquad.py
 thm_Rgrowth	Thm A: growth of R	1	exact	thm_Rgrowth.log	python3 thm_Rgrowth.py
 thm_WR	Thm A: W and R numerics	22	exact	thm_WR.log	python3 thm_WR.py
 thm_check0	Thm A: sanity check	22	exact	thm_check0.log	python3 thm_check0.py
-~thm_ghat	Thm A: ghat	>45	exact	thm_ghat.log	python3 thm_ghat.py 5 8 13
+thm_ghat	Thm A: ghat	>45	exact	thm_ghat.log	python3 thm_ghat.py 5 8 13
 thm_hurwitz	Thm A: Hurwitz argument	15	exact	thm_hurwitz.log	python3 thm_hurwitz.py
 thm_jump	Thm A: jump relation	22	exact	thm_jump.log	python3 thm_jump.py
 thm_limit	Thm A: limit lambda->infty	3	exact	thm_limit.log	python3 thm_limit.py
 thm_poisson	Lemma Poisson identity numerics	27	exact	thm_poisson.log	python3 thm_poisson.py
 thm_poisson2	Lemma Poisson identity numerics (2)	60	superset	thm_poisson2.log	python3 thm_poisson2.py
-~thm_quasi	Thm A: quasimodes	>45	exact	thm_quasi.log	python3 thm_quasi.py 3 5 8
-~tr_constants	Sec.7 trace constants	>45	exact	tr_constants.log	python3 tr_constants.py
-~tr_constants2	Sec.7 trace constants (2)	>45	exact	tr_constants2.log	python3 tr_constants2.py
+thm_quasi	Thm A: quasimodes	>45	exact	thm_quasi.log	python3 thm_quasi.py 3 5 8
+tr_constants	Sec.7 trace constants	>45	exact	tr_constants.log	python3 tr_constants.py
+tr_constants2	Sec.7 trace constants (2)	>45	exact	tr_constants2.log	python3 tr_constants2.py
 tr_constants3	Sec.6/7 trace constants (3)	43	exact	tr_constants3.log	python3 tr_constants3.py
 tr_realzero7	tr_realzero7	1	exact	tr_realzero7.log	python3 tr_realzero7.py
 l34c	Lemma 3.4 numerics (Slepian bounds, lam^2=7,10,13,20)	126	exact	l34_c.log	python3 l34_c.py 7 10 13 20
@@ -76,7 +76,7 @@ weil7	App.A Prop. truncated Weil form lam^2=7	5	exact	cert_w_log_7.log	python3 c
 weil10	App.A Prop. truncated Weil form lam^2=10	20	exact	cert_w_log_10.log	python3 cert_w_run.py 10 700 46,70,100,150
 weil13	App.A Prop. truncated Weil form lam^2=13	173	exact	cert_w_log_13.log	python3 cert_w_run.py 13 700 40,66,100,150,200,300
 weil20	App.A Prop. truncated Weil form lam^2=20	348	exact	cert_w_log_20.log	python3 cert_w_run.py 20 1000 119,180,260
-~finrig17	App.A Prop. finite sections, lam^2=17..30	1500	nsubrig	nsub_rig.log	NSUB=1 BRIEF=1 python3 cert2_v6.py 17 18 19 20 21 22 23 24 25 26 27 28 29 30
+finrig17	App.A Prop. finite sections, lam^2=17..30	1500	nsubrig	nsub_rig.log	NSUB=1 BRIEF=1 python3 cert2_v6.py 17 18 19 20 21 22 23 24 25 26 27 28 29 30
 fin31_33	App.A Prop. finite sections, lam^2=31..33 (N=N_sub)	300-900	nsublog	nsub_rig_31_33.log	MEXTRA=230 NSUB=1 BRIEF=1 python3 cert2_v6.py 31 32 33
 fin34_37	App.A Prop. finite sections, lam^2=34..37 (N=N_sub)	300-900	nsublog	nsub_rig_34_37.log	MEXTRA=230 NSUB=1 BRIEF=1 python3 cert2_v6.py 34 35 36 37
 fin38_41	App.A Prop. finite sections, lam^2=38..41 (N=N_sub)	300-900	nsublog	nsub_rig_38_41.log	MEXTRA=260 NSUB=1 BRIEF=1 python3 cert2_v6.py 38 39 40 41

@@ -42,7 +42,7 @@ make clean    # remove build/ and LaTeX intermediates
 
 ## What `make quick` checks
 
-Quick rows were re-run in the round-2 revision (22 rows, see `certificates/RERUN_REPORT.md`; `make quick` last measured 2026-11-27: 21 of 21 PASS, 82 s, before `hlam` was added).
+Quick rows were re-run in the round-2 revision (24 rows, see `certificates/RERUN_REPORT.md`; `make quick` last measured 2026-11-27: 21 of 21 PASS, 82 s, before `hlam` was added).
 
 | id | claim | stored log |
 |---|---|---|
@@ -96,7 +96,7 @@ This table was assembled from the script and log names, the labels in the paper 
 
 ## Runtime and re-run status
 
-All rows of `tools/full.tsv` (145 after this revision) were re-run and compared to the stored logs on a 2-core, 7 GB machine; per-row runtimes, comparison results and explanations of every deviation are in `certificates/RERUN_REPORT.md` (regenerate with `tools/mkreport.sh` from `build_rows/`). Rough orders of magnitude (single job): `make quick` 1-2 min; Prop. A.1 rows `fin*` 3-30 min each (`lambda^2=62,63`: about 12 min alone, 30 min under load), the cover-zone runs `covA0`, `covA4` 1.5 h each (the stored logs are prefixes of the fresh output, see the report), `g2_outer_bound` 1.9 h, `j0_lam` 30 min, `r12_run_*`, `pt1_outer_*`, `pt2A*` 10-20 min, `rou_outer_A` about 1 min.
+All rows of `tools/full.tsv` (147 after this revision) were re-run and compared to the stored logs on a 2-core, 7 GB machine; per-row runtimes, comparison results and explanations of every deviation are in `certificates/RERUN_REPORT.md` (regenerate with `tools/mkreport.sh` from `build_rows/`). Rough orders of magnitude (single job): `make quick` 1-2 min; Prop. A.1 rows `fin*` 3-30 min each (`lambda^2=62,63`: about 12 min alone, 30 min under load), the cover-zone runs `covA0`, `covA4` 1.5 h each (the stored logs are prefixes of the fresh output, see the report), `g2_outer_bound` 1.9 h, `j0_lam` 30 min, `r12_run_*`, `pt1_outer_*`, `pt2A*` 10-20 min, `rou_outer_A` about 1 min.
 
 Rows are run in parallel and resumably with `tools/rerun_one.sh tools/full.tsv <id>` (private copy of `build/` per row, result in `build_rows/<id>.res`, skipped if present); `tools/recheck.py` re-evaluates a stored output after a comparison mode was corrected.
 
@@ -104,7 +104,7 @@ Rows are run in parallel and resumably with `tools/rerun_one.sh tools/full.tsv <
 
 ## Known limitations
 
-* All rows of `tools/full.tsv` were executed (round-2 re-run, `certificates/RERUN_REPORT.md`); the commands that had been reconstructed (`~` marks) were corrected there. Items that are not re-run: exploratory logs (below) and the unfinished `r12_const.py M` for both `n` together (the stored log holds `n=4` only; the row runs `M 4`).
+* All rows of `tools/full.tsv` were executed (round-2 re-run, `certificates/RERUN_REPORT.md`); the commands that had been reconstructed (`~` marks) were corrected there. Partial: `r12_const_M` reproduces the 12 stored lines (n=4, rho=0.5, 0.6, 0.75) but the script's extra case rho=1.0 was not finished; `wkb_B` is a long row (see the report). Not re-run: exploratory logs (below).
 * Some stored logs are exploratory (earlier script versions, `finite/nsub_a.log`, `sig34.log`, `z1_recheck.log`, `fl34/grid*`, `weil/sub5_*`) and have no re-run row.
 * The comparison is textual: it detects changed output, it does not re-prove anything. The correctness of Arb/`python-flint` is assumed (as in the paper).
 * No Lean/formal verification is included.

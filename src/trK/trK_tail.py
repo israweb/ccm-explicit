@@ -18,20 +18,40 @@ e7 = arb('146.02'); tiny = arb('1e-13')
 t0 = arb(60); y0 = t0 + LN7 + 4; lam20 = y0*(t0/2).exp(); u0 = lam20.log()
 P("trK_tail.py: Theorem K, displacement term for all t >= 60")
 P(f"t = 60: y = {y0.str(8)}, lam^2 = {lam20.str(8)}, u0 = ln lam^2 = {u0.str(8)}")
-chk("u0 >= 34.18", u0 > arb('34.18'))
+chk("u0 >= 34.188", u0 > arb('34.188'))
 # ---- 1. delta_chi(lambda,7) closed form:  ln(7(c+14)/2pi) = ln(7 lam^2 + 49/pi) <= u + ln7 + 1e-13
 P("1. closed form of prop:Pd for d = 7")
 chk("49/pi / (7 lam^2) <= 1e-13 at t = 60 (and it decreases)", (49/PI)/(7*lam20) < tiny)
 K1 = kap0 + betaM*(LN7 + tiny) + mu                                 # Lambda_7 + mu <= betaM u + K1
 P(f"   Lambda_7 + mu <= beta_M u + K1, beta_M = {betaM.str(8)}, K1 = {K1.str(8)}")
 chk("Lambda_7 + mu <= 8.54 u for u >= u0 (beta_M + K1/u0 <= 8.54)", betaM + K1/u0 < arb('8.54'))
-# N = lam^2 + e_7 - 6 Lambda - 7 mu >= e^u - 6 betaM u - (6 kap0 + 6 betaM (ln7 + 1e-13) + 7 mu) >= (1 - 1e-12) e^u :
+# N = lam^2 + e_7 - 6 Lambda - 7 mu >= e^u - 6 betaM u - (6 kap0 + 6 betaM (ln7 + 1e-13) + 7 mu) >= (1 - 1e-10) e^u :
 K2 = 6*kap0 + 6*betaM*(LN7 + tiny) + 7*mu
 chk("N >= (1-1e-10) e^u for u >= u0: 1e-10 e^u0 >= 6 beta_M u0 + K2 (and d/du: 1e-10 e^u >= 6 beta_M)", arb('1e-10')*lam20 >= 6*betaM*u0 + K2 and arb('1e-10')*lam20 >= 6*betaM)
-# ln delta_chi <= ln2 - (1-1e-10) e^u/(8.54 u) <= -0.1 e^u/u   iff  ((1-1e-12)/8.54 - 0.1) e^u/u >= ln 2 (increasing in u)
+# ln delta_chi <= ln2 - (1-1e-10) e^u/(8.54 u) <= -0.1 e^u/u   iff  ((1-1e-10)/8.54 - 0.1) e^u/u >= ln 2 (increasing in u)
 q = (1 - arb('1e-10'))/arb('8.54') - arb('0.1')
 chk("ln delta_chi(lambda(t),7) <= -0.1 e^u/u for u >= u0", q*lam20/u0 >= arb(2).log())
 chk("ln delta(lambda(t)) <= -0.215 e^u/u <= -0.1 e^u/u (thm:R(3), lam^2 >= 1000)", lam20 > 1000)
+# ---- 1b. the closed form of thm:R(3) for c >= 1e12 (proof of thm:R(3)): r1 = 2, rho2 = 9.51, k = 7, r = 3/2,
+#  input ln M <= 9.01 ln c - 12.95 (third majorant, c >= 1e12); u = ln lam^2 >= ub := ln(1e12/2pi), ln c = u + ln 2pi
+P("1b. thm:R(3) closed form for c >= 1e12 (input: ln M <= 9.01 ln c - 12.95)")
+ub = (arb(10)**12/(2*PI)).log(); L2P = (2*PI).log()
+lnm10 = (PI**2/15).log() + arb(101).log()/2
+chk("u >= 25.79 for c >= 1e12", ub > arb('25.79'))
+chk("ln m(10) = ln(pi^2/15) + ln(101)/2 >= 1.888", lnm10 > arb('1.888'))
+chk("ln(rho2/(r+r1)) = ln(9.51/3.5) >= 0.9995", (arb('9.51')/arb('3.5')).log() > arb('0.9995'))
+# nbar <= (9.01 (u + ln 2pi) - 12.95 - 1.888)/0.9995 <= 9.015 u + 1.72 <= 9.082 u   (linear in u; check slope, intercept, and at ub)
+nbar_up = lambda u: (arb('9.01')*(u + L2P) - arb('12.95') - arb('1.888'))/arb('0.9995')
+chk("nbar <= 9.015 u + 1.72 for u >= 25.79 (true at ub; slope 9.01/0.9995 <= 9.015)", nbar_up(ub) < arb('9.015')*ub + arb('1.72') and arb('9.01')/arb('0.9995') < arb('9.015'))
+chk("9.015 u + 1.72 <= 9.082 u for u >= 25.79", arb('0.067')*arb('25.79') > arb('1.72'))
+# -N >= pi Theta(1/2) e^u - 2u - 1.5 - ln(c+1) - 6 ln M + 7 ln m(10) >= 2.15 e^u ; ln(c+1) <= u + ln 2pi + 1e-12
+Th = arb(3).sqrt() - PI/3
+def minusN_minus(u): return (PI*Th - arb('2.15'))*u.exp() - 2*u - arb('1.5') - (u + L2P + arb('1e-12')) - 6*(arb('9.01')*(u + L2P) - arb('12.95')) + 7*lnm10
+chk("-N - 2.15 e^u >= 0 at u = ub (and its u-derivative (pi Theta(1/2) - 2.15) e^u - 57.06... > 0)", minusN_minus(ub) > 0 and (PI*Th - arb('2.15'))*ub.exp() > 3 + 6*arb('9.01'))
+chk("ln 2 - 2.15 e^u/(9.082 u) <= -0.215 e^u/u for u >= 25.79 ((2.15/9.082 - 0.215) e^u/u >= ln 2, increasing)", (arb('2.15')/arb('9.082') - arb('0.215'))*ub.exp()/ub > arb(2).log())
+lnd12 = arb(2).log() - arb('2.15')*ub.exp()/(arb('9.082')*ub)
+P(f"   at c = 1e12: ln delta <= ln 2 - 2.15 e^u/(9.082 u) = {lnd12.str(8)}")
+chk("ln delta <= -1.46e9 for all c >= 1e12 (e^u/u increasing)", lnd12 < arb('-1.46e9'))
 lnDhat0 = -arb('0.1')*lam20/u0
 P(f"   so delta, delta_chi <= dhat := exp(-0.1 e^u/u); at t = 60: ln dhat = {lnDhat0.str(8)}")
 chk("ln dhat <= -2e12 at t = 60 (e^u/u increasing for u > 1)", lnDhat0 < arb('-2e12'))
@@ -70,7 +90,7 @@ S = arb('0.072') + arb('0.415')
 for tt in ('60', '100', '1000', '1e6', '1e9', '1e12', '1e30'):      # all t >= 60 are covered by part 3; these are spot checks
     t = arb(tt); y = t + LN7 + 4; u = y.log() + t/2; c = 2*PI*u.exp()     # c as a ball (huge exponents are fine in Arb)
     lnc = (2*PI).log() + u
-    Lam = kap0 + betaM*(LN7 + u + (1 + 2/(u.exp())).log())                 # ln(7(c+14)/2pi) = ln7 + u + ln(1 + 2/lam^2)
+    Lam = kap0 + betaM*(LN7 + u + (1 + 7/(PI*u.exp())).log())              # ln(7(c+14)/2pi) = ln7 + u + ln(1 + 7/(pi lam^2))
     N = u.exp() + e7 - 6*Lam - 7*mu
     lndchi = arb(2).log() - N/(Lam + mu); lndz = -arb('0.215')*u.exp()/u
     Lc = LN7 + lnc + (1 + 3/c).log()

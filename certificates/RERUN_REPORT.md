@@ -27,7 +27,12 @@ Every row of `tools/full.tsv` was executed again with `tools/rerun_one.sh` (priv
 | `fin31_33` | match | 203 s | nsublog | 3 lam2 values, identical (N, verdict) | first attempts with the default MEXTRA=90 (not the value of the stored runs): fin31_33, fin34_37, fin46_48 matched, fin63 FAILED (not all eigenvalues real/simple; same effect as documented in certificates/finite/cert_recheck.md). The stored logs were produced with MEXTRA=230 (lam^2 31-37), 260 (38-45), 300 (46-51), 320 (52-53), 330 (54-55), 340 (56-57), 350 (58-59), 360 (60-61), 370 (62), 375 (63) (recovered from the 'Legendre terms' count of each log); the manifest commands now set it. Rows below are the re-runs with that MEXTRA. |
 | `fin34_37` | match | 511 s | nsublog | 4 lam2 values, identical (N, verdict) |  |
 | `fin38_41` | match | 12.4 min | nsublog | 4 lam2 values, identical (N, verdict) |  |
+| `fin42_45` | match | 15.6 min | nsublog | 4 lam2 values, identical (N, verdict) |  |
 | `fin46_48` | match | 12.2 min | nsublog | 3 lam2 values, identical (N, verdict) |  |
+| `fin49_51` | match | 23.2 min | nsublog | 3 lam2 values, identical (N, verdict) |  |
+| `fin52_53` | match | 11.4 min | nsublog | 2 lam2 values, identical (N, verdict) |  |
+| `fin54_55` | match | 11.8 min | nsublog | 2 lam2 values, identical (N, verdict) |  |
+| `fin56_57` | match | 17.0 min | nsublog | 2 lam2 values, identical (N, verdict) |  |
 | `fin58_59` | match | 23.4 min | nsublog | 2 lam2 values, identical (N, verdict) |  |
 | `fin60_61` | match | 17.3 min | nsublog | 2 lam2 values, identical (N, verdict) |  |
 | `fin62` | match | 28.3 min | nsublog | 1 lam2 values, identical (N, verdict) |  |
@@ -62,6 +67,7 @@ Every row of `tools/full.tsv` was executed again with `tools/rerun_one.sh` (priv
 | `p7_arg30` | match | 4 s | contains | ok |  |
 | `p7_arg65` | match | 41 s | contains | ok |  |
 | `partV` | match | 0 s | exact | identical |  |
+| `pdGen` | match | 134 s | exact | identical |  |
 | `pert3_10` | match | 163 s | superset | ok (output = stored log + extra lines) |  |
 | `pert3_5` | match | 39 s | exact | identical |  |
 | `pert3_7` | match | 83 s | superset | ok (output = stored log + extra lines) |  |
@@ -96,6 +102,7 @@ Every row of `tools/full.tsv` was executed again with `tools/rerun_one.sh` (priv
 | `pt2_thmA` | match | 5 s | exact | identical |  |
 | `pt2sum` | match | 0 s | golden | identical |  |
 | `r12_const_J` | match | 260 s | file | identical (written file) |  |
+| `r12_const_M` | match | 100.0 min | superset | ok (all 12 stored lines reproduced: n=4, rho=0.5, 0.6, 0.75; run stopped by hand in the rho=1.0 case, which is not in the stored log) | stored r12_const_M.log (n=4, rho=0.5,0.6,0.75; 12 lines) is reproduced line by line; the script's last case rho=1.0 (not in the stored log, not used) was still running after ~1.7 h under load and was stopped by hand; runtime shown is approximate. |
 | `r12_const_M0` | match | 91 s | file | identical (written file) |  |
 | `r12_const_P` | match | 344 s | file | identical (written file) |  |
 | `r12_const_R` | match | 25 s | file | identical (written file) |  |
@@ -114,12 +121,12 @@ Every row of `tools/full.tsv` was executed again with `tools/rerun_one.sh` (priv
 | `rou_outer_T` | match | 1 s | file | identical (written file) |  |
 | `rou_partner_A` | match | 64 s | file | identical (written file) |  |
 | `rou_partner_T` | match | 2 s | file | identical (written file) |  |
-| `rou_passemble` | match | 150 s | exact | identical |  |
+| `rou_passemble` | match | 89 s | exact | identical |  |
 | `rou_test_mult` | match | 1 s | run | rc=0 |  |
 | `sew_A11` | match | 0 s | exact | identical |  |
 | `sew_HI` | match | 1 s | exact | identical |  |
 | `sew_partner_fin` | match | 40 s | file | identical (written file) |  |
-| `sew_passemble` | match | 82 s | exact | identical |  |
+| `sew_passemble` | match | 36 s | exact | identical |  |
 | `sew_zassemble` | match | 0 s | exact | identical |  |
 | `sew_zcr8` | match | 10 s | exact | identical |  |
 | `sew_zrefine` | match | 2 s | file | identical (written file) | stored log was from an earlier K; the re-run gives V=0.2047 (= rev_rou_lowK.log, K=53.71; paper: 0.204); stored log regenerated. |
@@ -137,6 +144,7 @@ Every row of `tools/full.tsv` was executed again with `tools/rerun_one.sh` (priv
 | `thm_quasi` | match | 183 s | exact | identical | stored log has lam^2=3,5,8 only (the first run with default list 3,5,8,13 matched on these three and added lam^2=13 numbers): command now 'thm_quasi.py 3 5 8'. |
 | `trEF` | match | 30 s | contains | ok |  |
 | `trEstar` | match | 0 s | subset | ok |  |
+| `trK_tail` | match | 0 s | exact | identical |  |
 | `trReal7` | match | 1 s | exact | identical |  |
 | `tr_cert2` | match | 11 s | exact | identical |  |
 | `tr_cert_d` | match | 4 s | exact | identical |  |
@@ -151,3 +159,4 @@ Every row of `tools/full.tsv` was executed again with `tools/rerun_one.sh` (priv
 | `weil20` | match | 12.9 min | exact | identical |  |
 | `weil5` | match | 2 s | exact | identical |  |
 | `weil7` | match | 10 s | exact | identical |  |
+| `wkb_B` | match | 103.6 min | run | rc=0 | mode 'run' (exit code only): sympy symbolic derivation, needs about 30 min alone and exceeded 2 h under 3-4 parallel jobs; re-run alone. |

@@ -1,6 +1,6 @@
 trK_tail.py: Theorem K, displacement term for all t >= 60
 t = 60: y = [65.945910 +/- 1.50e-7], lam^2 = [7.0472929e+14 +/- 2.57e+6], u0 = ln lam^2 = [34.188835 +/- 1.38e-7]
-  [ok] u0 >= 34.18
+  [ok] u0 >= 34.188
 1. closed form of prop:Pd for d = 7
   [ok] 49/pi / (7 lam^2) <= 1e-13 at t = 60 (and it decreases)
    Lambda_7 + mu <= beta_M u + K1, beta_M = [8.0139864 +/- 4.2e-10], K1 = [17.777606 +/- 9.33e-8]
@@ -8,6 +8,16 @@ t = 60: y = [65.945910 +/- 1.50e-7], lam^2 = [7.0472929e+14 +/- 2.57e+6], u0 = l
   [ok] N >= (1-1e-10) e^u for u >= u0: 1e-10 e^u0 >= 6 beta_M u0 + K2 (and d/du: 1e-10 e^u >= 6 beta_M)
   [ok] ln delta_chi(lambda(t),7) <= -0.1 e^u/u for u >= u0
   [ok] ln delta(lambda(t)) <= -0.215 e^u/u <= -0.1 e^u/u (thm:R(3), lam^2 >= 1000)
+1b. thm:R(3) closed form for c >= 1e12 (input: ln M <= 9.01 ln c - 12.95)
+  [ok] u >= 25.79 for c >= 1e12
+  [ok] ln m(10) = ln(pi^2/15) + ln(101)/2 >= 1.888
+  [ok] ln(rho2/(r+r1)) = ln(9.51/3.5) >= 0.9995
+  [ok] nbar <= 9.015 u + 1.72 for u >= 25.79 (true at ub; slope 9.01/0.9995 <= 9.015)
+  [ok] 9.015 u + 1.72 <= 9.082 u for u >= 25.79
+  [ok] -N - 2.15 e^u >= 0 at u = ub (and its u-derivative (pi Theta(1/2) - 2.15) e^u - 57.06... > 0)
+  [ok] ln 2 - 2.15 e^u/(9.082 u) <= -0.215 e^u/u for u >= 25.79 ((2.15/9.082 - 0.215) e^u/u >= ln 2, increasing)
+   at c = 1e12: ln delta <= ln 2 - 2.15 e^u/(9.082 u) = [-1.4607396e+9 +/- 24.4]
+  [ok] ln delta <= -1.46e9 for all c >= 1e12 (e^u/u increasing)
    so delta, delta_chi <= dhat := exp(-0.1 e^u/u); at t = 60: ln dhat = [-2.0612849e+12 +/- 6.00e+3]
   [ok] ln dhat <= -2e12 at t = 60 (e^u/u increasing for u > 1)
 2. counting bounds
