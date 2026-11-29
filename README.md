@@ -100,7 +100,7 @@ This table was assembled from the script and log names, the labels in the paper 
 
 ## Runtime and re-run status
 
-All rows of `tools/full.tsv` (147 after this revision) were re-run and compared to the stored logs on a 2-core, 7 GB machine; per-row runtimes, comparison results and explanations of every deviation are in `certificates/RERUN_REPORT.md` (regenerate with `tools/mkreport.sh` from `build_rows/`). Rough orders of magnitude (single job): `make quick` 1-2 min; Prop. A.1 rows `fin*` 3-30 min each (`lambda^2=62,63`: about 12 min alone, 30 min under load), the cover-zone runs `covA0`, `covA4` 1.5 h each (the stored logs are prefixes of the fresh output, see the report), `g2_outer_bound` 1.9 h, `j0_lam` 30 min, `r12_run_*`, `pt1_outer_*`, `pt2A*` 10-20 min, `rou_outer_A` about 1 min.
+All rows of `tools/full.tsv` (147 after this revision) were re-run and compared to the stored logs on a 2-core, 7 GB machine; per-row runtimes, comparison results and explanations of every deviation are in `certificates/RERUN_REPORT.md` (regenerate with `tools/mkreport.sh` from `build_rows/`). Rough orders of magnitude (single job): `make quick` about 4 min; Prop. A.1 rows `fin*` 3-30 min each (`lambda^2=62,63`: about 12 min alone, 30 min under load), the cover-zone runs `covA0`, `covA4` 1.5 h each (the stored logs are prefixes of the fresh output, see the report), `g2_outer_bound` 1.9 h, `j0_lam` 30 min, `r12_run_*`, `pt1_outer_*`, `pt2A*` 10-20 min, `rou_outer_A` about 1 min.
 
 Rows are run in parallel and resumably with `tools/rerun_one.sh tools/full.tsv <id>` (private copy of `build/` per row, result in `build_rows/<id>.res`, skipped if present); `tools/recheck.py` re-evaluates a stored output after a comparison mode was corrected.
 
