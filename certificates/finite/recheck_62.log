@@ -1,0 +1,17 @@
+   [recheck] TRUE ENCLOSURES (mpf, no float underflow): e0 = 2.4675e-157  e4 = 3.7269e-152  B = 4.9695e-150  max rad(Cb) = 1.8214e-149  rad/|mid| of Cb0 = 1.5517e-149
+   [recheck] raw e0: [2.4674824e-157 +/- 2.03e-165]  B: [4.9694973e-150 +/- 3.28e-158]
+
+=== THEOREM lam2=62: N=N_sub=495, edge om_N=753.5923  (474s, prec 3200 bits, Legendre terms 284)
+   prolate eigenvectors enclosed rigorously: ||error||_2 <= 2.5e-157 (psi_0), 3.7e-152 (psi_4); eigenvalue isolation by Sturm count: ok
+   rigorous coefficient error bound B = 5.0e-150; max radius of normalized coefficient balls = 1.8e-149
+   all 495 eigenvalues real, positive and simple: False
+   rigorous count of zeta zeros below the edge (Turing): 455; certified by sign change of xi: 455, enclosures disjoint: True
+   eigenvalues strictly below the edge: 351
+      k= 2  eigenvalue 14.1347251417   |eigenvalue - gamma_k| <= 6.89e+00
+      k= 5  eigenvalue 30.4248761259   |eigenvalue - gamma_k| <= 2.51e+00
+      k=10  eigenvalue 48.0051508812   |eigenvalue - gamma_k| <= 1.77e+00
+      k=20  eigenvalue 75.7046906991   |eigenvalue - gamma_k| <= 1.44e+00
+      k=50  eigenvalue 141.1237074040   |eigenvalue - gamma_k| <= 1.99e+00
+      k=100  eigenvalue 233.6934041789   |eigenvalue - gamma_k| <= 2.83e+00
+      k=150  eigenvalue 317.7348059424   |eigenvalue - gamma_k| <= 1.12e+00
+   remaining eigenvalues: []

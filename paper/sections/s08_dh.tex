@@ -1,0 +1,32 @@
+% =====================================================================
+\section{A Davenport--Heilbronn test (numerical)}\label{sec:dh}
+% =====================================================================
+
+The Davenport--Heilbronn function \cite{DavenportHeilbronn1936} is $f(s)=\sum_{n\ge1}a(n)n^{-s}$ with $5$-periodic coefficients $(a(1),\dots,a(5))=(1,\xi,-\xi,-1,0)$, $\xi=\frac{\sqrt{10-2\sqrt5}-2}{\sqrt5-1}$. It satisfies the functional equation $\Lambda(s)=\Lambda(1-s)$ with $\Lambda(s)=(\pi/5)^{-(s+1)/2}\Gamma(\frac{s+1}2)f(s)$, has no Euler product, and has zeros off the critical line, e.g.\ near $0.808517+85.699348i$ and $0.650830+114.163343i$ \cite{Spira1994,BalanzarioSanchezOrtiz2007}.
+
+\subsection{\texorpdfstring{The analogue of $F_\lambda$}{The analogue of F_lambda}}
+The analytic part of our construction uses only: Mellin transforms, Poisson duality, the functional equation and the Fourier self-duality of prolate functions. All of these are available for $f$:
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Duality.} For a test function $g$, $\sum_{n\ge1}a(n)g(nv)=\frac2{5v}\sum_kA_k\,g_s\big(\frac k{5v}\big)$, where $g_s$ is the sine transform and $A_k=\sqrt5\,a(k)$ \emph{exactly} (checked to $10^{-15}$; the functional equation is checked to $10^{-26}$).
+\item \emph{Correct mode.} The literal recipe (even mode, $\lambda^2=13$) fails: it produces $63$ nearly equidistant zeros versus $95$ zeros of $f$ on the line; parity, $\Gamma$-factor and conductor are wrong. The correct analogue uses the odd mode $\psi_1$ on $[-\lambda,\lambda]$ with $N=\lambda^2$, bandwidth $c=2\pi N/5$ and weight $N^{s/2}$, as for odd characters in \cref{sec:partner}; we denote the resulting entire function by $F^{\mathrm{DH}}$.
+\end{enumerate}
+
+\subsection{Results}
+With $N=65$ ($c=81.68$, edge at $163.36$), in multiprecision floating point:
+\begin{itemize}
+\item $F^{\mathrm{DH}}$ has $94$ real zeros, versus $95$ zeros of $f$ on the critical line below the edge; agreement to $10^{-3}$ up to $t\approx140$, and the two ``gaps'' near $85.70$ and $114.16$ are reproduced;
+\item in boxes of size $\pm0.2$ the winding number is $1$, and Newton's method gives \emph{non-real} zeros
+\[
+z=85.6993485\mp0.3085172\,i,\qquad z=114.1633427\mp0.1508300\,i,
+\]
+at distance $\le5\cdot10^{-7}$ (resp.\ $3\cdot10^{-7}$) from the known off-line zeros of $f$ (in the variable $z$, $\Im z=\pm(\sigma-\frac12)$), with $|F^{\mathrm{DH}}|\sim10^{-37}$, resp.\ $4\cdot10^{-44}$, at the computed points;
+\item in the strip $80\le\Re z\le120$, $|\Im z|<0.5$, the winding number is $28=24+4$ (real plus non-real).
+\end{itemize}
+At $N=13$, $11$ of $12$ zeros on the line are reproduced.
+
+\subsection{Interpretation}
+The same analytic machinery that produces zeros close to those of $\zeta$ reproduces, for a function with a functional equation but no Euler product, its zeros off the critical line. That an argument using only the functional equation, Poisson duality and prolate self-duality cannot establish reality of the zeros follows already from the classical fact that the Davenport--Heilbronn function satisfies a functional equation of the same type and has zeros off the line \cite{DavenportHeilbronn1936}; the experiment only illustrates that the construction tracks such zeros faithfully (a certified analogue of \cref{thm:intro-R} for this function is not proved here). Any proof of reality along these lines must use the Euler product, i.e.\ positivity of $\Lambda(n)$.
+
+\begin{remark}
+The DH computations are not interval-certified (Newton iteration and winding numbers in multiprecision floating point), and only one value of $N$ has been examined in detail; nothing in the rest of the paper depends on this section. A certified version (ball arithmetic for the Laguerre-type root enclosures, as in \cref{app:certificates}) and a second value of $N$ are natural next steps.
+\end{remark}

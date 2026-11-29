@@ -1,0 +1,150 @@
+# id	claim	est_s	mode	stored/expected	command
+# Superset of quick.tsv. Lines starting with ~ are best-effort: commands reconstructed from the script usage lines and the log headers, NOT re-executed end-to-end (see README).
+trace1	Sec.6 trace functional vs zeta zeros (operator trace check)	15	exact	trace1_run.log	python3 trace1.py
+fin13	App.A Prop. finite sections, control lam^2=13 (N=60, 51/51)	10	exact	recheck_13.log	NSUB=1 BRIEF=1 python3 cert2_recheck.py 13
+finrig	App.A Prop. finite sections, lam^2=3..16: real, positive, simple	60	nsubrig	nsub_rig.log	NSUB=1 BRIEF=1 python3 cert2_v6.py 3 4 5 6 7 8 9 10 11 12 13 14 15 16
+weil5	App.A Prop. truncated Weil form lam^2=5 (N=16..60, prec 700)	10	exact	cert_w_log_5.log	python3 cert_w_run.py 5 700 16,24,40,60
+chi_num	Thm chi: eigenvalue expansion numerics	20	exact	chi_num.log	python3 chi_num.py
+pg3const	Partner compact zone constants (pg3)	15	exact	pg3_const.log	python3 pg3_const.py
+pg3gap	Partner spectral gap (pg3)	10	exact	pg3_gap.log	python3 pg3_gap.py
+pt1G	Partner mid zone, G constants (pt1)	25	exact	pt1_G.log	python3 pt1_G.py
+pt1K	Partner K constant (pt1)	2	exact	pt1_Kconst.log	python3 pt1_Kconst.py
+rouCartan	Rouche: Cartan constant (Lemma Z)	5	exact	rou_cartan.log	python3 rou_cartan.py
+trReal7	Trace: real zero of the partner operator, d=7	15	exact	tr_realzero7.log	python3 tr_realzero7.py
+l4cert	Lambda^4 constants A_n (interval, Thm B)	5	subset	l4_cert.log	python3 l4_cert.py 240 100
+l4ver	Lambda^4 certificate check (i),(ii), n=0	5	subset	l4_verify.log	python3 l4_verify.py 0 40 120 240
+dhcount	Sec.8 Davenport-Heilbronn variant: 63 real zeros, 95 critical-line zeros	6	contains	edge 163.36281798666926 X 160.09556162693588 F zeros 63 DH line zeros 95	python3 dh_count.py
+covsum	Cover zone summary table (from stored cov_run pickles)	2	golden	cov_summary.golden	python3 cov_summary.py
+r12sum	R1/R2 summary table (from stored r12_run pickles)	2	golden	r12_summary.golden	python3 r12_summary.py
+pt2sum	Partner (pt2) summary table	2	golden	pt2_summary.golden	python3 pt2_summary.py
+chi_bound	Thm chi: rigorous Kato-Temple constants	6	exact	chi_bound.log	python3 chi_bound.py
+l4_thmB	Lambda^4 Thm B assembly	1	exact	l4_thmB.log	python3 l4_thmB.py
+~g2_Mstar	Outer zone (G2): M* (grid parameters of the stored log: 64x128 cells, N=96x224)	120	exact	g2_Mstar.log	python3 g2_Mstar.py 64 96 224
+g2_amp	Outer zone (G2): amplitudes A_1..A_3 (J=3 as in the stored log; J=4 exhausts 7 GB)	?	exact	g2_amp.log	python3 g2_amp.py 3
+g2_ampbound	Outer zone (G2): amplitude bound	4	exact	g2_ampbound.log	python3 g2_ampbound.py
+g2_junction	Outer zone (G2): junction	>45	exact	g2_junction.log	python3 g2_junction.py
+g2_outer_bound	Outer zone (G2): defect bound (stored result is split over g2_outer_bound.log, _n4b, _n4c, _n0b; _n4/_n0 are earlier runs with another cap)	6800	superset	g2_outer_bound.log+g2_outer_bound_n4b.log+g2_outer_bound_n4c.log+g2_outer_bound_n0b.log	python3 g2_outer_bound.py
+g2_outer_sym	Outer zone (G2): symbolic check	>45	exact	g2_outer_sym.log	python3 g2_outer_sym.py
+g3_const	Compact zone (G3) constants	9	exact	g3_const.log	python3 g3_const.py
+g3_dft	Compact zone: DFT/aliasing bound	1	exact	g3_dft.log	python3 g3_dft.py
+g3_final	Compact zone: final thresholds	8	exact	g3_final.log	python3 g3_final.py
+g3_quasi	Compact zone: quasimodes	6	exact	g3_quasi.log	python3 g3_quasi.py
+j0_cmp	Liouville-Green constants: comparison	1	exact	j0_cmp.log	python3 j0_cmp.py
+j0_g3	Liouville-Green / G3 constants (j0)	21	exact	j0_g3.log	python3 j0_g3.py
+j0_kd	Liouville-Green: Kato-Davis constants	19	exact	j0_kd.log	python3 j0_kd.py
+~j0_lam	Liouville-Green: lambda(t) majorants	>45	exact	j0_lam.log	python3 j0_lam.py 200 144
+j0_symb	Liouville-Green: symbolic check of formulas	1	exact	j0_symb.log	python3 j0_symb.py
+mid_Mbound	Middle zone: M bound	41	exact	mid_Mbound.log	python3 mid_Mbound.py
+mid_formal	Middle zone: formal WKB coefficients	1	exact	mid_formal.log	python3 mid_formal.py
+mid_match	Middle zone: matching	4	exact	mid_match.log	python3 mid_match.py
+sub4_part2	Perturbation expansion (sub4)	1	exact	sub4_part2.log	python3 sub4_part2.py
+pg3_const	pg3_const	1	exact	pg3_const.log	python3 pg3_const.py
+pg3_dft	Partner compact zone: DFT	1	exact	pg3_dft.log	python3 pg3_dft.py
+pg3_final	Partner compact zone: final	1	exact	pg3_final.log	python3 pg3_final.py
+pg3_gap	pg3_gap	7	exact	pg3_gap.log	python3 pg3_gap.py
+pg3_num	Partner compact zone: numerics	2	exact	pg3_num.log	python3 pg3_num.py
+pg3_quasi	Partner compact zone: quasimodes	8	exact	pg3_quasi.log	python3 pg3_quasi.py
+pt1_G	pt1_G	3	exact	pt1_G.log	python3 pt1_G.py
+pt1_Kconst	pt1_Kconst	1	exact	pt1_Kconst.log	python3 pt1_Kconst.py
+pt1_Mstar	Partner mid zone: M*	11	exact	pt1_Mstar.log	python3 pt1_Mstar.py
+pt1_chi	Partner: eigenvalue expansion chi	4	exact	pt1_chi.log	python3 pt1_chi.py
+pt2_mout	Partner outer zone: Mout	1	exact	pt2_mout.log	python3 pt2_mout.py
+pt2_thmA	Partner: Thm A norms	6	exact	pt2_thmA.log	python3 pt2_thmA.py
+rou_assemble	Rouche assembly lam^2>=100 (Thm R)	4	exact	rou_assemble.log	python3 rou_assemble.py
+rou_cartan	rou_cartan	1	exact	rou_cartan.log	python3 rou_cartan.py
+rou_passemble	Partner Rouche assembly (Thm Rd)	>45	exact	rou_passemble.log	python3 rou_passemble.py 3 7 11 19 23 1000003
+sew_A11	Partner Rouche: constant A.11	1	exact	sew_A11.log	python3 sew_A11.py
+sew_zassemble	Rouche 45.6<=lam^2<100 assembly	1	exact	sew_zassemble.log	python3 sew_zassemble.py
+sew_zcr8	Rouche: C_R(8) on lam^2 bands	7	exact	sew_zcr8.log	python3 sew_zcr8.py
+thm_Fquad	Thm A: quadrature for F	37	exact	thm_Fquad.log	python3 thm_Fquad.py
+thm_Rgrowth	Thm A: growth of R	1	exact	thm_Rgrowth.log	python3 thm_Rgrowth.py
+thm_WR	Thm A: W and R numerics	22	exact	thm_WR.log	python3 thm_WR.py
+thm_check0	Thm A: sanity check	22	exact	thm_check0.log	python3 thm_check0.py
+~thm_ghat	Thm A: ghat	>45	exact	thm_ghat.log	python3 thm_ghat.py 5 8 13
+thm_hurwitz	Thm A: Hurwitz argument	15	exact	thm_hurwitz.log	python3 thm_hurwitz.py
+thm_jump	Thm A: jump relation	22	exact	thm_jump.log	python3 thm_jump.py
+thm_limit	Thm A: limit lambda->infty	3	exact	thm_limit.log	python3 thm_limit.py
+thm_poisson	Lemma Poisson identity numerics	27	exact	thm_poisson.log	python3 thm_poisson.py
+thm_poisson2	Lemma Poisson identity numerics (2)	60	superset	thm_poisson2.log	python3 thm_poisson2.py
+~thm_quasi	Thm A: quasimodes	>45	exact	thm_quasi.log	python3 thm_quasi.py 3 5 8
+~tr_constants	Sec.7 trace constants	>45	exact	tr_constants.log	python3 tr_constants.py
+~tr_constants2	Sec.7 trace constants (2)	>45	exact	tr_constants2.log	python3 tr_constants2.py
+tr_constants3	Sec.6/7 trace constants (3)	43	exact	tr_constants3.log	python3 tr_constants3.py
+tr_realzero7	tr_realzero7	1	exact	tr_realzero7.log	python3 tr_realzero7.py
+l34c	Lemma 3.4 numerics (Slepian bounds, lam^2=7,10,13,20)	126	exact	l34_c.log	python3 l34_c.py 7 10 13 20
+weil7	App.A Prop. truncated Weil form lam^2=7	5	exact	cert_w_log_7.log	python3 cert_w_run.py 7 700 27,40,60,90
+weil10	App.A Prop. truncated Weil form lam^2=10	20	exact	cert_w_log_10.log	python3 cert_w_run.py 10 700 46,70,100,150
+weil13	App.A Prop. truncated Weil form lam^2=13	173	exact	cert_w_log_13.log	python3 cert_w_run.py 13 700 40,66,100,150,200,300
+weil20	App.A Prop. truncated Weil form lam^2=20	348	exact	cert_w_log_20.log	python3 cert_w_run.py 20 1000 119,180,260
+~finrig17	App.A Prop. finite sections, lam^2=17..30	1500	nsubrig	nsub_rig.log	NSUB=1 BRIEF=1 python3 cert2_v6.py 17 18 19 20 21 22 23 24 25 26 27 28 29 30
+fin31_33	App.A Prop. finite sections, lam^2=31..33 (N=N_sub)	300-900	nsublog	nsub_rig_31_33.log	MEXTRA=230 NSUB=1 BRIEF=1 python3 cert2_v6.py 31 32 33
+fin34_37	App.A Prop. finite sections, lam^2=34..37 (N=N_sub)	300-900	nsublog	nsub_rig_34_37.log	MEXTRA=230 NSUB=1 BRIEF=1 python3 cert2_v6.py 34 35 36 37
+fin38_41	App.A Prop. finite sections, lam^2=38..41 (N=N_sub)	300-900	nsublog	nsub_rig_38_41.log	MEXTRA=260 NSUB=1 BRIEF=1 python3 cert2_v6.py 38 39 40 41
+fin42_45	App.A Prop. finite sections, lam^2=42..45 (N=N_sub)	300-900	nsublog	nsub_rig_42_45.log	MEXTRA=260 NSUB=1 BRIEF=1 python3 cert2_v6.py 42 43 44 45
+fin46_48	App.A Prop. finite sections, lam^2=46..48 (N=N_sub)	300-900	nsublog	nsub_rig_46_48.log	MEXTRA=300 NSUB=1 BRIEF=1 python3 cert2_v6.py 46 47 48
+fin49_51	App.A Prop. finite sections, lam^2=49..51 (N=N_sub)	300-900	nsublog	nsub_rig_49_51.log	MEXTRA=300 NSUB=1 BRIEF=1 python3 cert2_v6.py 49 50 51
+fin52_53	App.A Prop. finite sections, lam^2=52..53 (N=N_sub)	300-900	nsublog	nsub_rig_52_53.log	MEXTRA=320 NSUB=1 BRIEF=1 python3 cert2_v6.py 52 53
+fin54_55	App.A Prop. finite sections, lam^2=54..55 (N=N_sub)	300-900	nsublog	nsub_rig_54_55.log	MEXTRA=330 NSUB=1 BRIEF=1 python3 cert2_v6.py 54 55
+fin56_57	App.A Prop. finite sections, lam^2=56..57 (N=N_sub)	300-900	nsublog	nsub_rig_56_57.log	MEXTRA=340 NSUB=1 BRIEF=1 python3 cert2_v6.py 56 57
+fin58_59	App.A Prop. finite sections, lam^2=58..59 (N=N_sub)	300-900	nsublog	nsub_rig_58_59.log	MEXTRA=350 NSUB=1 BRIEF=1 python3 cert2_v6.py 58 59
+fin60_61	App.A Prop. finite sections, lam^2=60..61 (N=N_sub)	300-900	nsublog	nsub_rig_60_61.log	MEXTRA=360 NSUB=1 BRIEF=1 python3 cert2_v6.py 60 61
+fin62	App.A Prop. finite sections, lam^2=62 (N=N_sub)	300-900	nsublog	nsub_rig_62.log	MEXTRA=370 NSUB=1 BRIEF=1 python3 cert2_v6.py 62
+fin63	App.A Prop. finite sections, lam^2=63 (N=N_sub)	300-900	nsublog	nsub_rig_63.log	MEXTRA=375 NSUB=1 BRIEF=1 python3 cert2_v6.py 63
+covA0	Cover zone n=0, lam^2>=100 (full run)	900	superset	cov_run_A0.out	python3 cov_run.py 0 100 1.5915494309189536e+19 7.6 auto 0.35 fA0
+covA4	Cover zone n=4, lam^2>=100 (full run)	900	superset	cov_run_A4.out	python3 cov_run.py 4 100 1.5915494309189536e+19 168.3 auto 0.35 fA4
+pt2A1	Partner cover zone, lam^2>=100 (full run)	900	superset	pt2_run_A1.log	python3 pt2_run.py 100 100000 18.39 auto 0.35 fA1
+remK	Thm 3.7 remainder constants K(c), K_R(c) (ball arithmetic)	5	exact	rev_KB_arb.log	python3 rev_KB_arb.py
+trEstar	Thm 7.15 E* <= 0.031280 and Tab. 5 constants A=B (ball arithmetic)	2	subset	tr_cert.log	python3 tr_cert.py 0.03128
+trEF	Rem 6.7 single-operator constant E_F <= 0.0163 (ball arithmetic)	5	contains	E_F: certified sup_(t in [0,60]) <= 0.016250||<= [0.013915389 +/- 2.57e-10]	python3 tr_cert_F.py
+partV	Thm 7.8 / Rem 7.9 partner vertical margin closed forms (from stored box logs)	2	exact	rev_partner_V.log	python3 rev_partner_V.py
+# ---- rows added in the round-2 revision: every script cited by the paper (src/...) that had no row; est_s '?' = not yet measured (see certificates/RERUN_REPORT.md)
+rev_rou_box	Thm 5.4(1),(4): closed forms V(lam), eps_Pi certified pointwise (box-wise)	?	exact	rev_rou_box_31.8_1.5.log	python3 rev_rou_box.py 31.8 1.5
+rev_rou_delta	Thm 5.4(3), Tab. 1: delta(lam) step function, ln delta <= -0.215 lam^2/ln lam^2	40	exact	rev_rou_delta.log	python3 rev_rou_delta.py
+rev_rou_lowK	Thm 5.4: margins of the refined first box [45.6,46.62] with K=53.71	1	file	rev_rou_lowK.log	python3 rev_rou_lowK.py
+sew_zrefine	Thm R (zeta): outer data and margins on [45.6,46.62]	?	file	sew_zrefine.log	python3 sew_zrefine.py 45.6
+rev_mid_La	App. C: first log-coefficients L_a of Y_7^(n)	2	exact	rev_mid_La.log	python3 rev_mid_La.py
+tr_cert2	App. C: zero-free rectangle L(s,chi_7), sums a^-2, t>=60 majorant, A/B tables	?	exact	tr_cert2.log	python3 tr_cert2.py
+tr_cert_d	App. C: certified sup E_tail(t;d), general d	?	exact	tr_cert_d.log	python3 tr_cert_d.py
+tr_cert_delta	App. C: delta_chi(lambda,d) for general d	?	exact	tr_cert_delta.log	python3 tr_cert_delta.py
+cov_outer_consts05	Lemma O constants, beta=0.5	?	file	cov_outer_consts_0.5.log	python3 cov_outer_consts.py 0.5
+cov_outer_consts035	Lemma O constants, beta=0.35	?	file	cov_outer_consts_0.35.log	python3 cov_outer_consts.py 0.35
+cov_tail	Lemma T asymptotic tail, C2=1e12 (n=0,4)	?	file	cov_tail.log	python3 cov_tail.py 1e12
+pt2_tail	Lemma T^(1) asymptotic tail, partner, C2=1e12	?	file	pt2_tail.log	python3 pt2_tail.py 1e12
+pt2_const_M	Partner cover constants M*_1,G_1 (rho=0.6)	?	file	pt2_const_M.log	python3 pt2_const.py M
+pt2_const_P	Partner cover constants: profile remainder	?	file	pt2_const_P.log	python3 pt2_const.py P
+pt2_const_J	Partner cover constants: junction majorant	?	file	pt2_const_J.log	python3 pt2_const.py J
+pt2_const_O	Partner cover constants: outer	?	file	pt2_const_O.log	python3 pt2_const.py O
+pt2_const_G	Partner cover constants: Stirling remainder check	?	file	pt2_const_G.log	python3 pt2_const.py G
+r12_const_M	R1/R2 constants M*, G_n, n=4 (the all-n run `M` exceeded the 2 h limit, see RERUN_REPORT)	3600	superset	r12_const_M.log	python3 r12_const.py M 4
+r12_const_P	R1/R2 constants: profile remainder	?	file	r12_const_P.log	python3 r12_const.py P
+r12_const_J	R1/R2 constants: junction majorant	?	file	r12_const_J.log	python3 r12_const.py J
+r12_const_R	R1/R2 constants: part R	?	file	r12_const_R.log	python3 r12_const.py R
+r12_const_M0	R1/R2 constants M*, G_n for n=0 only (representative part of r12_const_M)	?	file	r12_const_M_n0.log	python3 r12_const.py M 0
+r12_run_n0	R1/R2 box covering n=0, lam^2 in [13,100]	?	exact	r12_run_n0_13_100.log	python3 r12_run.py 0 13 100 10.0 1.05 1.04
+r12_run_n4	R1/R2 box covering n=4, lam^2 in [23.88,100]	?	exact	r12_run_n4_23.88_100.log	python3 r12_run.py 4 23.88 100 200.0 1.05 1.04
+covB0	Cover zone n=0, lam^2 in [13,100] (beta=0.5)	?	exact	cov_run_B0.out	python3 cov_run.py 0 13 100 7.6 1.03 0.5 fB0
+pt2B	Partner cover zone, lam^2 in [10,100]	?	exact	pt2_run_B.log	python3 pt2_run.py 10 100 18.39 1.03 0.5 fB
+pt2A2	Partner cover zone, lam^2 in [1e5,1.6e11]	?	exact	pt2_run_A2.log	python3 pt2_run.py 100000 160000000000 18.39 auto 0.35 fA2
+pt1_mid	Partner mid zone: exact Hermite-based approximant (K=7)	?	run		python3 pt1_mid.py 7
+pt1_chi2	Partner chi: further checks	?	superset	pt1_chi2.log	python3 pt1_chi2.py
+pt1_outer_a	Partner outer zone M_out, discs 0,1,2	?	exact	pt1_outer_a.log	python3 pt1_outer.py 0,1,2
+pt1_outer_b	Partner outer zone M_out, discs 3,4	?	exact	pt1_outer_b.log	python3 pt1_outer.py 3,4
+rou_outer_A	Rouche outer zone Z_III, lam^2 in [100,1.6e11]	?	file	rou_outer_A.log	rm -f rou_outer_A.pkl rou_outer_A.log; python3 rou_outer.py fin A
+rou_outer_T	Rouche outer zone Z_III, tail c>=1e12	?	file	rou_outer_T.log	python3 rou_outer.py tail T
+rou_partner_A	Partner Rouche outer zone, lam^2 in [1040,1.6e11]	?	file	rou_partner_A.log	rm -f rou_partner_A.pkl rou_partner_A.log; python3 rou_partner.py fin A
+rou_partner_T	Partner Rouche outer zone, tail	?	file	rou_partner_T.log	python3 rou_partner.py tail T
+sew_HI	Partner hypothesis (H_I^(1)) from G3^(1)	?	exact	sew_HI.log	python3 sew_partner.py HI
+sew_partner_fin	Partner Rouche outer zone lam^2 in [20,1040]	?	file	rou_partner_sew.log	python3 sew_partner.py fin 20 1040
+sew_passemble	Partner Rouche margins on the new range	?	exact	sew_passemble.log	python3 sew_partner.py asm
+rou_test_mult	Sanity check of the form-(b) multiplier identity at lam^2=13	1	run		python3 rou_test_mult.py
+gapc	Certified gap chi_{2k}(c), c in [2 pi 13, 2 pi 1000), grid ratio 1.02	?	file	gapc_res_1.02.json	python3 gapc_cert.py 1.02
+p7_arg13	Partner d=7, argument-principle count lam^2=13	1	contains	N 13 total winding 7 real zeros in range 7 => complex zeros 0	python3 p7_arg.py 13 0.08
+p7_arg30	Partner d=7, argument-principle count lam^2=30	9	contains	N 30 total winding 23 real zeros in range 23 => complex zeros 0	python3 p7_arg.py 30 0.1
+p7_arg65	Partner d=7, argument-principle count lam^2=65	25	contains	N 65 total winding 63 real zeros in range 63 => complex zeros 0	python3 p7_arg.py 65 0.1
+pert3_5	Perturbation series of W to order 5	40	superset	pert3_5.log	python3 pert3.py 5
+pert3_7	Perturbation series of W to order 7	70	superset	pert3_7.log	python3 pert3.py 7; echo done
+pert3_10	Perturbation series of W to order 10	130	superset	pert3_10.log	python3 pert3.py 10; echo done
+wkb_B	Formal WKB B(w) (sympy)	?	run		python3 wkb_B.py
+hlam	h_lambda(lambda)>0 for lambda^2>=23.88 (Sec. 2.5, positivity of h_lambda at the edge)	5	exact	hlam_sign.log	python3 hlam_sign.py .
+trK_tail	Thm 7.17 (thm:K) for all t>=60: displacement <= exp(-2e12) from closed-form delta, delta_chi; E* bound for all t (ball arithmetic)	1	exact	trK_tail.log	python3 trK_tail.py
+pdGen	Prop 7.15 (P_d) for every prime d=3 mod 4: d-shifts of the d=3,7 partner assembly, tail c>=1e12, zero-free discs, threshold 10(ln d+20)^2 (ball arithmetic)	300	exact	pd_general.log	python3 pd_general.py

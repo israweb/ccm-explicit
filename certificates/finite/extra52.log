@@ -1,0 +1,1 @@
+X lam2=52 N=396: zeta zeros below om_N=629.71: 362; expected extra levels N - that = 34; sign changes of G on (om_N, 2e5): 34; sign at 2e5 vs sign at infinity equal: True; first: [630.1, 634.7, 646.1, 656.4, 670.1], last: [6594.0, 11084.0, 32477.0]  [39s]

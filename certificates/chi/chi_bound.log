@@ -1,0 +1,40 @@
+n=0 K=1: RQ series coefficients match kappa table up to nu^3: True
+  ord_nu(A-N*X_tr) = 4,  ord_nu(QN-A^2) = 4  (expect 4)
+  c0=40, ell=0.68: Ceta=0.004532 Ceps=4.807 tail_eta*c0^p=1.96e-09 tail_E*c0^p=9.68e-08
+  gap_up=beta-(2n+1) >= 1.2098
+  ==> for c>=c0: |chi_n/c - X7(nu)| <= 4.4497 * c^-4   [Ceta=0.004532, eps2/gap=3.974, X7 tail=0.4716]
+n=0 K=3: RQ series coefficients match kappa table up to nu^7: True
+  ord_nu(A-N*X_tr) = 8,  ord_nu(QN-A^2) = 8  (expect 8)
+  c0=40, ell=0.68: Ceta=0.3247 Ceps=772.7 tail_eta*c0^p=6.43e-01 tail_E*c0^p=3.29e+01
+  gap_up=beta-(2n+1) >= 1.2098
+  ==> for c>=c0: |chi_n/c - X7(nu)| <= 666.9 * c^-8   [Ceta=0.9679, eps2/gap=665.9, X7 tail=0]
+n=4 K=1: RQ series coefficients match kappa table up to nu^3: True
+  ord_nu(A-N*X_tr) = 4,  ord_nu(QN-A^2) = 4  (expect 4)
+  c0=150, ell=0.5: Ceta=22 Ceps=2337 tail_eta*c0^p=4.59e-45 tail_E*c0^p=8.97e-43
+  gap_up=beta-(2n+1) >= 0.7086, gap_dn >= 3.9277, tau2=6.01e-62
+  ==> for c>=c0: |chi_n/c - X7(nu)| <= 3521.1 * c^-4   [Ceta=22, eps2/gap=3299, X7 tail=200.3]
+n=4 K=3: RQ series coefficients match kappa table up to nu^7: True
+  ord_nu(A-N*X_tr) = 8,  ord_nu(QN-A^2) = 8  (expect 8)
+  c0=150, ell=0.5: Ceta=5.61e+04 Ceps=6.392e+06 tail_eta*c0^p=1.75e-32 tail_E*c0^p=3.48e-30
+  gap_up=beta-(2n+1) >= 0.7086, gap_dn >= 3.9277, tau2=6.01e-62
+  ==> for c>=c0: |chi_n/c - X7(nu)| <= 9.0766e+06 * c^-8   [Ceta=5.61e+04, eps2/gap=9.021e+06, X7 tail=0]
+n=4 K=1: RQ series coefficients match kappa table up to nu^3: True
+  ord_nu(A-N*X_tr) = 4,  ord_nu(QN-A^2) = 4  (expect 4)
+  c0=300, ell=0.52: Ceta=21.76 Ceps=2333 tail_eta*c0^p=3.85e-107 tail_E*c0^p=1.33e-104
+  gap_up=beta-(2n+1) >= 2.0306, gap_dn >= 3.9640, tau2=1.21e-126
+  ==> for c>=c0: |chi_n/c - X7(nu)| <= 1367.4 * c^-4   [Ceta=21.76, eps2/gap=1149, X7 tail=196.6]
+n=4 K=3: RQ series coefficients match kappa table up to nu^7: True
+  ord_nu(A-N*X_tr) = 8,  ord_nu(QN-A^2) = 8  (expect 8)
+  c0=300, ell=0.52: Ceta=5.507e+04 Ceps=6.383e+06 tail_eta*c0^p=2.59e-92 tail_E*c0^p=9.02e-90
+  gap_up=beta-(2n+1) >= 2.0306, gap_dn >= 3.9640, tau2=1.21e-126
+  ==> for c>=c0: |chi_n/c - X7(nu)| <= 3.1983e+06 * c^-8   [Ceta=5.507e+04, eps2/gap=3.143e+06, X7 tail=0]
+n=4 K=1: RQ series coefficients match kappa table up to nu^3: True
+  ord_nu(A-N*X_tr) = 4,  ord_nu(QN-A^2) = 4  (expect 4)
+  c0=1000, ell=0.54: Ceta=21.6 Ceps=2331 tail_eta*c0^p=0.00e+00 tail_E*c0^p=0.00e+00
+  gap_up=beta-(2n+1) >= 3.1589, gap_dn >= 3.9892, tau2=0.00e+00
+  ==> for c>=c0: |chi_n/c - X7(nu)| <= 953.43 * c^-4   [Ceta=21.6, eps2/gap=737.8, X7 tail=194]
+n=4 K=3: RQ series coefficients match kappa table up to nu^7: True
+  ord_nu(A-N*X_tr) = 8,  ord_nu(QN-A^2) = 8  (expect 8)
+  c0=1000, ell=0.54: Ceta=5.437e+04 Ceps=6.377e+06 tail_eta*c0^p=0.00e+00 tail_E*c0^p=0.00e+00
+  gap_up=beta-(2n+1) >= 3.1589, gap_dn >= 3.9892, tau2=0.00e+00
+  ==> for c>=c0: |chi_n/c - X7(nu)| <= 2.0731e+06 * c^-8   [Ceta=5.437e+04, eps2/gap=2.019e+06, X7 tail=0]

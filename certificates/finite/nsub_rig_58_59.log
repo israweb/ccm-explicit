@@ -1,0 +1,32 @@
+
+=== THEOREM lam2=58: N=N_sub=455, edge om_N=704.0733  (419s, prec 3200 bits, Legendre terms 532)
+   prolate eigenvectors enclosed rigorously: ||error||_2 <= 0.0e+00 (psi_0), 0.0e+00 (psi_4); eigenvalue isolation by Sturm count: ok
+   rigorous coefficient error bound B = 0.0e+00; max radius of normalized coefficient balls = 0.0e+00
+   all 455 eigenvalues real, positive and simple: True
+   rigorous count of zeta zeros below the edge (Turing): 418; certified by sign change of xi: 418, enclosures disjoint: True
+   eigenvalues strictly below the edge: 418
+      k= 1  eigenvalue 14.1347251417   |eigenvalue - gamma_k| <= 1.00e-30
+      k= 2  eigenvalue 21.0220396388   |eigenvalue - gamma_k| <= 1.00e-30
+      k= 5  eigenvalue 32.9350615877   |eigenvalue - gamma_k| <= 1.00e-30
+      k=10  eigenvalue 49.7738324777   |eigenvalue - gamma_k| <= 1.00e-30
+      k=20  eigenvalue 77.1448400689   |eigenvalue - gamma_k| <= 1.00e-30
+      k=50  eigenvalue 143.1118458076   |eigenvalue - gamma_k| <= 1.00e-30
+      k=100  eigenvalue 236.5242296658   |eigenvalue - gamma_k| <= 1.00e-30
+      k=150  eigenvalue 318.8531042563   |eigenvalue - gamma_k| <= 1.00e-30
+   remaining eigenvalues: [707.433, 718.164, 728.25, 741.003, 753.871, 769.5, 785.486, 804.297, 823.744, 846.249, 869.741, 896.695, 925.09, 957.557, 992.075, 1031.55, 1073.93, 1122.557, 1175.335, 1236.278, 1303.27, 1381.386, 1468.597, 1571.727, 1689.151, 1830.806, 1996.375, 2201.957, 2451.312, 2774.796, 3190.111, 3769.435, 4590.731, 5909.848, 8238.305, 13793.909, 40834.948]
+
+=== THEOREM lam2=59: N=N_sub=465, edge om_N=716.5308  (434s, prec 3200 bits, Legendre terms 535)
+   prolate eigenvectors enclosed rigorously: ||error||_2 <= 0.0e+00 (psi_0), 0.0e+00 (psi_4); eigenvalue isolation by Sturm count: ok
+   rigorous coefficient error bound B = 0.0e+00; max radius of normalized coefficient balls = 0.0e+00
+   all 465 eigenvalues real, positive and simple: True
+   rigorous count of zeta zeros below the edge (Turing): 427; certified by sign change of xi: 427, enclosures disjoint: True
+   eigenvalues strictly below the edge: 427
+      k= 1  eigenvalue 14.1347251417   |eigenvalue - gamma_k| <= 1.00e-30
+      k= 2  eigenvalue 21.0220396388   |eigenvalue - gamma_k| <= 1.00e-30
+      k= 5  eigenvalue 32.9350615877   |eigenvalue - gamma_k| <= 1.00e-30
+      k=10  eigenvalue 49.7738324777   |eigenvalue - gamma_k| <= 1.00e-30
+      k=20  eigenvalue 77.1448400689   |eigenvalue - gamma_k| <= 1.00e-30
+      k=50  eigenvalue 143.1118458076   |eigenvalue - gamma_k| <= 1.00e-30
+      k=100  eigenvalue 236.5242296658   |eigenvalue - gamma_k| <= 1.00e-30
+      k=150  eigenvalue 318.8531042563   |eigenvalue - gamma_k| <= 1.00e-30
+   remaining eigenvalues: [717.965, 726.216, 737.026, 748.245, 761.416, 775.528, 791.622, 808.847, 828.199, 848.937, 872.088, 896.973, 924.706, 954.649, 988.061, 1024.341, 1064.973, 1109.41, 1159.468, 1214.705, 1277.449, 1347.461, 1427.893, 1518.933, 1625.128, 1747.597, 1893.47, 2066.032, 2277.745, 2537.493, 2870.631, 3303.086, 3899.696, 4754.677, 6113.055, 8537.002, 14255.008, 42489.65]

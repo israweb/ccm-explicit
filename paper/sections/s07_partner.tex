@@ -1,0 +1,330 @@
+% =====================================================================
+\section{\texorpdfstring{Partner operators and $L(s,\chi)$}{Partner operators and L(s,chi)}}\label{sec:partner}
+% =====================================================================
+
+\subsection{Construction}
+Let $d\ge3$ be a prime with $d\equiv3\pmod4$ and $\chi=\chi_d=(\cdot/d)$, a real primitive \emph{odd} character ($\tau(\chi)=i\sqrt d$). Let $\psi=\psi_1$ be the odd prolate function on $[-\lambda,\lambda]$ (\ref{F1}), $\Lambda_d=\sqrt d\,\lambda$ and
+\[
+k^{(d)}(u)=u^{1/2}\sum_{n\ge1}\chi(n)\,\psi\big(nu/\sqrt d\big),\qquad u\in[\Lambda_d^{-1},\Lambda_d],\qquad F^{(d)}_\lambda(z)=\int_{-\ln\Lambda_d}^{\ln\Lambda_d}k^{(d)}(e^t)\cos(zt)\dd t,
+\]
+on a circle of length $L_d=\ln(d\lambda^2)$. The partner operator $\Hh^{(d)}_\lambda$ is defined from $k^{(d)}$ exactly as in \cref{def:H}; \cref{prop:operator} holds verbatim, so $\sigma(\Hh^{(d)}_\lambda)\setminus\{0\}=\Zset(F^{(d)}_\lambda)$. Let
+\begin{gather*}
+g_\chi(s)=(d/\pi)^{(s+1)/2}\Gamma\big(\tfrac{s+1}2\big),\qquad\Xi_\chi(z)=g_\chi(s)L(s,\chi),\\
+\Wt_1(s)=\frac{\pi^{(s+1)/2}M_1(s)}{\Gamma(\frac{s+1}2)},\qquad\Wcal(z)=\tfrac12\big[\Wt_1(s)+\Wt_1(1-s)\big],\qquad W^{(d)}(z)=d^{-1/2}\,\Wcal(z),
+\end{gather*}
+where $M_1(s)=\int_0^\lambda\psi_1(x)x^{s-1}\dd x$. $\Xi_\chi$ is entire, even and real on $\R$. We call $W^{(d)}$ the \emph{partner weight}; the normalised weight $\Wcal=\sqrt d\,W^{(d)}$ does not depend on $d$, and all estimates below are stated for $\Wcal$.
+
+\begin{lemma}[Exact decomposition for the partner]\label{lem:P1}
+$F^{(d)}_\lambda=W^{(d)}\,\Xi_\chi+R^{(d)}$ with
+\[
+R^{(d)}(z)=-\tfrac12\Big[d^{\frac{1-s}2}T^\chi(s)+d^{\frac s2}T^\chi(1-s)\Big],\qquad T^\chi(s)=\sum_{k\ge1}\chi(k)\int_\lambda^\infty i\widehat\psi(kw)\,w^{-s}\dd w .
+\]
+$W^{(d)}$ and $R^{(d)}$ are entire; there is no pole part and there are no dipoles.
+\end{lemma}
+\begin{proof}
+For $\Re s>1$, $\int_0^\infty u^{s-1}\sum_n\chi(n)\psi(nu/\sqrt d)\dd u=d^{s/2}L(s,\chi)M_1(s)$, and $d^{s/2}LM_1=\Xi_\chi\cdot d^{-1/2}\Wt_1(s)$, so the conductor cancels exactly. $M_1$ has simple poles only at $s=-1,-3,\dots$ (odd parity), exactly where $\Gamma(\frac{s+1}2)$ has poles, so $\Wt_1$ is entire. For the remainder use Poisson summation twisted by $\chi$: for $f$ of bounded variation with compact support, $\sum_n\chi(n)f(n)=\frac{i}{\sqrt d}\sum_k\chi(k)\widehat f(k/d)$ (symmetric partial sums). With $f(x)=\psi(xu/\sqrt d)$ this gives $\sum_{n\ge1}\chi(n)\psi(nu/\sqrt d)=\frac1u\sum_{k\ge1}\chi(k)(i\widehat\psi)\big(\frac k{\sqrt d\,u}\big)$, with no $h(0)$-type term since $\psi(0)=0=\chi(0)$. The changes of variables $v=1/u$, $v=\sqrt d\,w$ give the formula. The exchange of limit and integral is justified by \cref{lem:P1prime}.
+\end{proof}
+
+\begin{lemma}\label{lem:P1prime}
+$\big|\sum_{k\le M}\chi(k)\cos(2\pi k\theta)/k\big|\le2(d-1)/\sqrt d$ uniformly in $M$ and $\theta$.
+\end{lemma}
+\begin{proof}
+For odd real primitive $\chi$, $\chi(k)=\frac1{\sqrt d}\sum_{b\bmod d}\chi(b)\sin(2\pi bk/d)$; hence the sum equals $\frac1{2\sqrt d}\sum_b\chi(b)\sum_{k\le M}\frac{\sin2\pi k(\theta+b/d)-\sin2\pi k(\theta-b/d)}k$, and each inner sum is bounded by $2$.
+\end{proof}
+The cosine appears because $\psi$ is odd. The analogous series with $\sin$ has logarithmic singularities, so the parity of the mode must match the parity of the character; this explains the table of modes in \cref{rem:modes}.
+
+\begin{theorem}[Remainder for the partner]\label{thm:Bd}
+For all $c\ge20$ and all $d$: $|R^{(d)}(z)|\le10.33\,d^{3/4}c^{5/4}e^{-c}$ on $\Pi$, and $|R^{(d)}(z)|\le19.06\,d^{1/4}c^{3/4}e^{-c}$ on $\R\cap\Pi$; for $c>240$ the constants improve to $6.05$ and $10.78$.
+\end{theorem}
+\begin{proof}
+Apply \cref{lem:tail} with $n=1$ termwise; the factors $|\chi(k)|\le1$ do not affect the bound, and $|d^{(1-s)/2}|,|d^{s/2}|\le d^{3/4}$ on $\Pi$ ($d^{1/4}$ on $\R$). Insert \cref{thm:Lambda} for $D_1$.
+\end{proof}
+The remainder is smaller than for $\zeta$ by a factor $c^{3/2}$ (single mode, no jump term from $h(0)$); numerically the bound exceeds the truth by factors $25$--$500$.
+
+\subsection{The weight of the partner}
+By \cref{lem:threeterm} (which does not use parity), $\Wt_1$ satisfies the \emph{odd recurrence}
+\begin{equation}\label{eq:rec-odd}
+c(s+1)\Wt_1(s+2)+\big(s(s-1)-\chi_1\big)\Wt_1(s)-c(s-2)\Wt_1(s-2)=0,
+\end{equation}
+and $s\mapsto\Wt_1(1-s)$ is again a solution.
+
+\begin{lemma}[Gauge lemma]\label{lem:gauge}
+Let $g_K(s)=\Gamma(\frac{s+1}2)/(\sqrt\pi\,\Gamma(\frac s2))$, so that $g_K(s+2)=g_K(s)\frac{s+1}s$ and $g_K(s-2)=g_K(s)\frac{s-2}{s-1}$. For any function $Y_o$ put $Y_e=Y_og_K$. Then
+\begin{multline*}
+c\,sY_e(s+2)+(s(s-1)-\chi)Y_e(s)-c(s-1)Y_e(s-2)\\
+=g_K(s)\big[c(s+1)Y_o(s+2)+(s(s-1)-\chi)Y_o(s)-c(s-2)Y_o(s-2)\big].
+\end{multline*}
+Consequently: (i) $\Wt_1^e:=\Wt_1g_K=M_1/(\pi^{-s/2}\Gamma(\frac s2))$ solves the even recurrence \eqref{eq:rec} with $X=X_1=\chi_1/c$; (ii) the profile factors coincide, $\frac s{s-1}\frac{Y_e(s+2)}{Y_e(s-2)}=\frac{s+1}{s-2}\frac{Y_o(s+2)}{Y_o(s-2)}$; (iii) the defects coincide: with $\rho^o_\pm=Y_o(s\pm2)/Y_o(s)$, $p=s/c$, $\eta=1/s$,
+\[
+\theta_e=\frac{\rho^e_+-(1-\eta)\rho^e_-+p(1-\eta)-\eta X}{(1-\eta)\rho^e_-}=\frac{(1+\eta)\rho^o_++p(1-\eta)-\eta X-(1-2\eta)\rho^o_-}{(1-2\eta)\rho^o_-}=\theta_o ;
+\]
+(iv) hence the Riccati variables $u_k$ of \S\ref{sec:levinson} coincide, and \cref{lem:R,lem:Rprime,lem:Rstar} apply to $\Wt_1$ with the approximant $Y_o$ exactly as to $\Wt_1^e$ with $Y_e$.
+\end{lemma}
+\begin{proof}
+Substitute $Y_e(s\pm2)=Y_o(s\pm2)g_K(s\pm2)$ and use the functional equation of $\Gamma$; (ii) and (iii) follow from $\rho^e_+=(1+\eta)\rho^o_+$ and $\rho^e_-=\frac{1-2\eta}{1-\eta}\rho^o_-$, and (iv) from the fact that \eqref{eq:riccati} involves only $\mu_k$ and $\delta_k$.
+\end{proof}
+
+The formal WKB analysis of \cref{prop:wkb} applies to \eqref{eq:rec-odd} with the same $\Phi$ and $A_1^{\mathrm{odd}}=A_1-\frac12\ln w$, $X=3-\frac74\nu+\dots$ It leads to the \emph{formal} law
+\begin{gather*}
+\ln\Wcal\approx\ln W_0+\pi\lambda^2S(x)+S_1^{(d)}(x),\qquad W_0=2^{1/4}\sqrt\pi,\\
+S_1^{(d)}(x)=-\tfrac34\ln\frac{1+\sqrt{1-x^2}}2-\tfrac14\ln(1-x^2),
+\end{gather*}
+which is proved with error $O(\lambda^{-4})$ in the compact zone (\cref{thm:G3d}); in the middle zone we prove the forms (a)/(b) of \cref{thm:DIId}, which suffice for the Rouch\'e theorem.
+
+\begin{theorem}[Compact zone for the partner; computer-assisted]\label{thm:G3d}
+Let $\lambda^2\ge13$. On $\ZI(R_0)$,
+\[
+\Wcal(z)=\Omega_1(z,\eps)+\Rcal_1(z),\qquad\Omega_1=W_0\frac{1+\frac\eps\pi\big(\frac{z^2}{16}-\frac3{32}\big)}{\sqrt{1+\frac{15\eps^2}{512\pi^2}}},\qquad|\Rcal_1|\le C_{\Rcal}^{(1)}(R_0)\eps^2,
+\]
+with $C^{(1)}_\Rcal(2)\le44.82$, $C^{(1)}_\Rcal(4)\le132.2$, $C^{(1)}_\Rcal(6)\le471.6$. Consequently $|\ln\Wcal-\ln W_0-\pi\lambda^2S-S^{(d)}_1+\frac{3}{32\pi\lambda^2}|\le C_{\mathrm{fin}}\eps^2$ on $\ZI(6)$ for $\lambda^2\ge14.62$ (e.g.\ $C_{\mathrm{fin}}\le224.2$ for $\lambda^2\ge50$), $S_2^{(d)}(0)=-\frac3{32\pi}$, and $\Wcal\ne0$ on $\ZI(6)$ for $\lambda^2\ge14.62$.
+\end{theorem}
+The proof (\cref{app:proofs-partner}) follows that of \cref{thm:G3} with three simplifications: no dipole has to be extracted ($\psi_1(0)=0$ and $1/\gamma_1$ is entire), a single mode occurs, and the quasimode data are exact ($\langle B\varphi_1,\varphi_m\rangle=-\frac74,\frac{\sqrt{30}}2$ for $m=1,5$, and $0$ otherwise); the odd gap is certified by Sturm bisection on $13\le\lambda^2\le1000$.
+
+\begin{theorem}[Middle zone for the partner; computer-assisted]\label{thm:DIId}
+Let $\lambda^2\ge12.30$, $\Gamma_1=\ln Y^{(3)}(40;X_1)-\ln g_K(40)-\ln Y^{(1)}_7(40)$, $\Kcal_1=K_1e^{\Gamma_1}$ with $K_1=\psi_1(\lambda)e^c2^{-1/4}(8\pi c)^{-1/2}$ (\cref{lem:watson} for $\Wt_1^e$), where $Y^{(1)}_7$ is the inner approximant of the odd recurrence (\cref{app:proofs-partner}) and $Y^{(3)}(\cdot;X_1)$ the outer approximant of \S\ref{sec:weight} with $X=X_1$. For every $s=\frac12+iz$ with $|\Im z|\le1$, $6\le|\Re z|\le\min(10\sqrt c,0.999c)$ at least one of
+\begin{gather*}
+\text{(a)}\ \big|\ln\Wt_1(s)-\ln\Kcal_1-\ln Y^{(1)}_7(s)\big|\le E_1(\lambda),\\
+\text{(b)}\ \big|\ln\Wt_1(s)-\ln K_1-\ln Y^{(3)}(s;X_1)+\ln g_K(s)\big|\le E_1(\lambda)\quad(|s|\ge40)
+\end{gather*}
+holds, with $E_1(\lambda)$ as in \cref{tab:E1}; in particular $E_1\le0.129$, $E_1\le6.3\cdot10^{-3}$ for $\lambda^2\ge100$ and $E_1\le6.9\cdot10^{-7}$ for $c\ge10^{12}$. In form (a), $|\Wcal(z)/(\Kcal_1Y_7^{(1)}(s))-1|\le e^{E_1}-1$. The outer defect constant is $M^{(1)}_{\mathrm{out}}\le18.39$.
+\end{theorem}
+
+\begin{table}[ht]
+\centering\small
+\caption{The error $E_1(\lambda)$ of \cref{thm:DIId} ($R_0=6$; the same values hold for $R_0=8,10$). The last column is $c\ge10^{12}$, i.e.\ $\lambda^2\ge10^{12}/2\pi$.}\label{tab:E1}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccc}
+\toprule
+$\lambda^2$ & $[12.30,13.05]$ & $[13.05,17.42]$ & $[17.42,27.64]$ & $[27.64,57.47]$ & $[57.47,100]$ & $[100,1040]$\\
+$E_1\le$ & $0.1285$ & $0.1162$ & $0.0705$ & $0.0324$ & $0.0125$ & $6.33\cdot10^{-3}$\\
+\midrule
+$\lambda^2$ & $[1040,1.02\cdot10^4]$ & $[1.02\cdot10^4,10^5]$ & $[10^5,1.25\cdot10^6]$ & $[1.25\cdot10^6,1.6\cdot10^{11}]$ & $c\ge10^{12}$ &\\
+$E_1\le$ & $2.43\cdot10^{-4}$ & $1.62\cdot10^{-5}$ & $1.91\cdot10^{-6}$ & $7.81\cdot10^{-7}$ & $6.90\cdot10^{-7}$ &\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Explicit Rouch\'e theorem for the partner}
+Put $\eps=\lambda^{-2}$, $W_0=2^{1/4}\sqrt\pi$ and $N_1=\big(1+\frac{15\eps^2}{512\pi^2}\big)^{1/2}$.
+
+\begin{lemma}[Lower bound in the compact zone]\label{lem:H}
+For $\lambda^2\ge14.62$ and $z\in\ZI(6)$,
+\[
+|\Wcal(z)|\ge w_I(\lambda):=\frac{W_0}{N_1}\Big(1-\frac{5\eps}{32\pi}\Big)-C^{(1)}_\Rcal(6)\,\eps^2>0 .
+\]
+In particular $\Wcal\ne0$ on $\ZI(6)$; $w_I\ge1.941$ for $\lambda^2\ge50$ and $w_I\ge2.1072$ for $\lambda^2\ge1000$, and $w_I\to W_0=2.1078\ldots$.
+\end{lemma}
+\begin{proof}
+By \cref{thm:G3d}, $\Wcal=\Omega_1+\Rcal_1$. On $\ZI(6)$ we have $\Re z^2\ge-1$, hence $|\Omega_1|\ge\Re\Omega_1\ge\frac{W_0}{N_1}(1-\frac{5\eps}{32\pi})$, and the triangle inequality gives the bound. Positivity is checked in ball arithmetic on each of $220$ cells covering $[13,1000]$ (with $\eps$ at the lower end of the cell and the maximal certified $C^{(1)}_\Rcal(6)$ on it); the only cells with a negative bound lie below $\lambda^2=14.6205$ (\texttt{src/sew/sew\_partner.py}, \texttt{certificates/sew/sew\_HI.log}). For $\lambda^2\ge1000$, $C^{(1)}_\Rcal(6)\le471.55$ is constant and $w_I$ increases with $\lambda$.
+\end{proof}
+
+\begin{theorem}[Explicit Rouch\'e theorem for the partner; computer-assisted]\label{thm:Rd}
+Let $d\in\{3,7,11,19,23,10^6+3\}$ and $\lambda^2\ge\lambda_0^2(d)$, where
+\begin{gather*}
+\lambda_0^2(3)=54.73,\quad\lambda_0^2(7)=60.34,\quad\lambda_0^2(11)=66.53,\\
+\lambda_0^2(19)=69.86,\quad\lambda_0^2(23)=73.35,\quad\lambda_0^2(10^6+3)=155.1 .
+\end{gather*}
+Then there is $T'\in[c-0.45,c]$ such that, on $\Pi'=\{|\Re z|\le T',|\Im z|\le1\}$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $|R^{(d)}|<|W^{(d)}\,\Xi_\chi|$ on $\partial\Pi'$;
+\item $W^{(d)}$ has no zeros in $\Pi$, and $F^{(d)}_\lambda$ and $\Xi_\chi$ have the same number of zeros in $\Pi'$ (with multiplicity);
+\item every zero of $F^{(d)}_\lambda$ in $\Pi'$ lies within $\delta_\chi(\lambda,d)$ of a zero of $\Xi_\chi$, where e.g.\ $\ln\delta_\chi\le-0.83,-12.4,-26.7$ ($d=3$) and $-0.48,-10.7,-23.9$ ($d=7$) on the certification boxes $[100,105]$, $[500.3,525.3]$ and $[990.6,1040]$.
+\end{enumerate}
+The margins are certified on boxes in $\lambda^2$; with $\lambda_\flat^2$ the left end point of the box containing $\lambda^2$ (box ratio $\le1.05$ for $\lambda^2\le1.02\cdot10^4$, $\le2$ beyond, and $\lambda^2_\flat=10^{12}/2\pi$ for all larger $\lambda$), the vertical margin satisfies $V(\lambda,7)\ge2\lambda_\flat^2-122.5$ for $\lambda^2\ge60.34$, and similarly $V(\lambda,3)\ge2\lambda_\flat^2-109.4$ for $\lambda^2\ge54.73$. These linear forms are only summaries (e.g.\ $2\lambda_\flat^2-122.5<0$ for $\lambda_\flat^2<61.25$); the thresholds $\lambda_0^2(d)$ are those at which the box-wise certified margins (\cref{app:proofs-partner}) become positive, not the zeros of these formulas.
+\end{theorem}
+The proof is given in \cref{app:proofs-partner}. Its structure is that of \cref{thm:R}: lower bounds for $|\Wcal|$ in the three zones (\cref{lem:H}, \cref{thm:DIId}, and an outer multiplier lemma), the normalisation of $\Kcal_1$ at the real point $z=6$ through \cref{thm:G3d}, \cref{thm:Bd} for the remainder, \cref{lem:Z} with $q=d$ on the vertical sides, and \cref{lem:Delta} applied to $f=L(s,\chi)$ for (3).
+
+\begin{remark}[General $d$]\label{rem:general-d}
+Every $d$-dependent quantity in the proof of \cref{thm:Rd} is explicit: $d$ enters only through $|d^{-1/2}|$, the factors $|d^{(1\pm s)/2}|$ of \cref{thm:Bd}, $|(d/\pi)^{(s+1)/2}|$ in $g_\chi$, and the $\ln(qT/2\pi)$-term of \cref{lem:Z}; on the horizontal line $\Re s=\frac32$ the powers of $d$ cancel exactly ($-\frac12+\frac54-\frac34=0$), while on the vertical sides one loses at most $(\frac12+14.985)\ln\frac d7$ against $d=7$, and in the bound for $-\ln\eps_\Pi$ at most $\frac12\ln\frac d7$. Since the certified margins for $d=7$ grow like $2\lambda^2$, the certificates for $d=3$ and $d=7$ together with these exact shifts give the partner Rouch\'e theorem and the matching for \emph{every} prime $d\equiv3\pmod4$ (\cref{prop:Pd}); no new box-wise computation for other $d$ is needed. The price is a crude threshold: \cref{prop:Pd} uses $\lambda^2\ge10(\ln d+20)^2$ and a closed-form, non-optimised proximity bound $\delta_\chi(\lambda,d)$, whereas the box-wise thresholds $\lambda_0^2(d)$ above are near $50$--$160$. On all boxes of the six certified runs one has $V(\lambda,d)\ge V(\lambda,7)-15.49\ln\frac d7-0.6$, which suggests $\lambda_0^2(d)\le70.2+7.75\ln\frac d7$ for the Rouch\'e statements (1), (2) alone; this closed form has been checked only for the listed $d$ and is not used in any proof.
+\end{remark}
+
+\begin{remark}[Numerics for $\chi_7$]\label{rem:chi7}
+With $c=2\pi N/7$ ($N=d\lambda^2$): for $N=13,30,65$ the partner has $8/8$, $24/26$, $70/70$ real zeros versus zeros of $L(s,\chi_7)$ below $0.98$ of the edge, maximal deviation below half the edge $3\cdot10^{-4}$, $6.6\cdot10^{-7}$, $6.4\cdot10^{-11}$; the argument principle in $[0.2,0.9\cdot\text{edge}]\times[-1,1]$ finds no non-real eigenvalues. (At $N=30$ a close pair $50.983/51.297$ near $0.95$ of the edge is lost in the edge zone.) These are floating-point observations (\texttt{src/p7/p7\_arg.py}, \texttt{certificates/p7/p7\_arg\_*.log}).
+\end{remark}
+
+\subsection{The exact explicit formula for the pair}
+Let $h(u)=(1+u)\ln(1+u)-u=\sum_{m\ge2}\frac{(-1)^mu^m}{m(m-1)}$ and
+\[
+\kappa_d=\ln2\pi-\frac{L'}L(0,\chi_d)=\ln d-\gamma_E+\frac{L'}L(1,\chi_d)\qquad(\kappa_7=1.38433017414750\ldots).
+\]
+For an even weight $\Phi$ write $J^\Phi_\Xi(t)=\sum_\gamma\Phi(\gamma)\cos(t\gamma)$ over all zeros of $\Xi$ and $J^\Phi_{\Xi_\chi}$ for the analogous sum over the zeros of $\Xi_\chi$; for $\Phi=\Phi_1:=(\frac14+z^2)^{-1}$ we drop the superscript. Let
+\[
+R_1(x)=\sum_{n\le x}\Lambda(n)\big(1-\chi_d(n)\big)\Big(\frac1n-\frac1x\Big)-\ln x-\Big(\frac{L'}L(1,\chi_d)-\gamma_E-1\Big).
+\]
+
+\begin{lemma}[Exact explicit formula]\label{lem:EF}
+For $x=e^t\ge1$, unconditionally and with absolutely convergent sums over zeros,
+\begin{equation}\label{eq:R1}
+R_1(x)=x^{-1/2}\big(J_\Xi(t)-J_{\Xi_\chi}(t)\big)+\kappa_dx^{-1}+h(x^{-1}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $D(s)=-\frac{\zeta'}\zeta(s)+\frac{L'}L(s,\chi_d)=\sum_n\Lambda(n)(1-\chi_d(n))n^{-s}$. Perron's formula with kernel $x^{s-1}/(s(s-1))$ gives $\sum_{n\le x}\Lambda(n)(1-\chi_d(n))(\frac1n-\frac1x)=\frac1{2\pi i}\int_{(2)}D(s)\frac{x^{s-1}}{s(s-1)}\dd s$, and the contour is shifted to the left in the standard way \cite[Ch.~17, 19]{Davenport2000}. The residue at $s=1$ is $\ln x+\frac{L'}L(1,\chi_d)-\gamma_E-1$, which is the subtracted term in $R_1$; at $s=0$ it is $(\ln2\pi-\frac{L'}L(0,\chi_d))x^{-1}$; at a zero $\rho=\frac12+i\gamma$ of $\zeta$ it is $-x^{\rho-1}/(\rho(\rho-1))=x^{-1/2}e^{i\gamma t}/(\frac14+\gamma^2)$, and with the opposite sign at zeros of $L(s,\chi_d)$. The trivial zeros $-2k$ of $\zeta$ contribute $-\frac{x^{-2k-1}}{2k(2k+1)}$ and the trivial zeros $-(2k+1)$ of $L(s,\chi_d)$ ($\chi_d$ odd) contribute $+\frac{x^{-2k-2}}{(2k+1)(2k+2)}$; together these give $\sum_{m\ge2}\frac{(-u)^m}{m(m-1)}=h(u)$, $u=x^{-1}$. The second form of $\kappa_d$ follows from the functional equation of $(d/\pi)^{(s+1)/2}\Gamma(\frac{s+1}2)L(s,\chi_d)$ at $s=0$, using $\psi(\frac12)=-\gamma_E-2\ln2$ and $\psi(1)=-\gamma_E$.
+\end{proof}
+The first trivial term $h(u)=\frac12u^2+O(u^3)$ is the zero $s=-1$ of $L(s,\chi_d)$. Numerically, for $d=7$ the residual of \eqref{eq:R1} without the $h$-term is $0.49,0.50,0.51,0.51$ in units of $e^{-2t}$ at $t=3,4,5,6$ (\cref{tab:R1}); with the $h$-term the residual, computed in floating point from $8000$ zeros of $\zeta$ and $8299$ zeros of $L(s,\chi_7)$, is below $2\cdot10^{-7}$ for $t\le4$. As a by-product, $\sum_\rho\frac1{\rho(1-\rho)}=\ln\frac d\pi-\gamma_E+2\frac{L'}L(1,\chi_d)$ over the zeros of $L(s,\chi_d)$ ($=0.255236$ for $d=7$).
+
+\subsection{The difference of traces with explicit error}
+We use the following explicit forms of the Riemann--von Mangoldt formula and its analogue for $L(s,\chi)$, $\chi$ primitive modulo $q$:
+\begin{gather*}
+\Big|N(T)-\frac T{2\pi}\ln\frac T{2\pi e}\Big|\le Q_\zeta(T):=0.137\ln T+0.443\ln\ln T+9.4925\qquad(T\ge e),\\
+\Big|N(T,\chi)-\frac T\pi\ln\frac{qT}{2\pi e}\Big|\le Q_\chi(T,q):=0.317\ln(q(T+2))+2\ln\big(1+\ln(q(T+2))\big)+6.9,
+\end{gather*}
+where $N(T)$ counts zeros of $\zeta$ with $0<\Im\rho\le T$ and $N(T,\chi)$ counts zeros of $L(s,\chi)$ with $|\Im\rho|\le T$. The first is implied by each of the bounds of \cite{Rosser1941} (constants $0.137,0.443,2.463$ after absorbing the term $\frac78$), \cite{Trudgian2014}, \cite{PlattTrudgian2021} and \cite{HSW2022} (with the constant $9.4925$, see \cite{BellottiWong2024}); the second is implied by \cite[Thm.~1.1]{BMOR2021} ($0.22737\ell+2\ln(1+\ell)-0.5$, $\ell=\ln\frac{q(T+2)}{2\pi}$, after absorbing the term $\chi(-1)/4$). We use these envelopes so that an error in any single one of the cited bounds does not affect the results; both are increasing and concave in $T$.
+
+\begin{lemma}[Truncation tails]\label{lem:T}
+Let $m\ge1$, $\Phi^\sharp_m(z)=(\frac14+z^2)^{-1}(1+z^2)^{1-m}$ (so $\Phi^\sharp_1=\Phi_1$) and $T\ge e$. Then $\big|\sum_{|\Re\gamma|>T}\Phi^\sharp_m(\gamma)\cos(t\gamma)\big|\le\cosh\frac t2\cdot\mathcal T_\zeta(T,m)$ over the zeros of $\Xi$, and $\le\cosh\frac t2\cdot\mathcal T_\chi(T,q,m)$ over the zeros of $\Xi_\chi$, where
+\begin{align*}
+\mathcal T_\zeta(T,m)&=2\Big\{\frac{T^{1-2m}}{2\pi}\Big[\frac{\ln\frac T{2\pi}}{2m-1}+\frac1{(2m-1)^2}\Big]+\frac{2Q_\zeta(T)}{T^{2m}}+\frac{Q_\zeta'(T)}{(2m-1)T^{2m-1}}\Big\},\\
+\mathcal T_\chi(T,q,m)&=\frac{T^{1-2m}}{\pi}\Big[\frac{\ln\frac{qT}{2\pi}}{2m-1}+\frac1{(2m-1)^2}\Big]+\frac{2Q_\chi(T,q)}{T^{2m}}+\frac{Q_\chi'(T,q)}{(2m-1)T^{2m-1}}.
+\end{align*}
+For $m=1$ and $T\ge6000$: $\mathcal T_\zeta(T,1)+\mathcal T_\chi(T,d,1)\le\frac{2\ln(T/2\pi)+\ln d+2}{\pi T}+\frac{4Q_\zeta(T)+2Q_\chi(T,d)+1}{T^2}$.
+\end{lemma}
+\begin{proof}
+For $\gamma=a+ib$, $|b|<\frac12$: $|\frac14+\gamma^2|\ge a^2$, $|1+\gamma^2|\ge a^2+\frac34$, so $|\Phi^\sharp_m(\gamma)|\le a^{-2m}$, and $|\cos t\gamma|\le\cosh\frac t2$. Write $\sum_{a>T}a^{-2m}=\int_T^\infty u^{-2m}\dd N(u)$ with $N=M+(N-M)$, $M(u)=\frac u{2\pi}\ln\frac u{2\pi e}$; the main part gives the first term, and integration by parts with $Q(u)\le Q(T)+Q'(T)(u-T)$ (concavity) gives the others. The factor $2$ for $\zeta$ accounts for $a<-T$.
+\end{proof}
+
+Let $J^{(d)}_\lambda(t)=\operatorname{Tr}\big(\phi_t(\Hh^{(d)}_\lambda)P^{(d)}_{\Pi'}\big)=\sum_{z\in\Zset(F^{(d)}_\lambda)\cap\Pi'}\Phi_1(z)\cos(tz)$ be the truncated trace of the partner over the window $\Pi'$ of \cref{thm:Rd}, eigenvalues counted with algebraic multiplicity.
+
+\begin{lemma}[Partner analogue of \cref{lem:Rplus,lem:M}]\label{lem:Mpartner}
+Let $d=7$, $\lambda^2\ge1040$, $\delta=\delta_\chi(\lambda,7)$, and let $C$ run over the connected components of $\Pi'\cap\bigcup_\rho\bar D(\gamma_\rho,\delta^+)$, $\delta^+\in(\delta,2\delta)$, the union over the zeros of $\Xi_\chi$. Then each $C$ contains as many eigenvalues of $\Hh^{(7)}_\lambda$ as zeros of $\Xi_\chi$, at most $n_{*,\chi}=\max(1,2Q_\chi(T',7)/(1-\theta_\chi))$ of each, $\theta_\chi=2\delta\ln(7T'/2\pi)/\pi<1$, and every component lies in $\{|\Re z|\ge4.4-2n_{*,\chi}\delta^+\}$ (a component has diameter at most $2n_{*,\chi}\delta^+$).
+\end{lemma}
+\begin{proof}
+As for \cref{lem:Rplus,lem:M}: if $|R^{(7)}(z)|\ge|W^{(7)}\Xi_\chi(z)|$ at a point of $\Pi'$, then $|L(s^*,\chi_7)|\le\eps_\Pi$, and \cref{lem:Delta} (applied in the proof of \cref{thm:Rd}(3) for all $t_e\in[0,c]$) gives a zero of $\Xi_\chi$ within $\delta$. Since $W^{(7)}$ is entire and zero-free in $\Pi$, Rouch\'e applies on the boundary of every component, including those with $|\Re z|<10$. The count uses the zero-counting function $N(T,\chi)$ (two-sided) in place of $N(T)$, which explains the factor $2$ in $\theta_\chi$. Finally $L(s,\chi_7)$ has no zeros in $\{-0.1\le\sigma\le1.1,|\Im s|\le4.4\}$: the winding number along the boundary is certified to be $0$ (\cref{app:proofs-trace}); in particular $L(\sigma,\chi_7)\ne0$ on $[0,1]$, and all components stay away from $\pm\frac i2$.
+\end{proof}
+
+\begin{theorem}[Difference of traces; computer-assisted constants]\label{thm:T}
+Let $d=7$, $\lambda^2\ge1040$, and let $T'_\zeta,T'_\chi\in[c-0.45,c]$ be the window widths of \cref{thm:R,thm:Rd}. Then for all $t\ge0$
+\[
+J_\lambda(t)-J^{(d)}_\lambda(t)=e^{t/2}R_1(e^t)-\kappa_de^{-t/2}-e^{t/2}h(e^{-t})+E(t,\lambda,d),
+\]
+\[
+|E|\le\cosh\tfrac t2\big[\mathcal T_\zeta(c-0.45,1)+\mathcal T_\chi(c-0.45,d,1)\big]+\cosh\big(t(\tfrac12+\bar\delta)\big)\big(\mathcal A(\lambda)t+\mathcal B(\lambda)\big),
+\]
+where $\bar\delta=\max(\delta(\lambda),\delta_\chi(\lambda,d))$ and $\mathcal A,\mathcal B$ are given in \cref{tab:TK} (certified in ball arithmetic).
+\end{theorem}
+\begin{proof}
+By \cref{lem:M} with $f=\Phi_1\cos(tz)$, $J_\lambda(t)=\sum_{|\Re\gamma|\le T'_\zeta}\Phi_1(\gamma)\cos(t\gamma)+E^\zeta_{\mathrm{disp}}$ with $|E^\zeta_{\mathrm{disp}}|\le2\delta n_*\sum_\rho\operatorname{Lip}_{\operatorname{conv}C(\rho)}(f)$, and the same holds for the partner by \cref{lem:Mpartner}. The Lipschitz constants and their sums are bounded in \cref{app:proofs-trace}, which gives the term $\cosh(t(\frac12+\bar\delta))(\mathcal At+\mathcal B)$. By \cref{lem:T} the sums over $|\Re\gamma|\le T'$ differ from $J_\Xi(t)$, $J_{\Xi_\chi}(t)$ by at most $\cosh\frac t2\,\mathcal T(T')$, and the tails decrease in $T$, so $T=c-0.45\le T'$ may be used. Finally apply \cref{lem:EF}.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Constants of \cref{thm:T} for $d=7$, certified in ball arithmetic (\cref{app:proofs-trace}); $\ln\delta(\lambda)$ and $\ln\delta_\chi(\lambda,7)$ are certified upper bounds from the box-wise Rouch\'e assemblies of \cref{thm:R,thm:Rd} (boxes of ratio $1.05$; maximum over the boxes meeting $\lambda^2$), slightly weaker than \cref{tab:delta}.}\label{tab:TK}
+\small
+\begin{tabular}{lcccc}
+\toprule
+$\lambda^2$ & $\mathcal T_\zeta+\mathcal T_\chi$ & $\ln\delta(\lambda)$ & $\ln\delta_\chi(\lambda,7)$ & $\mathcal A=\mathcal B\le$\\
+\midrule
+$1040$ & $8.709\cdot10^{-4}$ & $-31.27$ & $-25.18$ & $5.93\cdot10^{-10}$\\
+$2000$ & $4.855\cdot10^{-4}$ & $-56.98$ & $-48.31$ & $5.47\cdot10^{-20}$\\
+$10^4$ & $1.133\cdot10^{-4}$ & $-254.9$ & $-224.9$ & $1.19\cdot10^{-96}$\\
+$10^5$ & $1.366\cdot10^{-5}$ & $-2066.6$ & $-1782.4$ & $4.98\cdot10^{-773}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $d\ne7$ we do not certify the constants of \cref{thm:T}; we first isolate what its proof uses and prove it for every $d$.
+
+For a prime $d\equiv3\pmod4$, data $(\lambda_1(d),\delta_\chi(\cdot,d))$ with $\lambda_1(d)\ge\sqrt{1040}$, $\delta_\chi>0$, and $\lambda\ge\lambda_1(d)$, let $T'$ be as in \cref{thm:Rd}, $L_d=\ln\frac{d(T'+1)}{2\pi}$,
+\[
+\theta_\chi=\frac{4\delta_\chi(\lambda,d)L_d}{\pi},\qquad n^0=2Q_\chi(T'+1,d)+\frac{10L_d}{\pi},\qquad n_{*,\chi}=\max\Big(1,\frac{n^0}{1-\theta_\chi}\Big).
+\]
+From here on $\theta_\chi$ and $n_{*,\chi}$ denote these quantities; they replace the $d=7$ quantities of \cref{lem:Mpartner}, which they dominate ($Q_\chi$ is increasing and $\ln\frac{7T'}{2\pi}\le L_7$), so for $d=7$ \cref{lem:Mpartner} holds with either definition. Further,
+for $\delta^+\in(\delta_\chi,2\delta_\chi)$ let $C$ run over the connected components of $\Pi'\cap\bigcup_\rho\bar D(\gamma_\rho,\delta^+)$, the union over the zeros of $\Xi_\chi$. We say that \emph{\textup{(P$_d$)} holds with these data} if for every $\lambda\ge\lambda_1(d)$: \textup{(i)} statements \textup{(1)--(3)} of \cref{thm:Rd} hold for this $d$, with $\delta_\chi(\lambda,d)$ in \textup{(3)}; \textup{(ii)} $\theta_\chi<1$, each $C$ contains as many eigenvalues of $\Hh^{(d)}_\lambda$ as zeros of $\Xi_\chi$ (with multiplicity), at most $n_{*,\chi}$ of each, $\operatorname{diam}C\le2n_{*,\chi}\delta^+$, and the closed convex hull of every $C$ avoids $\pm\frac i2$.
+
+\begin{proposition}[Partner Rouch\'e theorem and matching for every $d$; computer-assisted]\label{prop:Pd}
+Let $d\equiv3\pmod4$ be prime, $c=2\pi\lambda^2$, $\beta_M=3.5e-\frac32$, $\mu=\ln\frac{15}{\pi^2}$,
+\begin{gather*}
+\lambda_1(d)^2=10\,(\ln d+20)^2,\qquad\Lambda_d(\lambda)=\ln\big(2\zeta(\tfrac32)\big)+\tfrac19+\beta_M\ln\frac{d(c+14)}{2\pi},\\
+\delta_\chi(\lambda,d)=2\exp\Big(-\frac{\lambda^2+e_d-6\Lambda_d(\lambda)-7\mu}{\Lambda_d(\lambda)+\mu}\Big),\qquad e_3=146.44,\quad e_d=146.02-\tfrac12\ln\tfrac d7\ (d\ge7).
+\end{gather*}
+Then \textup{(P$_d$)} holds with the data $(\lambda_1(d),\delta_\chi(\cdot,d))$. Moreover, for $\lambda\ge\lambda_1(d)$, the vertical Rouch\'e margin satisfies $V(\lambda,d)\ge\lambda^2-17.46-15.485\ln\frac d7$ for $d\ge7$ and $V(\lambda,3)\ge\lambda^2-4.34$, the closed convex hull of every component $C$ has distance at least $0.15/d$ from $\pm\frac i2$, $(4n_{*,\chi}+2)\delta_\chi<0.15/d$, and $\lambda\mapsto\delta_\chi(\lambda,d)$ is decreasing, with $\ln\delta_\chi(\lambda,d)=-\frac{\lambda^2}{\beta_M\ln(d\lambda^2)}(1+o(1))$ as $\lambda\to\infty$. For $d=7$, \textup{(P$_7$)} holds also with $\lambda_1(7)^2=1040$ and $\delta_\chi(\lambda,7)$ equal to the box-wise bound of \cref{thm:Rd}(3) for $\lambda^2\le10^{12}/2\pi$ and to the closed form above for larger $\lambda$ (\cref{thm:Rd,lem:Mpartner}).
+\end{proposition}
+The proof (\cref{app:proofs-Pd}) uses no box-wise computation for $d\notin\{3,7\}$: it combines the certified box-wise margins of \cref{thm:Rd} for $d=3$ and $d=7$ with the exact $d$-shifts of \cref{rem:general-d}, a monotonicity argument for $c\ge10^{12}$, \cref{lem:Delta} with explicit majorants of $|L(s,\chi_d)|$, the class number formula $L(1,\chi_d)=\pi h(-d)/\sqrt d\ge\pi/\sqrt d$ ($d>3$) for zero-free discs $|s-1|,|s|\le0.3/d$, and the counting argument of \cref{lem:M}. The threshold and $\delta_\chi$ are far from optimal: e.g.\ $\lambda_1(7)^2=4816.2$ with $\ln\delta_\chi(\lambda_1(7),7)\le-51.1$, against $\ln\delta_\chi\le-23.9$ already on $[990,1040]$ from the box-wise certificate; $\lambda_1(10^6+3)^2=11435$ with $\ln\delta_\chi\le-54.9$ there (\texttt{src/pd/pd\_general.py}, \texttt{certificates/pd/pd\_general.log}).
+
+\begin{proposition}[\cref{thm:T} for general $d$]\label{prop:Td}
+Let $d\equiv3\pmod4$ be prime, let $(\lambda_1(d),\delta_\chi(\cdot,d))$ be data for which \textup{(P$_d$)} holds (e.g.\ those of \cref{prop:Pd}), and let $\lambda\ge\lambda_1(d)$. Then for all $t\ge0$
+\[
+J_\lambda(t)-J^{(d)}_\lambda(t)=e^{t/2}R_1(e^t)-\kappa_de^{-t/2}-e^{t/2}h(e^{-t})+E,
+\]
+\[
+|E|\le\cosh\tfrac t2\big[\mathcal T_\zeta(c-0.45,1)+\mathcal T_\chi(c-0.45,d,1)\big]+\mathcal D_d(t,\lambda),
+\]
+with $R_1=R_1^{(d)}$ and the finite displacement term
+\[
+\mathcal D_d(t,\lambda):=2\delta(\lambda)\,n_*\sum_\rho\operatorname{Lip}_{\operatorname{conv}C(\rho)}(\phi_t)+2\delta_\chi(\lambda,d)\,n_{*,\chi}\sum_{\rho'}\operatorname{Lip}_{\operatorname{conv}C(\rho')}(\phi_t),
+\]
+where $\phi_t(z)=\cos(tz)/(\frac14+z^2)$, $\rho$ runs over the zeros of $\Xi$ lying in a component of \cref{lem:M}, $\rho'$ over the zeros of $\Xi_{\chi_d}$ lying in a component of (P$_d$)(ii), and $C(\cdot)$ is the component containing the zero; all these components lie in the bounded window $\Pi'$, so both sums are finite. For $d=7$, $\mathcal D_7(t,\lambda)\le\cosh(t(\frac12+\bar\delta))(\mathcal A(\lambda)t+\mathcal B(\lambda))$ (\cref{app:proofs-trace}).
+\end{proposition}
+\begin{proof}
+The proof of \cref{thm:T} uses only \cref{lem:M}, \cref{lem:T} with $q=d$, \cref{lem:EF}, and \cref{lem:Mpartner}; the last is replaced by (P$_d$)(ii), and the displacement estimate of \cref{lem:M} (with $\operatorname{diam}C\le2n_{*,\chi}\delta^+$) gives $\mathcal D_d$. Finiteness: the components lie in the bounded set $\Pi'$, so only finitely many zeros occur in each sum; each closed convex hull is compact and avoids the poles $\pm\frac i2$ of $\phi_t$ (by \cref{lem:M}, resp.\ (P$_d$)(ii)), so each Lipschitz constant is finite.
+\end{proof}
+The dependence on $d$ is through $\mathcal T_\chi$ (explicit, $\ll\ln d$), $n_{*,\chi}$ and $\delta_\chi$, and the distance of the components from $\pm\frac i2$, which is at least $0.15/d$ for the data of \cref{prop:Pd}: if $L(s,\chi_d)$ has a real zero $\beta_d$, the corresponding terms grow like $(1-\beta_d)^{-2}$. For the $d$ chosen in \cref{lem:D} below, $L(s,\chi_d)$ has no zeros in $\{\beta\le\Re s\le1,|\Im s|\le y\}$, nor (by the functional equation) in $\{0\le\Re s\le1-\beta,|\Im s|\le y\}$.
+
+\begin{theorem}[Operator form of a one-sided prime-sum bound; $d=7$; computer-assisted constant]\label{thm:K}
+Let $d=7$, $\eps\in(0,\frac12)$, $x_0\ge1$, and
+\[
+\lambda(t)^2=\max\big(1040,\ (t+\ln d+4)\,e^{t/2}\big),\qquad E^*=0.03128 .
+\]
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item If $R_1(x)\le Cx^{-1/2+\eps}$ for $x\ge x_0$, then $J_{\lambda(t)}(t)-J^{(d)}_{\lambda(t)}(t)\le Ce^{\eps t}+E^*$ for all $t\ge\ln x_0$.
+\item Conversely, if $J_{\lambda(t)}(t)-J^{(d)}_{\lambda(t)}(t)\le C'e^{\eps t}$ for $t\ge t_0\ge0$, then $R_1(x)\le\big(C'+E^*+\kappa_d+\frac12\big)x^{-1/2+\eps}$ for all $x\ge e^{t_0}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+By \cref{app:proofs-trace}, the bound for $|E|$ in \cref{thm:T} at $\lambda=\lambda(t)$ is $\le0.031280\le E^*$ for $0\le t\le60$ (maximum near $t=8.56$, where $\lambda(t)^2$ leaves the floor $1040$), and $\le0.0277800045+e^{-2\cdot10^{12}}<E^*$ for all $t\ge60$ (the tail part decreases to $1/4\pi^2$; the displacement part is bounded by the closed forms of \cref{thm:R}(3) and \cref{prop:Pd}, Step~T of \cref{app:proofs-trace}). (1) Since $\kappa_7>0$ and $h\ge0$, \cref{thm:T} gives $J_\lambda-J^{(d)}_\lambda\le e^{t/2}R_1(e^t)+|E|$. (2) $e^{t/2}R_1(e^t)\le C'e^{\eps t}+E^*+\kappa_de^{-t/2}+e^{t/2}h(e^{-t})$, and $e^{t/2}h(e^{-t})\le\frac12e^{-3t/2}$; divide by $e^{t/2}$ and use $e^{\eps t}\ge1$.
+\end{proof}
+Both parts are stated at $\lambda=\lambda(t)$. For $\lambda>\lambda(t)$ the tail part of the bound decreases, but we have not certified that the displacement part does for $t<60$ (it contains the factor $n_{*}$, which grows like $\ln\lambda$), so no claim is made there. There is no upper restriction on $t$: for $t\le60$ the bound is the certified bisection of \cref{app:proofs-trace}, and for $t\ge60$ the displacement term is bounded analytically by the closed forms $\ln\delta(\lambda)\le-0.215\lambda^2/\ln\lambda^2$ (\cref{thm:R}(3)) and $\delta_\chi(\lambda,7)$ of \cref{prop:Pd}, which decay like $\exp(-c\,e^{t/2}/t)$ and beat the prefactor $e^{t/2}\operatorname{poly}(t)$ of $\mathcal A t+\mathcal B$. Hence, for $d=7$, the one-sided bound $R_1(x)\le Cx^{-1/2+\eps}$ for all large $x$ and the one-sided bound $J_{\lambda(t)}(t)-J^{(7)}_{\lambda(t)}(t)\le C'e^{\eps t}$ for all large $t$ are equivalent, with the explicit constants of \cref{thm:K}. The content of this equivalence is the explicit formula together with the zero proximity of \cref{thm:R,thm:Rd}; the operator language adds no arithmetic information.
+
+\begin{remark}[Choice of the filter]\label{rem:filter}
+(a) Smoother filters reduce the size of $\lambda(t)$, but must preserve positivity. The trace with weight $\Phi$ is a convolution of the trace with weight $\Phi_1$ with the kernel $K$, $\widehat K=\Phi/\Phi_1$. For the pure filter $\Phi=(1+z^2)^{-m}$ one gets $K=\delta_0-\frac38e^{-|u|}$ ($m=1$) and $K=\frac1{16}e^{-|u|}(5-3|u|)$ ($m=2$), which change sign, so a one-sided bound for $R_1$ is \emph{not} transferred.
+(b) For $\Phi^\sharp_m=(\frac14+z^2)^{-1}(1+z^2)^{1-m}$ the kernel is the Mat\'ern kernel $k_{m-1}$, $k_n(u)=\frac{|u|^{n-1/2}K_{n-1/2}(|u|)}{2^{n-1/2}\sqrt\pi\,\Gamma(n)}>0$ (e.g.\ $k_1=\frac12e^{-|u|}$, $k_2=\frac14(1+|u|)e^{-|u|}$), with $\int k_n=1$ and $\int k_ne^{\eps|u|}\le2(1-\eps^2)^{-n}$; the double pole at $\pm\frac i2$ is unchanged, so the link with $R_1$ is kept. This suggests an analogue of \cref{thm:K} with the ring $\lambda_m(t)^2=\max\big(1040,[(t+\ln d+4)e^{t/2}]^{1/(2m-1)}\big)$ (for $m=2$, $d=7$: $\lambda_2^2\approx8.9\cdot10^4$ at $t=60$ instead of $7\cdot10^{14}$, with a floating-point error estimate $2.5\cdot10^{-3}$ on $t\in[0,60]$). We have not proved this variant: it is a numerical observation.
+(c) For a single operator, the analogous explicit ring $\lambda_F(t)^2=\max(500,(t+4)e^{t/2})$ of \cref{rem:Fexpl} gives an error at most $0.0163$, certified in ball arithmetic in the same way (\cref{app:proofs-trace}).
+\end{remark}
+
+\subsection{Choice of the partner and the criterion}
+\begin{lemma}[Choice of $d$]\label{lem:D}
+For every $\beta>\frac12$ and $y>0$ there exists a prime $d\equiv7\pmod8$ such that $L(s,\chi_d)\ne0$ in the rectangle $\{\beta\le\Re s\le1,\ |\Im s|\le y\}$, the real segment $[\beta,1]$ included. In fact, the set of primes $d\le X$, $d\equiv7\pmod8$, for which this fails has cardinality $O_{\beta,y}(X^{1-\eta'})$ for some $\eta'=\eta'(\beta)>0$.
+\end{lemma}
+\begin{proof}
+For a prime $d\equiv3\pmod4$, $\chi_d=(\cdot/d)$ is a real primitive character of conductor $d$. Heath-Brown's zero-density estimate for quadratic characters, deduced from his large sieve for real characters \cite[Thm.~3]{HeathBrown1995}, gives, for every fixed $\sigma>\frac12$ and $T\ge1$,
+\[
+\sum_{\chi}N(\sigma,T,\chi)\ll_{\sigma,T}X^{1-\eta(\sigma)}\qquad(\eta(\sigma)>0)
+\]
+over real primitive $\chi$ of conductor $\le X$, where $N(\sigma,T,\chi)$ counts zeros with $\Re\rho\ge\sigma$, $|\Im\rho|\le T$. Taking $\sigma=\beta$, $T=y$, the number of primes $d\le X$ for which $L(s,\chi_d)$ has a zero in the rectangle is $O(X^{1-\eta'})$, $\eta'=\eta(\beta)$, whereas the number of primes $d\le X$ with $d\equiv7\pmod8$ is $\gg X/\ln X$ by the prime number theorem for arithmetic progressions. Real zeros are included since the real segment lies in the rectangle, so no separate treatment of Siegel zeros is needed.
+\end{proof}
+Only the fact that the exponent is $<1$ for $\sigma>\frac12$ is used; Jutila's earlier estimate \cite{Jutila1975}, with exponent $\frac{7-6\sigma}{6-4\sigma}+\epsilon$ in $XT$, would serve equally well. The restriction to the class $d\equiv7\pmod8$ (for which $\chi_d(2)=1$) is made only to match the structure of the argument discussed in \cref{sec:alpoge}; \cref{lem:D} and \cref{thm:I} below hold verbatim for the set of all primes $d\equiv3\pmod4$.
+
+For a prime $d\equiv7\pmod8$ put $\lambda_d(t)^2=\max\big(1040,\lambda_1(d)^2,(t+\ln d+4)e^{t/2}\big)$, with $\lambda_1(d)$ as in \cref{prop:Pd}, and let $R_1^{(d)}$ denote $R_1$ for the character $\chi_d$.
+
+\paragraph{Origin of \cref{thm:I}.} Part (a) of the following theorem is classical in nature: it is Landau's theorem on Dirichlet integrals with non-negative integrands \cite[Lemma~15.1]{MontgomeryVaughan2007} applied to the explicit formula \eqref{eq:R1}, combined with a zero-density estimate that includes the real axis. The specific structure---a prime sum with the non-negative weights $\Lambda(n)(1-\chi_d(n))$, the choice of $d$ in a residue class by a density argument, and the sign of the residues---is that of the analytic endgame of the proof of GRH announced by Alp\"oge \cite{Alpoge2026}, as presented in \cite{Rubinstein2026} (see \cref{sec:alpoge}). A Lean development \cite{GRHLean} is linked from that page; we have not built or checked it, and nothing below relies on it.
+Our contribution is only part (b): the translation of the hypothesis into the language of the operators $\Hh_\lambda$, $\Hh^{(d)}_\lambda$, with the explicit errors of \cref{thm:T,thm:K}.
+
+\begin{theorem}[Difference-of-traces criterion]\label{thm:I}
+Let $\eps\in(0,\frac12)$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If for every prime $d\equiv7\pmod8$ there are $C_d,x_d$ with $R^{(d)}_1(x)\le C_dx^{-1/2+\eps}$ for all $x\ge x_d$, then $\zeta(s)\ne0$ for $\Re s>\frac12+\eps$.
+\item Suppose that for every prime $d\equiv7\pmod8$, with the data $(\lambda_1(d),\delta_\chi(\cdot,d))$ of \cref{prop:Pd} and $\delta^+=\frac32\delta_\chi$ (which determine $n_{*,\chi}$, the components $C(\rho')$ and hence $\mathcal D_d$), there are $C_d,T_d$ such that for all $t\ge T_d$, with $\lambda=\lambda_d(t)$,
+\[
+J_\lambda(t)-J^{(d)}_\lambda(t)\le C_de^{\eps t},
+\]
+and that the displacement term of \cref{prop:Td} stays bounded along $\lambda=\lambda_d(t)$:
+\[
+\textup{(H}_\delta\textup{)}\qquad\sup_{t\ge T_d}\mathcal D_d\big(t,\lambda_d(t)\big)<\infty .
+\]
+Then $\zeta(s)\ne0$ for $\Re s>\frac12+\eps$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(b)$\Rightarrow$(a): by \cref{prop:Td} for this $d$ (applicable by \cref{prop:Pd}, since $\lambda_d(t)\ge\lambda_1(d)$), $|E(t,\lambda_d(t),d)|$ is bounded by the tail term, which is bounded (as in the proof of \cref{thm:K}: $\cosh\frac t2\,\mathcal T(2\pi\lambda_d(t)^2-0.45)=O(1)$), plus the displacement term, which is bounded by (H$_\delta$). Since $\kappa_d e^{-t/2}$ and $e^{t/2}h(e^{-t})$ are bounded, the hypothesis of (b) gives $e^{t/2}R^{(d)}_1(e^t)\le C_d'e^{\eps t}$ for $t\ge T_d$, i.e.\ the hypothesis of (a).
+
+(a): Suppose $\zeta(\rho_0)=0$ with $\beta_0=\Re\rho_0>\frac12+\eps$. Choose $\beta\in(\frac12+\eps,\beta_0)$ and $d$ by \cref{lem:D} with $y=|\Im\rho_0|+1$; write $C=C_d$, $x_0=x_d$. Let $f(x)=Cx^{-1/2+\eps}-R^{(d)}_1(x)\ge0$ for $x\ge x_0$, and $\mathcal M(s)=\int_{x_0}^\infty f(x)x^{-s}\dd x$; since $R^{(d)}_1$ is bounded, $\mathcal M$ converges for $\Re s>1$. By \eqref{eq:R1}, written as $R_1^{(d)}(x)=\sum_{\rho}\frac{n_\zeta(\rho)-n_L(\rho)}{\rho(1-\rho)}x^{\rho-1}+\kappa_dx^{-1}+h(x^{-1})$ (sum over the distinct non-trivial zeros of $\zeta$ and $L(s,\chi_d)$ with multiplicities $n_\zeta$, $n_L$; it converges absolutely and uniformly in $x\ge1$), and $\int_{x_0}^\infty x^{\rho-1-s}\dd x=x_0^{\rho-s}/(s-\rho)$, $\mathcal M$ continues meromorphically to $\Re s>\frac12+\eps$: the series $\sum_\rho\frac{n_\zeta-n_L}{\rho(1-\rho)}\frac{x_0^{\rho-s}}{s-\rho}$ converges locally uniformly off the zeros because $\sum|\rho|^{-2}<\infty$, and the terms $Cx^{-1/2+\eps}$, $\kappa_dx^{-1}$, $h(x^{-1})$ give functions holomorphic in $\Re s>\frac12+\eps$. The only singularities in $\Re s>\frac12+\eps$ are simple poles at zeros $\rho$ of $\zeta$ or $L(s,\chi_d)$, with residue $(n_\zeta(\rho)-n_L(\rho))/(\rho(\rho-1))$. Every real point of $[\beta,\infty)$, including $\beta$ itself, is a regular point of $\mathcal M$: $\zeta(\sigma)<0$ for $0<\sigma<1$, $L(\sigma,\chi_d)\ne0$ on $[\beta,1]$ by the choice of $d$, and neither function vanishes for $\sigma>1$ (and $\mathcal M$ has no pole at $s=1$, the pole of $\zeta$ having been subtracted in $R_1$). Let $\sigma_c$ be the abscissa of convergence of $\mathcal M$. If $\sigma_c\ge\beta$, then by Landau's theorem \cite[Lemma~15.1]{MontgomeryVaughan2007} (the integrand is non-negative) the real point $\sigma_c$ is a singularity of $\mathcal M$, which is impossible. Hence $\sigma_c<\beta$ and $\mathcal M$ is holomorphic in $\Re s>\beta$. But $n_L(\rho_0)=0$ by the choice of $d$, so $\mathcal M$ has a pole at $\rho_0$, a contradiction.
+\end{proof}
+
+\begin{remark}
+(a) The criterion is only sufficient: the converse would require GRH for $L(s,\chi_d)$. Averaging over characters modulo $M$ gives the analogous statement for GRH, at the level of a conjecture for even characters $\ne\chi_0$ (mode $\psi_0$), which we have not treated.
+(b) For $d=7$, (P$_7$) holds with both data sets of \cref{prop:Pd}, and (H$_\delta$) holds for both, with $T_7=60$: for $t\ge60$ one has $\lambda_7(t)=\lambda(t)$, $\lambda(t)^2>10^{14}$, so both data sets use the closed form $\delta_\chi(\lambda,7)$ there, and the analytic bound of \cref{app:proofs-trace} (Step~T; it covers both definitions of $n_{*,\chi}$ and any $\delta^+<2\delta_\chi$) gives $\mathcal D_7(t,\lambda_7(t))\le e^{-2\cdot10^{12}}$. For the box-wise data with $\lambda_1(7)^2=1040$ (those of \cref{thm:K}) the displacement term is moreover certified to be $\le2.2\cdot10^{-7}$ for all $t\ge0$ along $\lambda(t)$ (\cref{app:proofs-trace}). For the size of $\mathcal D_d$ one uses, as in \cref{app:proofs-trace}, that $\operatorname{Lip}_{\operatorname{conv}C}(\phi_t)\le2\cosh(t(\frac12+\delta))(t+1)a^{-2}$ for a component with $|\Re z|\ge a\ge2$ on $\operatorname{conv}C$, provided $2n_*\delta^++\delta\le10^{-3}$. Since $\lambda_d(t)^2\ge te^{t/2}$ and, by \cref{prop:Pd}, $\mathcal D_d(t,\lambda)\ll_d e^{t(\frac12+\bar\delta)}(t+1)(\delta+\delta_\chi)\ln\lambda$, (H$_\delta$) would follow from an explicit bound $\delta(\lambda)+\delta_\chi(\lambda,d)=O(\lambda^{-3})$ as $\lambda\to\infty$. For $\delta$ this is provided by the closed form $\ln\delta\le-0.215\lambda^2/\ln\lambda^2$ of \cref{thm:R}(3), and for $\delta_\chi$, for every $d$, by the closed form of \cref{prop:Pd}. For $d\ne7$ we have not written out the explicit bound for $\mathcal D_d$ (the Lipschitz sums over all components, including those near the real axis, where only the distance $0.15/d$ from $\pm\frac i2$ is available, whereas for $d=7$ the zero-free box $|\Im s|\le4.4$ is used), so (H$_\delta$) is kept as a hypothesis in \cref{thm:I}(b).
+\end{remark}
+
+\begin{remark}[Modes and characters]\label{rem:modes}
+The pattern suggested by the WKB analysis is: for $\chi_0$ (i.e.\ $\zeta$) the mode $I_0\psi_4-I_4\psi_0$ with dipoles and $S_1$-coefficient $\frac94$; for even $\chi\ne\chi_0$ the mode $\psi_0$ (conjecturally no dipoles, coefficient $\frac14$); for odd quadratic $\chi_d$ the mode $\psi_1$ (no dipoles, coefficient $\frac34$). In general the coefficient of $\ln\frac{1+\sqrt{1-x^2}}2$ in the formal $S_1$ is $-\frac{2n+1}4$ for the mode $\psi_n$; for $n=1,4$ this coefficient enters the proved bounds (\cref{thm:G3,thm:G3d}, \cref{thm:DII}) only through the Taylor coefficients used there.
+\end{remark}

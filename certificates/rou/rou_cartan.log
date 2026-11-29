@@ -1,0 +1,15 @@
+paper parameters a=1.033, h=0.45:  R = [0.57854473 +/- 3.99e-9],  2eR = [3.1452952 +/- 3.14e-8],  eta = (1-1e-9) h/(8R) = [0.097226709 +/- 3.88e-10]
+H = 5.736175, sigma_min = -2.11230, slope B = H (1/2 - sigma_min) = 14.984582
+  T=6e+02: ln|zeta| >= -97.8803;  -ln zlb - B ln(T/2pi) = 29.5648
+  T=1e+03: ln|zeta| >= -105.5005;  -ln zlb - B ln(T/2pi) = 29.5305
+  T=1e+04: ln|zeta| >= -139.9575;  -ln zlb - B ln(T/2pi) = 29.4842
+  T=1e+06: ln|zeta| >= -208.9589;  -ln zlb - B ln(T/2pi) = 29.4791
+  T=1e+09: ln|zeta| >= -312.4687;  -ln zlb - B ln(T/2pi) = 29.4790
+  T=1e+12: ln|zeta| >= -415.9785;  -ln zlb - B ln(T/2pi) = 29.4790
+  T=1e+20: ln|zeta| >= -692.0047;  -ln zlb - B ln(T/2pi) = 29.4790
+  T=1e+40: ln|zeta| >= -1382.0703;  -ln zlb - B ln(T/2pi) = 29.4790
+  q=3: T=600: -ln zlb - B ln(qT/2pi) = 29.5648
+  q=7: T=600: -ln zlb - B ln(qT/2pi) = 29.5648
+  q=11: T=600: -ln zlb - B ln(qT/2pi) = 29.5648
+  q=19: T=600: -ln zlb - B ln(qT/2pi) = 29.5648
+  q=23: T=600: -ln zlb - B ln(qT/2pi) = 29.5648

@@ -1,0 +1,44 @@
+lam2=13 c=81.68 n=0 chi=80.9 (c^2/2=3336) 1-mu^2=7.1909e-70 |Phi_n(lam)|=1.2744e-34
+lam2=13 c=81.68 n=4 chi=724.2 (c^2/2=3336) 1-mu^2=4.9709e-60 |Phi_n(lam)|=1.0461e-29
+  n=0 Re s= -0.5 Im s=0.00c  |T|=2.053e-37 bound=2.721e-34 ratio=0.000754  [term1=1.09e-36 term2(C0=3)=2.71e-34] min C0 needed=0
+  n=4 Re s= -0.5 Im s=0.00c  |T|=1.985e-32 bound=2.234e-29 ratio=0.000889  [term1=9.09e-32 term2(C0=3)=2.22e-29] min C0 needed=0
+  n=h Re s= -0.5 Im s=0.00c  |T|=2.358e-32 bound=2.654e-29 ratio=0.000889  [term1=1.08e-31 term2(C0=3)=2.64e-29] min C0 needed=0
+  n=0 Re s= -0.5 Im s=0.25c  |T|=2.082e-37 bound=5.943e-34 ratio=0.00035  [term1=1.46e-35 term2(C0=3)=5.8e-34] min C0 needed=0
+  n=4 Re s= -0.5 Im s=0.25c  |T|=2.011e-32 bound=4.88e-29 ratio=0.000412  [term1=1.22e-30 term2(C0=3)=4.76e-29] min C0 needed=0
+  n=h Re s= -0.5 Im s=0.25c  |T|=2.389e-32 bound=5.797e-29 ratio=0.000412  [term1=1.44e-30 term2(C0=3)=5.65e-29] min C0 needed=0
+  n=0 Re s= -0.5 Im s=0.50c  |T|=2.175e-37 bound=9.404e-34 ratio=0.000231  [term1=4.45e-35 term2(C0=3)=8.96e-34] min C0 needed=0
+  n=4 Re s= -0.5 Im s=0.50c  |T|=2.092e-32 bound=7.724e-29 ratio=0.000271  [term1=3.7e-30 term2(C0=3)=7.35e-29] min C0 needed=0
+  n=h Re s= -0.5 Im s=0.50c  |T|=2.485e-32 bound=9.175e-29 ratio=0.000271  [term1=4.39e-30 term2(C0=3)=8.74e-29] min C0 needed=0
+  n=0 Re s= -0.5 Im s=0.90c  |T|=2.492e-37 bound=1.528e-33 ratio=0.000163  [term1=1.26e-34 term2(C0=3)=1.4e-33] min C0 needed=0
+  n=4 Re s= -0.5 Im s=0.90c  |T|=2.371e-32 bound=1.256e-28 ratio=0.000189  [term1=1.05e-29 term2(C0=3)=1.15e-28] min C0 needed=0
+  n=h Re s= -0.5 Im s=0.90c  |T|=2.817e-32 bound=1.491e-28 ratio=0.000189  [term1=1.24e-29 term2(C0=3)=1.37e-28] min C0 needed=0
+  n=0 Re s=  0.5 Im s=0.00c  |T|=5.713e-38 bound=7.539e-35 ratio=0.000758  [term1=2.14e-37 term2(C0=3)=7.52e-35] min C0 needed=0
+  n=4 Re s=  0.5 Im s=0.00c  |T|=5.488e-33 bound=6.189e-30 ratio=0.000887  [term1=1.78e-32 term2(C0=3)=6.17e-30] min C0 needed=0
+  n=h Re s=  0.5 Im s=0.00c  |T|=6.518e-33 bound=7.351e-30 ratio=0.000887  [term1=2.12e-32 term2(C0=3)=7.33e-30] min C0 needed=0
+  n=0 Re s=  0.5 Im s=0.25c  |T|=5.795e-38 bound=1.636e-34 ratio=0.000354  [term1=2.87e-36 term2(C0=3)=1.61e-34] min C0 needed=0
+  n=4 Re s=  0.5 Im s=0.25c  |T|=5.559e-33 bound=1.344e-29 ratio=0.000414  [term1=2.38e-31 term2(C0=3)=1.32e-29] min C0 needed=0
+  n=h Re s=  0.5 Im s=0.25c  |T|=6.603e-33 bound=1.596e-29 ratio=0.000414  [term1=2.83e-31 term2(C0=3)=1.57e-29] min C0 needed=0
+  n=0 Re s=  0.5 Im s=0.50c  |T|=6.051e-38 bound=2.572e-34 ratio=0.000235  [term1=8.73e-36 term2(C0=3)=2.48e-34] min C0 needed=0
+  n=4 Re s=  0.5 Im s=0.50c  |T|=5.783e-33 bound=2.112e-29 ratio=0.000274  [term1=7.26e-31 term2(C0=3)=2.04e-29] min C0 needed=0
+  n=h Re s=  0.5 Im s=0.50c  |T|=6.869e-33 bound=2.509e-29 ratio=0.000274  [term1=8.62e-31 term2(C0=3)=2.42e-29] min C0 needed=0
+  n=0 Re s=  0.5 Im s=0.90c  |T|=6.931e-38 bound=4.135e-34 ratio=0.000168  [term1=2.47e-35 term2(C0=3)=3.89e-34] min C0 needed=0
+  n=4 Re s=  0.5 Im s=0.90c  |T|=6.554e-33 bound=3.397e-29 ratio=0.000193  [term1=2.05e-30 term2(C0=3)=3.19e-29] min C0 needed=0
+  n=h Re s=  0.5 Im s=0.90c  |T|=7.785e-33 bound=4.035e-29 ratio=0.000193  [term1=2.44e-30 term2(C0=3)=3.79e-29] min C0 needed=0
+  n=0 Re s=  1.5 Im s=0.00c  |T|=1.59e-38 bound=2.21e-35 ratio=0.000719  [term1=6.24e-38 term2(C0=3)=2.2e-35] min C0 needed=0
+  n=4 Re s=  1.5 Im s=0.00c  |T|=1.517e-33 bound=1.814e-30 ratio=0.000836  [term1=5.19e-33 term2(C0=3)=1.81e-30] min C0 needed=0
+  n=h Re s=  1.5 Im s=0.00c  |T|=1.802e-33 bound=2.155e-30 ratio=0.000836  [term1=6.16e-33 term2(C0=3)=2.15e-30] min C0 needed=0
+  n=0 Re s=  1.5 Im s=0.25c  |T|=1.613e-38 bound=4.53e-35 ratio=0.000356  [term1=6.52e-37 term2(C0=3)=4.46e-35] min C0 needed=0
+  n=4 Re s=  1.5 Im s=0.25c  |T|=1.536e-33 bound=3.719e-30 ratio=0.000413  [term1=5.42e-32 term2(C0=3)=3.67e-30] min C0 needed=0
+  n=h Re s=  1.5 Im s=0.25c  |T|=1.825e-33 bound=4.418e-30 ratio=0.000413  [term1=6.44e-32 term2(C0=3)=4.35e-30] min C0 needed=0
+  n=0 Re s=  1.5 Im s=0.50c  |T|=1.684e-38 bound=7.092e-35 ratio=0.000237  [term1=1.98e-36 term2(C0=3)=6.89e-35] min C0 needed=0
+  n=4 Re s=  1.5 Im s=0.50c  |T|=1.598e-33 bound=5.824e-30 ratio=0.000274  [term1=1.64e-31 term2(C0=3)=5.66e-30] min C0 needed=0
+  n=h Re s=  1.5 Im s=0.50c  |T|=1.898e-33 bound=6.918e-30 ratio=0.000274  [term1=1.95e-31 term2(C0=3)=6.72e-30] min C0 needed=0
+  n=0 Re s=  1.5 Im s=0.90c  |T|=1.928e-38 bound=1.135e-34 ratio=0.00017  [term1=5.6e-36 term2(C0=3)=1.08e-34] min C0 needed=0
+  n=4 Re s=  1.5 Im s=0.90c  |T|=1.811e-33 bound=9.319e-30 ratio=0.000194  [term1=4.66e-31 term2(C0=3)=8.85e-30] min C0 needed=0
+  n=h Re s=  1.5 Im s=0.90c  |T|=2.151e-33 bound=1.107e-29 ratio=0.000194  [term1=5.53e-31 term2(C0=3)=1.05e-29] min C0 needed=0
+  max ratio 0 0.0007579
+  max ratio 4 0.0008887
+  max ratio h 0.0008887
+pointwise bounds, t in [2,50]
+  n=0: max |Phi(t lam)| t/(4|Phi(lam)|) = 0.02359 at t=2.08;  max |Phi'(t lam)| t/(8 pi lam |Phi(lam)|) = 0.02615 at t=2.2
+  n=4: max |Phi(t lam)| t/(4|Phi(lam)|) = 0.02354 at t=2.06;  max |Phi'(t lam)| t/(8 pi lam |Phi(lam)|) = 0.0267 at t=2.04

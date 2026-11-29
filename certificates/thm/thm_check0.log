@@ -1,0 +1,13 @@
+Legendre-Mellin k=0 s=0.5  diff=1.40e-22
+Legendre-Mellin k=0 s=(0.5 + 3.0j)  diff=2.45e-23
+Legendre-Mellin k=0 s=(2.2 - 1.0j)  diff=0.00e+00
+Legendre-Mellin k=2 s=0.5  diff=1.17e-22
+Legendre-Mellin k=2 s=(0.5 + 3.0j)  diff=1.22e-23
+Legendre-Mellin k=2 s=(2.2 - 1.0j)  diff=2.98e-42
+Legendre-Mellin k=6 s=0.5  diff=4.38e-23
+Legendre-Mellin k=6 s=(0.5 + 3.0j)  diff=7.65e-24
+Legendre-Mellin k=6 s=(2.2 - 1.0j)  diff=1.80e-43
+lam2=13: E_0..E_3 = ['6.22531365565', '31.1247403872', '55.7090425379', '79.9718934719']
+h(0) = 2.1269603e-60  h(lam) = 1.2426237e-29
+Mh(1/2)*lam^0 = -0.386123335702297  W(0) = (1.1342856283425 + 0.0j)
+FL2: h(0) = 2.1269603168626296e-60  h(lam) = 1.2426236750405797e-29  Mh(z=0) = -0.38612333570229657

@@ -1,0 +1,51 @@
+=== lam^2=3.0  c=18.8496  eps=0.3333  (dps 56, 4s)
+  E_0: 6.02962427635  dev=-0.253561  -eps(n^2+n+3/2)/2=-0.25  bound C_K eps^1/2=15.93
+  E_2: 30.1089717394  dev=-1.30695  -eps(n^2+n+3/2)/2=-1.25  bound C_K eps^1/2=73.98
+  E_4: 52.682847279  dev=-3.86582  -eps(n^2+n+3/2)/2=-3.58333  bound C_K eps^1/2=132.0
+  E_6: 73.551898913  dev=-8.12951  -eps(n^2+n+3/2)/2=-7.25  bound C_K eps^1/2=190.1
+  n=0: ||psi-phi||=0.008729  bound(L2.4)=0.020496  ratio=0.426   Delta=23.826
+        |mu-1|=6.3723e-16  bound 2||psi-phi||+sqrt(tau)=0.01749
+        Agmon a=1: ||e^|x| psi||^2=1.6744 <= 72.033;   |psi(lam)|=1.1695e-7 <= 268.9
+  n=4: ||psi-phi||=0.084231  bound(L2.4)=0.37754  ratio=0.223   Delta=17.003
+        |mu-1|=8.7032e-9  bound 2||psi-phi||+sqrt(tau)=0.1764
+        Agmon a=1: ||e^|x| psi||^2=5.7694 <= 1200.3;   |psi(lam)|=0.000405 <= 685.9
+  n=0: 1-lambda_n=1.2745e-15  <= 3tau_k=8.619e-5;  Fuchs asympt=1.3055e-15 ratio=0.976236
+  n=4: 1-lambda_n=1.7406e-8  <= 3tau_k=0.02386;  Fuchs asympt=2.8127e-8 ratio=0.618853
+  h(0)=7.0944891e-9  (mu0-mu4)psi0(0)psi4(0)=7.0944891e-9
+  n=0: dln(lambda)/dc=2.5134117e-15  2Psi(1)^2/c=2.5134117e-15;  |Psi(1)|=1.5391e-7 vs Gemini26 asympt 1.56868e-7 ratio 0.98114
+  n=4: dln(lambda)/dc=3.0143975e-8  2Psi(1)^2/c=3.0143975e-8;  |Psi(1)|=0.000533011 vs Gemini26 asympt 0.000728135 ratio 0.73202
+  time 21s
+=== lam^2=5.0  c=31.4159  eps=0.2  (dps 67, 6s)
+  E_0: 6.131941052  dev=-0.151244  -eps(n^2+n+3/2)/2=-0.15  bound C_K eps^1/2=12.34
+  E_2: 30.6465901306  dev=-0.769336  -eps(n^2+n+3/2)/2=-0.75  bound C_K eps^1/2=57.3
+  E_4: 54.3061908454  dev=-2.24248  -eps(n^2+n+3/2)/2=-2.15  bound C_K eps^1/2=102.3
+  E_6: 77.057857852  dev=-4.62355  -eps(n^2+n+3/2)/2=-4.35  bound C_K eps^1/2=147.2
+  n=0: ||psi-phi||=0.0050808  bound(L2.4)=0.011928  ratio=0.426   Delta=24.363
+        |mu-1|=1.0159e-26  bound 2||psi-phi||+sqrt(tau)=0.01016
+        Agmon a=1: ||e^|x| psi||^2=1.674 <= 73.123;   |psi(lam)|=5.3064e-13 <= 342.5
+  n=4: ||psi-phi||=0.046068  bound(L2.4)=0.16644  ratio=0.277   Delta=20.509
+        |mu-1|=1.2984e-18  bound 2||psi-phi||+sqrt(tau)=0.09217
+        Agmon a=1: ||e^|x| psi||^2=5.7728 <= 1269.1;   |psi(lam)|=5.8052e-9 <= 786.4
+  n=0: 1-lambda_n=2.0207e-26  <= 3tau_k=1.423e-7;  Fuchs asympt=2.0497e-26 ratio=0.985883
+  n=4: 1-lambda_n=2.5968e-18  <= 3tau_k=0.0001113;  Fuchs asympt=3.4075e-18 ratio=0.762085
+  h(0)=1.0877006e-18  (mu0-mu4)psi0(0)psi4(0)=1.0877006e-18
+  n=0: dln(lambda)/dc=4.0083624e-26  2Psi(1)^2/c=4.0083624e-26;  |Psi(1)|=7.93494e-13 vs Gemini26 asympt 8.02447e-13 ratio 0.98884
+  n=4: dln(lambda)/dc=4.797333e-18  2Psi(1)^2/c=4.797333e-18;  |Psi(1)|=8.6808e-9 vs Gemini26 asympt 1.03464e-8 ratio 0.83901
+  time 30s
+=== lam^2=8.0  c=50.2655  eps=0.125  (dps 83, 11s)
+  E_0: 6.18895697974  dev=-0.0942283  -eps(n^2+n+3/2)/2=-0.09375  bound C_K eps^1/2=9.758
+  E_2: 30.9398477943  dev=-0.476079  -eps(n^2+n+3/2)/2=-0.46875  bound C_K eps^1/2=45.3
+  E_4: 55.1704324556  dev=-1.37824  -eps(n^2+n+3/2)/2=-1.34375  bound C_K eps^1/2=80.84
+  E_6: 78.8626572238  dev=-2.81875  -eps(n^2+n+3/2)/2=-2.71875  bound C_K eps^1/2=116.4
+  n=0: ||psi-phi||=0.0031247  bound(L2.4)=0.0073337  ratio=0.426   Delta=24.657
+        |mu-1|=5.7443e-27  bound 2||psi-phi||+sqrt(tau)=0.006249
+        Agmon a=1: ||e^|x| psi||^2=1.6738 <= 73.733;   |psi(lam)|=4.39e-21 <= 378.9
+  n=4: ||psi-phi||=0.027486  bound(L2.4)=0.090446  ratio=0.304   Delta=22.314
+        |mu-1|=1.3414e-26  bound 2||psi-phi||+sqrt(tau)=0.05497
+        Agmon a=1: ||e^|x| psi||^2=5.7809 <= 1306.8;   |psi(lam)|=1.312e-16 <= 811.1
+  n=0: 1-lambda_n=1.0899e-42  <= 3tau_k=1.024e-11;  Fuchs asympt=1.0996e-42 ratio=0.991223
+  n=4: 1-lambda_n=1.0158e-33  <= 3tau_k=2.073e-8;  Fuchs asympt=1.198e-33 ratio=0.847915
+  h(0)=4.3119374e-34  (mu0-mu4)psi0(0)psi4(0)=4.3119374e-34
+  n=0: dln(lambda)/dc=2.1688216e-42  2Psi(1)^2/c=2.1688216e-42;  |Psi(1)|=7.38298e-21 vs Gemini26 asympt 7.43444e-21 ratio 0.99308
+  n=4: dln(lambda)/dc=1.9371675e-33  2Psi(1)^2/c=1.9371675e-33;  |Psi(1)|=2.2065e-16 vs Gemini26 asympt 2.45393e-16 ratio 0.89917
+  time 47s

@@ -1,0 +1,61 @@
+# Lemma T at C2 = 1e+12 (ln C2 = 27.63)
+n=4 R0=8 Mout=168.3: complex rays E <= 0.002348  (Lmid 0.00234, Lout 3.05e-12, spread 6.817e-06 [c-independent part 6.596e-06], S 0.00233, e^K 3.98);  real ray E <= 6.904e-06 (u_0 4.53e-14, L_fwd 1.66e-10, L_b 8.65e-08)
+     term W0 (outer, U_N^out numerator)          <= 3.370e-19   ~ c^-1.5 (ln c)^0
+     term U*                                     <= 6.733e-46   ~ c^-4 (ln c)^0
+     term S_out                                  <= 3.045e-12   ~ c^-1 (ln c)^0
+     term (J-N) U*                               <= 6.733e-34   ~ c^-3 (ln c)^0
+     term L_tail                                 <= 6.773e-35   ~ c^-3 (ln c)^0
+     term dD = 2 sup phi2 + dX terms             <= 1.163e-14   ~ c^-1 (ln c)^1
+     term spread: arc                            <= 1.367e-07   ~ c^-0.5 (ln c)^1.5
+     term spread: radial c-dependent             <= 8.450e-08   ~ c^-0.5 (ln c)^1.5
+     term spread: dX terms                       <= 1.441e-88   ~ c^-8 (ln c)^1
+     term Z_* A1a                                <= 5.850e-04   ~ c^-1.25 (ln c)^0
+     term A1b = N^2 dbar                         <= 3.820e-26   ~ c^-3 (ln c)^5
+     term U_N (e^{F(N)} Z_* + N)                 <= 9.341e-08   ~ c^-0.5 (ln c)^3.25
+     term u_0                                    <= 4.531e-14   ~ c^-1 (ln c)^0
+     term u_2                                    <= 1.379e-16   ~ c^-1 (ln c)^0
+     term ubar                                   <= 1.379e-16   ~ c^-1 (ln c)^0
+     term L_fwd                                  <= 1.656e-10   ~ c^-0.5 (ln c)^0
+     term real: Z_* A1a                          <= 2.429e-32   ~ c^-3 (ln c)^0
+     term real: A1b                              <= 3.820e-26   ~ c^-3 (ln c)^5
+     term real: U_N (e^{F(N)} Z_* + N)           <= 8.645e-08   ~ c^-0.5 (ln c)^3.25
+n=4 R0=6 Mout=168.3: complex rays E <= 0.01939  (Lmid 0.0194, Lout 3.05e-12, spread 6.817e-06 [c-independent part 6.596e-06], S 0.0187, e^K 6.4);  real ray E <= 6.904e-06 (u_0 4.53e-14, L_fwd 1.66e-10, L_b 8.65e-08)
+     term W0 (outer, U_N^out numerator)          <= 3.370e-19   ~ c^-1.5 (ln c)^0
+     term U*                                     <= 6.733e-46   ~ c^-4 (ln c)^0
+     term S_out                                  <= 3.045e-12   ~ c^-1 (ln c)^0
+     term (J-N) U*                               <= 6.733e-34   ~ c^-3 (ln c)^0
+     term L_tail                                 <= 6.773e-35   ~ c^-3 (ln c)^0
+     term dD = 2 sup phi2 + dX terms             <= 1.163e-14   ~ c^-1 (ln c)^1
+     term spread: arc                            <= 1.367e-07   ~ c^-0.5 (ln c)^1.5
+     term spread: radial c-dependent             <= 8.450e-08   ~ c^-0.5 (ln c)^1.5
+     term spread: dX terms                       <= 1.441e-88   ~ c^-8 (ln c)^1
+     term Z_* A1a                                <= 2.914e-03   ~ c^-1.25 (ln c)^0
+     term A1b = N^2 dbar                         <= 3.820e-26   ~ c^-3 (ln c)^5
+     term U_N (e^{F(N)} Z_* + N)                 <= 1.071e-07   ~ c^-0.5 (ln c)^3.25
+     term u_0                                    <= 4.531e-14   ~ c^-1 (ln c)^0
+     term u_2                                    <= 1.379e-16   ~ c^-1 (ln c)^0
+     term ubar                                   <= 1.379e-16   ~ c^-1 (ln c)^0
+     term L_fwd                                  <= 1.656e-10   ~ c^-0.5 (ln c)^0
+     term real: Z_* A1a                          <= 2.429e-32   ~ c^-3 (ln c)^0
+     term real: A1b                              <= 3.820e-26   ~ c^-3 (ln c)^5
+     term real: U_N (e^{F(N)} Z_* + N)           <= 8.645e-08   ~ c^-0.5 (ln c)^3.25
+n=0 R0=6 Mout=7.6: complex rays E <= 2.02e-08  (Lmid 7.07e-09, Lout 1.38e-13, spread 1.313e-08 [c-independent part 1.257e-14], S 7.07e-09, e^K 1.21);  real ray E <= 2.48e-08 (u_0 2.73e-14, L_fwd 5.83e-09, L_b 5.84e-09)
+     term W0 (outer, U_N^out numerator)          <= 1.522e-20   ~ c^-1.5 (ln c)^0
+     term U*                                     <= 3.040e-47   ~ c^-4 (ln c)^0
+     term S_out                                  <= 1.375e-13   ~ c^-1 (ln c)^0
+     term (J-N) U*                               <= 3.040e-35   ~ c^-3 (ln c)^0
+     term L_tail                                 <= 3.058e-36   ~ c^-3 (ln c)^0
+     term dD = 2 sup phi2 + dX terms             <= 7.860e-16   ~ c^-1 (ln c)^1
+     term spread: arc                            <= 9.237e-09   ~ c^-0.5 (ln c)^1.5
+     term spread: radial c-dependent             <= 3.894e-09   ~ c^-0.5 (ln c)^1.5
+     term spread: dX terms                       <= 4.620e-92   ~ c^-8 (ln c)^1
+     term Z_* A1a                                <= 3.687e-28   ~ c^-3 (ln c)^0
+     term A1b = N^2 dbar                         <= 1.419e-27   ~ c^-3 (ln c)^5
+     term U_N (e^{F(N)} Z_* + N)                 <= 5.843e-09   ~ c^-0.5 (ln c)^1.5
+     term u_0                                    <= 2.731e-14   ~ c^-1 (ln c)^0
+     term u_2                                    <= 1.456e-14   ~ c^-1 (ln c)^0
+     term ubar                                   <= 1.456e-14   ~ c^-1 (ln c)^0
+     term L_fwd                                  <= 5.825e-09   ~ c^-0.5 (ln c)^0
+     term real: Z_* A1a                          <= 4.187e-35   ~ c^-3 (ln c)^0
+     term real: A1b                              <= 1.419e-27   ~ c^-3 (ln c)^5
+     term real: U_N (e^{F(N)} Z_* + N)           <= 5.843e-09   ~ c^-0.5 (ln c)^1.5

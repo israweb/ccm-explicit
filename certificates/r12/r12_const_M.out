@@ -1,0 +1,12 @@
+M n=4 rho=0.5: B(|p|=0.75,|eta|=1/5) <= 2 (cells 96064);  T <= 6.6e-17;  sum_(j<8)|c| = 5.19e-43
+      M* <= 0.407212 (coef sum),  M* <= 0.289555 (grid+Lipschitz);  grid max |theta|/rho^8 = 0.250752   [93s]
+      split: M80 <= 5.931e-44, M81 <= 1.73469, M9 <= 0.236195, 2T+low <= 1.32e-16
+      G_n(rho) <= 3.86923  (cells 31560)
+M n=4 rho=0.6: B(|p|=0.85,|eta|=1/5) <= 2 (cells 184376);  T <= 7.66e-17;  sum_(j<8)|c| = 5.95e-43
+      M* <= 0.447903 (coef sum),  M* <= 0.320857 (grid+Lipschitz);  grid max |theta|/rho^8 = 0.275817   [297s]
+      split: M80 <= 1.582e-44, M81 <= 1.73469, M9 <= 0.264646, 2T+low <= 1.53e-16
+      G_n(rho) <= 4.08393  (cells 34088)
+M n=4 rho=0.75: B(|p|=1.0,|eta|=1/5) <= 3.773 (cells 1629088);  T <= 1.66e-16;  sum_(j<8)|c| = 7.93e-43
+      M* <= 0.540954 (coef sum),  M* <= 0.395765 (grid+Lipschitz);  grid max |theta|/rho^8 = 0.338117   [1392s]
+      split: M80 <= 3.563e-45, M81 <= 1.73469, M9 <= 0.335785, 2T+low <= 3.32e-16
+      G_n(rho) <= 4.65268  (cells 63408)

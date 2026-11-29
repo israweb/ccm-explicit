@@ -1,0 +1,16 @@
+orders 15
+L^1 x^2 (order 1): 1  S-series: 1  ok=True
+L^1 x^4 (order 3): 1/12  S-series: 1/12  ok=True
+L^1 x^6 (order 5): 1/40  S-series: 1/40  ok=True
+L^1 x^8 (order 7): 5/448  S-series: 5/448  ok=True
+L^1 x^10 (order 9): 7/1152  S-series: 7/1152  ok=True
+L^1 x^12 (order 11): 21/5632  S-series: 21/5632  ok=True
+L^1 x^14 (order 13): 33/13312  S-series: 33/13312  ok=True
+L^1 x^16 (order 15): 143/81920  S-series: 143/81920  ok=True
+L^0 x^2 (order 2): 13/16  S1-series: 13/16  ok=True
+L^0 x^4 (order 4): 43/128  S1-series: 43/128  ok=True
+L^0 x^6 (order 6): 77/384  S1-series: 77/384  ok=True
+L^0 x^8 (order 8): 571/4096  S1-series: 571/4096  ok=True
+L^0 x^10 (order 10): 1079/10240  S1-series: 1079/10240  ok=True
+L^0 x^12 (order 12): 4127/49152  S1-series: 4127/49152  ok=True
+L^0 x^14 (order 14): 7957/114688  S1-series: 7957/114688  ok=True

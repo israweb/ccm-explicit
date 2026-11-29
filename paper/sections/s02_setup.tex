@@ -1,0 +1,197 @@
+% =====================================================================
+\section{Setup and notation}\label{sec:setup}
+% =====================================================================
+
+\subsection{Parameters}
+Throughout, $\lambda>1$ and
+\[
+c=2\pi\lambda^2,\qquad \eps=\lambda^{-2},\qquad \nu=c^{-1},\qquad L=\ln\lambda^2,\qquad s=\tfrac12+iz,\qquad x=\frac{z}{2c}=\frac{z}{4\pi\lambda^2}.
+\]
+We write $z=t+iy$ when convenient. The basic rectangles are
+\[
+\Pi=\{|\Re z|\le c,\ |\Im z|\le 1\},\qquad \Pi(x_0)=\{|\Re z|\le 2cx_0,\ |\Im z|\le1\},
+\]
+so $\Pi=\Pi(\tfrac12)$, and the three zones (for a parameter $R_0>0$)
+\[
+\ZI(R_0)=\{|\Re z|\le R_0\},\quad \ZII(R_0)=\{R_0\le|\Re z|\le10\sqrt c\},\quad \ZIII=\{10\sqrt c\le|\Re z|\le c\},
+\]
+all intersected with $|\Im z|\le1$.
+
+\subsection{Prolate spheroidal functions}
+Let $\Pro_\lambda=-\frac{\mathrm d}{\mathrm dx}\big((\lambda^2-x^2)\frac{\mathrm d}{\mathrm dx}\big)+4\pi^2\lambda^2x^2$ on $(-\lambda,\lambda)$. Under $x=\lambda\tau$ it becomes the classical prolate operator $-\frac{\mathrm d}{\mathrm d\tau}(1-\tau^2)\frac{\mathrm d}{\mathrm d\tau}+c^2\tau^2$ on $(-1,1)$ with bandwidth parameter $c$. We use the following standard facts \cite{SlepianPollak1961,Slepian1965,ORX2013}.
+
+\begin{enumerate}[label=(F\arabic*)]
+\item\label{F1} $\Pro_\lambda$ has simple eigenvalues $\chi_0(c)<\chi_1(c)<\cdots$ with real-analytic eigenfunctions $\psi_n$ of parity $(-1)^n$, normalised by $\|\psi_n\|_{L^2(-\lambda,\lambda)}=1$ and $\psi_n(0)>0$ ($n$ even), $\psi_n'(0)>0$ ($n$ odd); they form an orthonormal basis of $L^2(-\lambda,\lambda)$ and extend to entire functions. Moreover $\psi_n(\pm\lambda)\neq0$.
+\item\label{F2} With $Qf(x)=\int_{-\lambda}^{\lambda}e^{-2\pi ixy}f(y)\dd y$, one has $Q\psi_n=\mu_n\psi_n$, $|\mu_n|^2=\lambda_n(c)\in(0,1)$ decreasing in $n$, and $\mu_n=\sqrt{\lambda_n(c)}$ for $n\equiv0\pmod4$. We put $D_n(c)=1-\lambda_n(c)$.
+\item\label{F3} (Slepian's identity) $\frac{\mathrm d}{\mathrm dc}\ln\lambda_n(c)=\frac2c\Psi_n(1)^2$, where $\Psi_n(\tau)=\lambda^{1/2}\psi_n(\lambda\tau)$; in particular $D_n(c)$ is decreasing in $c$.
+\item\label{F4} (Hellmann--Feynman) $\chi_n(c)$ is real-analytic and increasing in $c$.
+\end{enumerate}
+We write $\widehat f(y)=\int_\R f(x)e^{-2\pi ixy}\dd x$, extend $\psi_n$ by zero outside $[-\lambda,\lambda]$, and denote by $\widehat\psi_n$ its Fourier transform; on $[-\lambda,\lambda]$, $\widehat\psi_n=\mu_n\psi_n$, while outside it is the ``Fourier tail''. By \ref{F2} and Parseval, $\|\widehat\psi_n\|^2_{L^2(|y|>\lambda)}=D_n(c)$.
+
+As $\lambda\to\infty$, $\Pro_\lambda/\lambda^2=A_\eps:=-\frac{\mathrm d}{\mathrm dx}(1-\eps x^2)\frac{\mathrm d}{\mathrm dx}+4\pi^2x^2$ tends to the harmonic oscillator $A_0=-\frac{\mathrm d^2}{\mathrm dx^2}+4\pi^2x^2$ with Hermite functions $\varphi_n$ and eigenvalues $E_n^0=2\pi(2n+1)$; we write $E_n=\chi_n/\lambda^2$.
+
+\subsection{\texorpdfstring{The mode, the kernel and $F_\lambda$}{The mode, the kernel and F_lambda}}
+Following \cite[\S7]{CCM25}, let $I_n=\int_{-\lambda}^{\lambda}\psi_n$ and
+\begin{equation}\label{eq:mode}
+h_\lambda=I_0\psi_4-I_4\psi_0\quad\text{on }[-\lambda,\lambda],\qquad h_\lambda=0\ \text{outside},
+\end{equation}
+so that $\int h_\lambda=0$. Let $\Ecal(f)(u)=u^{1/2}\sum_{n\ge1}f(nu)$ $(u>0)$ and
+\[
+k_\lambda=\Ecal(h_\lambda)\big|_{[\lambda^{-1},\lambda]},\qquad \kev_\lambda(t)=\tfrac12\big(k_\lambda(e^t)+k_\lambda(e^{-t})\big)\quad(|t|\le L/2),
+\]
+\begin{equation}\label{eq:F}
+F_\lambda(z)=\int_{-L/2}^{L/2}k_\lambda(e^t)\cos(zt)\dd t=\int_{-L/2}^{L/2}\kev_\lambda(t)e^{izt}\dd t .
+\end{equation}
+$F_\lambda$ is entire of exponential type $\le L/2$, even, and real on $\R$ and on $i\R$. Let $M_h(s)=\int_0^\lambda h_\lambda(x)x^{s-1}\dd x$ and, for a single mode, $M_n(s)=\int_0^\lambda\psi_n(x)x^{s-1}\dd x$.
+
+\begin{lemma}[Hermite limit; {\cite[Lemma~7.1]{CCM25}}]\label{lem:hermite}
+As $\lambda\to\infty$, $I_0\to2^{1/4}$, $I_4\to2^{3/4}\sqrt3/4$, $h_\lambda\to h_\infty=\frac{4\sqrt3\pi}{3}x^2(2\pi x^2-3)e^{-\pi x^2}$, and
+\[
+\int_0^\infty h_\infty(x)x^{s-1}\dd x=\tfrac{2}{\sqrt3}\,g(s)\qquad\text{identically in }s .
+\]
+\end{lemma}
+\begin{proof}
+Since $\int_0^\infty x^{2k}e^{-\pi x^2}x^{s-1}\dd x=\tfrac12\pi^{-(s+2k)/2}\Gamma(\tfrac{s+2k}2)$, we get
+\[
+\int_0^\infty h_\infty(x)x^{s-1}\dd x=\frac{4\sqrt3}{3}\cdot\frac12\pi^{-s/2}\Gamma\big(\tfrac s2\big)\Big[2\,\frac s2\Big(\frac s2+1\Big)-3\,\frac s2\Big]=\frac{2}{\sqrt3}\,g(s).
+\] The convergence statements follow from \cref{lem:quasimode} below.
+\end{proof}
+The normalisation of \eqref{eq:mode} differs from \cite{CCM25} only by the factor $2/\sqrt3$; the condition $\int h_\lambda=0$ removes the pole of $\zeta$ at $s=1$.
+
+\subsection{The exact decomposition}
+Put
+\begin{equation}\label{eq:W-R}
+W(z)=\frac12\Big[\frac{M_h(s)}{g(s)}+\frac{M_h(1-s)}{g(1-s)}\Big],\qquad R(z)=-\tfrac12\big[R_G(s)+R_G(1-s)\big],
+\end{equation}
+where $R_G(s)=\int_0^{1/\lambda}u^{s-1}\sum_{n\ge1}h_\lambda(nu)\dd u$ for $\Re s>0$ (continued below), and
+\begin{equation}\label{eq:pole-part}
+\Pcal_\lambda(z)=\frac{h_\lambda(0)}4\Big[\frac{\lambda^{-s}}{s}+\frac{\lambda^{s-1}}{1-s}\Big].
+\end{equation}
+
+\begin{lemma}[Exact decomposition]\label{lem:decomp}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $R_G$ extends meromorphically to $\C$ with a single simple pole at $s=0$, of residue $-h_\lambda(0)/2$, and $\int_{1/\lambda}^{\lambda}k_\lambda(u)u^{s-1/2}\frac{\mathrm du}u=\zeta(s)M_h(s)-R_G(s)$.
+\item $F_\lambda=W\,\Xi+R$ on $\C$.
+\item $W$ is meromorphic with simple poles only at $z=\pm\frac i2$, with $\Res_{z=i/2}W=\frac i2h_\lambda(0)$; the poles of $W\Xi$ and $R$ cancel, and $R-\Pcal_\lambda$ is entire.
+\item With $\Wt_n(s)=M_n(s)/(\pi^{-s/2}\Gamma(\frac s2))$ and $\Wt_h=I_0\Wt_4-I_4\Wt_0$ (entire functions),
+\begin{equation}\label{eq:W-tilde}
+W(z)=\frac{\Wt_h(s)+\Wt_h(1-s)}{s(s-1)} .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For $\Re s>1$, Fubini gives $\int_0^\infty\Ecal(h)(u)u^{s-1/2}\frac{\mathrm du}u=\sum_n n^{-s}M_h(s)=\zeta(s)M_h(s)$. Splitting $(0,\infty)$ into $(0,\lambda^{-1})$, $[\lambda^{-1},\lambda]$ and $(\lambda,\infty)$ (where the integrand vanishes) gives (i) for $\Re s>1$; since $M_h(1)=\frac12\int h=0$, $\zeta M_h$ is holomorphic at $s=1$, and $R_G:=\zeta M_h-\Phi_\lambda$ continues $R_G$. The only pole comes from $-\frac{h(0)}2\int_0^{1/\lambda}u^{s-1}\dd u=-\frac{h(0)}{2s}\lambda^{-s}$, cf.\ \eqref{eq:RG-poisson} below. Substituting $u=e^t$ in \eqref{eq:F}, $F_\lambda=\frac12[\Phi_\lambda(s)+\Phi_\lambda(1-s)]$; inserting (i) and $\zeta(s)=\Xi/g(s)$, $\zeta(1-s)=\Xi/g(1-s)$ gives (ii). For (iii), $1/g$ is entire with zeros at $1,-2,-4,\dots$ while $M_h$ has simple poles at $0,-2,-4,\dots$ (evenness of $h$); hence $M_h/g$ is holomorphic except at $s=0$, where $M_h(s)=h(0)/s+O(1)$ and $g(0)=-1$, so $\Res_{s=0}M_h/g=-h(0)$; since $\mathrm ds=i\,\mathrm dz$, $\Res_{z=i/2}W=\frac12\cdot\frac{-h(0)}{i}=\frac i2h(0)$. The pole of $R$ at $z=\pm\frac i2$ comes from $\Pcal_\lambda$, and $F_\lambda$ is entire, so the poles cancel. Finally (iv) follows from $g(s)=\frac12s(s-1)\pi^{-s/2}\Gamma(\frac s2)$ and the symmetry $g(1-s)=\frac12s(s-1)\pi^{-(1-s)/2}\Gamma(\frac{1-s}2)$.
+\end{proof}
+
+\begin{remark}
+The statement ``$W\to2/\sqrt3$ on compact subsets of $\C$'' is literally false because of the poles at $\pm\frac i2$; however $h_\lambda(0)=O(c^{9/2}e^{-2c})$ (\cref{lem:h0}), and $W$ has a zero within $|h_\lambda(0)|$ of each pole (\cref{thm:D}). Numerically $h_\lambda(0)=2.13\cdot10^{-60}$ at $\lambda^2=13$.
+\end{remark}
+
+\subsection{The operator}\label{sec:operator}
+Let $D_0=-i\frac{\mathrm d}{\mathrm dt}$ on $L^2(\R/L\Z)$ with domain $H^1(\R/L\Z)$; it is self-adjoint with eigenvalues $\omega_n=2\pi n/L$ and eigenvectors $e_n(t)=L^{-1/2}e^{i\omega_nt}$. Extend $\kev_\lambda$ $L$-periodically; since $\kev_\lambda$ is even, the extension is continuous at $t\equiv L/2$. On the other hand $k_\lambda(u)=u^{1/2}\sum_{n\le\lambda/u}h_\lambda(nu)$ jumps by $-(\lambda/n)^{1/2}h_\lambda(\lambda)$ when $u$ increases through $\lambda/n$. At $t_0=\ln(\lambda/2)$, $\lambda^2>4$, the jump of $\kev_\lambda(t)=\frac12(k_\lambda(e^t)+k_\lambda(e^{-t}))$ is therefore $-\frac12(\lambda/2)^{1/2}h_\lambda(\lambda)$ if $\lambda^2/2\notin\Z$ and $\frac12h_\lambda(\lambda)\big((2/\lambda)^{1/2}-(\lambda/2)^{1/2}\big)$ if $\lambda^2/2\in\Z$; in both cases it is non-zero iff $h_\lambda(\lambda)\ne0$. Since $\psi_0,\psi_4>0$ at $\pm\lambda$ (\cref{lem:watson} and the number of sign changes) and $I_0,I_4>0$, $h_\lambda(\lambda)=I_0\psi_4(\lambda)-I_4\psi_0(\lambda)$ is a difference of two positive numbers. The following lemma shows that the first one dominates.
+
+\begin{lemma}[The edge value of $h_\lambda$; computer-assisted]\label{lem:hlam}
+For $\lambda^2\ge23.88$,
+\[
+0<\frac{I_4\psi_0(\lambda)}{I_0\psi_4(\lambda)}\le e^{-12.97},\qquad\text{hence}\qquad h_\lambda(\lambda)\ge(1-e^{-12.97})\,I_0\psi_4(\lambda)>0 .
+\]
+Consequently $\kev_\lambda\notin H^1(\R/L\Z)$ for $\lambda^2\ge23.88$.
+\end{lemma}
+\begin{proof}
+The proof uses only \cref{lem:watson} and \cref{prop:C-forms} (form (a) at $s=1$), which do not involve the operator. Let $\Gamma_n$, $\Kcal_n=K_ne^{\Gamma_n}$ and $Y^{(n)}_7$ be as in \S\ref{sec:weight}, with $K_n=\psi_n(\lambda)k_c$, $k_c=e^c2^{-1/4}(8\pi c)^{-1/2}>0$ (\cref{lem:watson}). Since $\Wt_n(1)=M_n(1)=I_n/2$, form (a) at $s=1$ reads $I_n=2\psi_n(\lambda)k_ce^{\Gamma_n}Y^{(n)}_7(1)e^{\delta_n}$ with real $\delta_n$ (here $\psi_n(\lambda)>0$ by the sign convention of \cref{lem:watson}, $\Gamma_n$ is real, and $Y^{(n)}_7(1)>0$ for $n=0,4$, so that $\rho_0>0$ and $\ln\rho_0$ is real), $|\delta_n|\le E^{(1)}_n$; for $\lambda^2\ge23.88$, $E^{(1)}_4+E^{(1)}_0\le0.0270+0.00157$ (\cref{tab:En}). Hence
+\[
+\rho:=\frac{I_4\psi_0(\lambda)}{I_0\psi_4(\lambda)}=\rho_0\,e^{\delta_4-\delta_0},\qquad \ln\rho_0=\Gamma_4-\Gamma_0+\ln Y^{(4)}_7(1)-\ln Y^{(0)}_7(1).
+\]
+$\ln\rho_0$ is an explicit function of $c$: in $\Gamma_4-\Gamma_0=[\ln Y^{(3)}(40;X_4)-\ln Y^{(3)}(40;X_0)]-[\ln Y^{(4)}_7(40)-\ln Y^{(0)}_7(40)]$ the terms $c\Phi(w)$ and the $X$-independent part of $A_1$ cancel (\cref{prop:wkb}; $w=20/c$), leaving $\frac{X_4-X_0}4(\ln w-\ln(1+q))+\nu(A_2(w;X_4)-A_2(w;X_0))+\nu^2(A_3(w;X_4)-A_3(w;X_0))$, with the exact $X_n$ enclosed as in \cref{thm:chi}. Writing $u=w+q$, the only singular term as $\nu\to0$ is $\mathcal C(\nu)\ln(u-1)$, whose coefficient is $\mathcal C(\nu)=\frac{X_4-X_0}4+\nu\frac{X_4^2-X_0^2}{32}+O(\nu^2)=2+O(\nu^2)$ (the terms of order $\nu$ cancel because $\kappa^{(4)}_1-\kappa^{(0)}_1=10$); after extracting it, $\ln\rho_0-2\ln\nu$ is a ball-arithmetic expression in $\nu$, and $\nu^2\ln\nu$ is enclosed separately. On $2861$ cells covering $\nu\in(0,\frac1{150}]$ this gives $\ln\rho_0\le-13.0009$ (the maximum is attained on the cell adjacent to $c=150$; \texttt{src/hlam/hlam\_sign.py}, \texttt{certificates/hlam/hlam\_sign.log}). For orientation only: the true ratio satisfies $\rho c^2\to\frac3{64}$, whereas the certified values give $\ln\rho_0+2\ln c\to-3.06028$, i.e.\ $\rho_0c^2\to0.9999934\cdot\frac3{64}$; the difference $6.6\cdot10^{-6}$ is the $c$-independent spread of \cref{lem:C-tail} and lies within the asymptotic bound $E^{(1)}_4+E^{(1)}_0\le6.93\cdot10^{-6}$ ($c\ge10^{12}$). Hence $\ln\rho\le-13.0009+0.0286\le-12.97$. Finally $h_\lambda(\lambda)=I_0\psi_4(\lambda)(1-\rho)$, and $\kev_\lambda\notin H^1$ by the jump computed above.
+\end{proof}
+Numerically, the ratio $h_\lambda(\lambda)/(c^{5/2}e^{-c})$ equals $61.35$, $62.80$, $63.70$ at $\lambda^2=13,20,30$ and approaches $65.49=2^7\sqrt{2\pi/24}$; in particular $h_\lambda(\lambda)>0$ also at the smaller values of $\lambda$ used in \cref{app:certificates}. For $2<\lambda^2<23.88$ we have no proof that $h_\lambda(\lambda)\ne0$; there \cref{def:H} and \cref{prop:operator} hold verbatim under this condition, and nothing in \cref{sec:remainder,sec:weight,sec:rouche} or in the finite-section certificates of \cref{app:certificates} uses the operator.
+
+\begin{definition}\label{def:H}
+Let $\lambda^2\ge23.88$ (or, more generally, $\lambda^2>4$ with $h_\lambda(\lambda)\ne0$). On $\mathcal D=\{w+a\kev_\lambda:\ w\in H^1(\R/L\Z),\ w(L/2)=0,\ a\in\C\}$ define $\Hh_\lambda(w+a\kev_\lambda)=-iw'$.
+\end{definition}
+Formally, $\Hh_\lambda=D_0-\bar\kev^{-1}|D_0\kev_\lambda\rangle\langle\delta_{L/2}|$ with $\bar\kev=\kev_\lambda(L/2)$: this is a rank-one perturbation of $D_0$ of the type considered in \cite[\S5]{CCM25}, with the vector built from $k_\lambda$ instead of the Weil minimiser $\xi_\lambda$; \cref{def:H} avoids any assumption $\bar\kev\ne0$.
+
+\begin{proposition}\label{prop:operator}
+$\Hh_\lambda$ is a closed operator with non-empty resolvent set, and
+\[
+\sigma(\Hh_\lambda)=\{0\}\cup\Zset(F_\lambda),
+\]
+where $\Zset(F_\lambda)$ is the zero set of $F_\lambda$; $0$ is an eigenvalue with one-dimensional eigenspace spanned by $\kev_\lambda$, and $F_\lambda(0)\ne0$ for $\lambda^2\ge45.6$ (\cref{thm:R}(2)). Each $z_0\in\Zset(F_\lambda)$ is an eigenvalue whose algebraic multiplicity equals the order of the zero.
+\end{proposition}
+\begin{proof}
+The representation $v=w+a\kev_\lambda$ is unique because $\kev_\lambda\notin H^1$ (\cref{lem:hlam}). Put $\widehat v_n=\langle e_n,v\rangle$ and note $\widehat\kev_n=L^{-1/2}F_\lambda(\omega_n)$ since $\kev_\lambda$ is even. The cardinal series for the Paley--Wiener function $F_\lambda$ (type $L/2$, nodes $\omega_n$) gives, with symmetric summation,
+\begin{equation}\label{eq:cardinal}
+\sum_{n\in\Z}\frac{(-1)^n\widehat\kev_n}{\omega_n-z}=-\frac{L^{1/2}}2\,\frac{F_\lambda(z)}{\sin(Lz/2)}\qquad(z\notin\tfrac{2\pi}L\Z).
+\end{equation}
+Let $f\in L^2$ and $z\notin\{0\}\cup\frac{2\pi}L\Z$. The equation $(\Hh_\lambda-z)(w+a\kev)=f$ reads $(\omega_n-z)\widehat w_n=\widehat f_n+za\widehat\kev_n$, together with $w(L/2)=L^{-1/2}\sum(-1)^n\widehat w_n=0$, i.e.
+\[
+\sum_n\frac{(-1)^n\widehat f_n}{\omega_n-z}+za\sum_n\frac{(-1)^n\widehat\kev_n}{\omega_n-z}=0 .
+\]
+By \eqref{eq:cardinal} this determines $a$ uniquely iff $F_\lambda(z)\ne0$, and then $\widehat w_n(\omega_n-z)\in\ell^2$, so $w\in H^1$ and the resolvent is bounded; if $F_\lambda(z)=0$ and $f=0$, $a=1$ gives an eigenvector. At $z=\omega_n$, $n\ne0$, the $n$-th equation reads $0=\widehat f_n+\omega_na\widehat\kev_n$; if $F_\lambda(\omega_n)\ne0$ it fixes $a$, and $\widehat w_n$ is fixed by $w(L/2)=0$, so $\omega_n\in\rho(\Hh_\lambda)$; if $F_\lambda(\omega_n)=0$ one obtains an eigenvector as before. For $z=0$, $\Hh_\lambda\kev_\lambda=0$, and the kernel is one-dimensional.
+
+\emph{Multiplicity.} Let $R_0(z)=(D_0-z)^{-1}$ and $\ell_z(g)=L^{1/2}(R_0(z)g)(L/2)=\sum_n(-1)^n\widehat g_n/(\omega_n-z)$. Solving the equations above for $z\notin\frac{2\pi}L\Z\cup\Zset(zF_\lambda)$ gives the Krein-type resolvent formula
+\[
+(\Hh_\lambda-z)^{-1}f=R_0(z)f-\frac{\ell_z(f)}{z\,\ell_z(\kev_\lambda)}\,v(z),\qquad v(z)=\kev_\lambda+zR_0(z)\kev_\lambda,
+\]
+and by \eqref{eq:cardinal} $z\,\ell_z(\kev_\lambda)=-\frac12zF_\lambda(z)/\sin(Lz/2)$. Let $z_0\ne0$ be a zero of $F_\lambda$ of order $m$ with $z_0\notin\frac{2\pi}L\Z$. Near $z_0$, $R_0$, $\ell_z$ and $v$ are holomorphic, $\ell_{z_0}\ne0$, and $v(z_0)\ne0$ because $v(z_0)-\kev_\lambda\in H^1$ while $\kev_\lambda\notin H^1$; the scalar $1/(z\ell_z(\kev_\lambda))$ has a pole of order exactly $m$. Hence $z_0$ is an isolated point of the spectrum, the resolvent has a pole of order exactly $m$ there (the coefficient of $(z-z_0)^{-m}$ is a non-zero multiple of $\ell_{z_0}(\cdot)\,v(z_0)$), and the Riesz projection, the residue of the second term, has range in $\operatorname{span}\{v(z_0),v'(z_0),\dots,v^{(m-1)}(z_0)\}$, so its rank $r$ is at most $m$. On the other hand, the order of the pole of the resolvent at an isolated eigenvalue with finite-rank Riesz projection is at most the rank of that projection, so $m\le r$. Thus the algebraic multiplicity is $m$; equivalently, the Weinstein--Aronszajn (perturbation) determinant of the pair $(\Hh_\lambda,D_0)$, which is the scalar $-z\,\ell_z(\kev_\lambda)$ up to a non-vanishing holomorphic factor, vanishes to order $m$ at $z_0$ (cf.\ \cite[\S IV.6]{Kato1995}). If $z_0\in\frac{2\pi}L\Z$, the same argument applies with $D_0$ replaced by the self-adjoint operator $D_\theta=-i\frac{\mathrm d}{\mathrm dt}$ with boundary condition $w(L)=e^{i\theta}w(0)$, $\theta\notin2\pi\Z$, whose spectrum $\frac{2\pi\Z+\theta}L$ avoids $z_0$; both $D_0$ and $D_\theta$ extend the same symmetric operator $-i\frac{\mathrm d}{\mathrm dt}$ on $\{w\in H^1:\ w(L/2)=0\}$ of which $\Hh_\lambda$ is a one-dimensional extension, so the resolvent formula has the same form, with an analogous cardinal series at the shifted nodes.
+\end{proof}
+
+Thus all statements about the zeros of $F_\lambda$ are statements about the non-trivial spectrum of $\Hh_\lambda$. In numerical work one uses the even-sector secular function: with $C_0=L^{-1/2}F_\lambda(0)$ and $C_n=(-1)^n(2/L)^{1/2}F_\lambda(\omega_n)$ $(n\ge1)$, \eqref{eq:cardinal} gives
+\begin{equation}\label{eq:secular}
+G(z^2):=C_0+\sqrt2\,z^2\sum_{n\ge1}\frac{C_n}{z^2-\omega_n^2}=\frac{L^{1/2}}2\,\frac{zF_\lambda(z)}{\sin(Lz/2)} ,
+\end{equation}
+and its truncations $G_N$ define finite matrices (rational functions of $x=z^2$) whose roots are certified in \cref{app:certificates}.
+
+\subsection{Spectral input}
+We record the spectral facts about $\psi_0,\psi_4$ that are used later.
+
+\begin{lemma}[Spectral gap]\label{lem:gap}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Let $\tau_K^2=\sum_{j\le K}\int_{|x|>\lambda}\varphi_{2j}^2$ $(=O(\lambda^{4K-1}e^{-2\pi\lambda^2}))$. If $\eps\le\frac1{16}$, $\tau_K^2\le\frac12$, $4\pi^2\eps^{-1/2}>4\pi(4K+1)+\frac{\pi^2}4\eps^{1/2}$ and $k\le K$, then $-C_K\eps^{1/2}\le E_{2k}-2\pi(4k+1)\le2\pi(4k+1)\frac{\tau_K^2}{1-\tau_K^2}$ with $C_K=8\pi(4K+1)+\frac{\pi^2}4$.
+\item \textup{(computer-assisted)} For $13\le\lambda^2\le1000$ the distance from $E_n^0$ to the other even eigenvalues satisfies $\Delta_0\ge24.53$ and $\Delta_4\ge22.63$; together with (i), $\Delta_n\ge4\pi$ for all $\lambda^2\ge13$, $n\in\{0,4\}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Upper bound: min-max on $\operatorname{span}(\varphi_0,\varphi_2,\dots,\varphi_{2k})|_{[-\lambda,\lambda]}$, using $1-\eps x^2\le1$ and $\|\varphi|_{[-\lambda,\lambda]}\|^2\ge(1-\tau_k^2)\|\varphi\|^2_{L^2(\R)}$ for $\varphi$ in this span (Cauchy--Schwarz), which gives $E_{2k}\le E^0_{2k}/(1-\tau_k^2)$. Lower bound: IMS localisation with $J_1^2+J_2^2=1$ at scale $R=\eps^{-1/4}$; the pointwise identity $\sum_i|(J_if)'|^2=|f'|^2+(J_1'^2+J_2'^2)|f|^2$ (no integration by parts, hence no boundary terms despite the degeneration of $1-\eps x^2$ at $\pm\lambda$) gives $q_\eps[f]=\sum_iq_\eps[J_if]-\int(1-\eps x^2)(J_1'^2+J_2'^2)|f|^2$, and the inner/outer zones are controlled by $1-\eps x^2\ge1-4\eps R^2=1-4\eps^{1/2}$ and $4\pi^2x^2\ge4\pi^2R^2$; the third condition on $\eps$ makes $E_{2k}+\frac{\pi^2}{4R^2}<4\pi^2R^2$ by the upper bound, so the outer part can be discarded, and min-max for $A_0$ gives $E^0_{2k}(1-4\eps^{1/2})\le E_{2k}+\frac{\pi^2}4\eps^{1/2}$. (ii) Sturm bisection on the infinite Jacobi matrix of $\Pro_\lambda$ in the Legendre basis with a tail lemma (438 nodes in $c$), combined with monotonicity \ref{F4}; see \cref{app:certificates}.
+\end{proof}
+An improved IMS bound $\chi_{2k}\ge(4k+1)c-(4k+1)(\sqrt{4k+1}+\ell)^2-\frac{\pi^2c}{4\ell^2}$ ($\ell>0$ a localisation parameter) shows $\chi_6-\chi_4>0$ for $c\ge120$.
+
+\begin{lemma}[Quasimodes]\label{lem:quasimode}
+Let $\rho_n=\eps\|(x^2\varphi_n')'\|_{L^2(\R)}$ (so $\|(x^2\varphi_0')'\|=\sqrt{33}/4$, $\|(x^2\varphi_4')'\|=\sqrt{3553}/4$), $\tau$ the Hermite tail beyond $\lambda$. For $n\in\{0,4\}$ and $\lambda^2\ge13$, $\|\psi_n-\varphi_n\|\le\rho_n/\Delta_n+\tau+\rho_n^2/\Delta_n^2$; in particular $\|\psi_0-\varphi_0\|\le0.115\eps$ and $\|\psi_4-\varphi_4\|\le1.19\eps$.
+\end{lemma}
+\begin{proof}
+On $[-\lambda,\lambda]$, $(A_\eps-E_n^0)\varphi_n=\eps(x^2\varphi_n')'$. Integrating by parts (boundary terms vanish because $1-\eps x^2=0$ at $\pm\lambda$) one has $\|(A_\eps-E)f\|^2=\sum_m|E_m-E|^2|\langle f,\psi_m\rangle|^2$ for $f\in C^2[-\lambda,\lambda]$; combine with \cref{lem:gap}.
+\end{proof}
+\Cref{lem:quasimode} is essentially \cite[Lemma~7.2]{CCM25} (there in sup norm, with order $\lambda^{-2}$, via Meixner--Sch\"afke and Fuchs); the explicit $L^2$ constants are ours.
+
+\begin{theorem}[Eigenvalues $\chi_0,\chi_4$; computer-assisted constants]\label{thm:chi}
+Let $q=2n+1$ and $X_7^{(n)}(\nu)=q-\sum_{a=1}^7\kappa^{(n)}_a\nu^a$, where $\kappa_a^{(n)}\in\mathbb Q$ are the coefficients of the classical expansion \cite{MeixnerSchafke1954,Flammer1957}, $\kappa_1=\frac{q^2+5}8$, $\kappa_2=\frac{q(q^2+11)}{64}$. Then
+\[
+\Big|\frac{\chi_0}c-X^{(0)}_7\Big|\le\frac{667}{c^8}\ (c\ge40),\qquad \Big|\frac{\chi_4}c-X^{(4)}_7\Big|\le\frac{9.08\cdot10^6}{c^8}\ (c\ge150),
+\]
+the latter constant improving to $3.20\cdot10^6$ for $c\ge300$ and $2.08\cdot10^6$ for $c\ge1000$. In particular $E_{2k}=2\pi(4k+1)-\frac{8k^2+4k+3}4\eps+O(\eps^2)$ for $k=0,2$.
+\end{theorem}
+\begin{proof}
+Write $\Pro_\lambda/c=H+\nu B$ on the even subspace. A Rayleigh--Schr\"odinger quasimode of order $3$ is computed in exact rational arithmetic; the Kato--Temple inequality \cite{Kato1949,Temple1928} with the IMS gap above and explicit Hermite-tail bounds yields the stated inequalities, whose constants are verified in ball arithmetic. For $n=4$ and $c<150$ the IMS gap is not positive, which is the origin of the threshold $\lambda^2\ge23.88$ in \cref{sec:weight}.
+\end{proof}
+The expansion itself is classical; what is new are the explicit error constants (overestimated by factors $\approx15$ and $\approx26$ compared with certified Sturm enclosures).
+
+\begin{lemma}[Size of $h_\lambda(0)$]\label{lem:h0}
+$h_\lambda(0)=(\mu_0-\mu_4)\psi_0(0)\psi_4(0)$, $I_n=\mu_n\psi_n(0)$ for even $n$, and for $c\ge40$
+\[
+|h_\lambda(0)|\le\frac{D_4(c)}{\sqrt2\,\lambda}\sqrt{(1+2\sqrt{\chi_0})(1+2\sqrt{\chi_4})}=O\big(c^{9/2}e^{-2c}\big),
+\]
+with an explicit constant from \cref{thm:Lambda}; also $|h_\lambda(0)|\le6.6\cdot10^{-15}$ for $\lambda^2\ge13$.
+\end{lemma}
+\begin{proof}
+Evaluating $Q\psi_n=\mu_n\psi_n$ at $0$ gives $I_n=\mu_n\psi_n(0)$, whence the formula for $h_\lambda(0)$. Since $\mu_0=\sqrt{\lambda_0}>\mu_4=\sqrt{\lambda_4}$, $0<\mu_0-\mu_4\le1-\sqrt{\lambda_4}\le D_4$. Finally $\psi_n(0)^2=\lambda^{-1}\Psi_n(0)^2$, and for even $n$ we have $\Psi_n(0)^2\le(1+2\sqrt{\chi_n})/\sqrt2$. Indeed, $\Psi=\Psi_n$ satisfies $\int_{-1}^1\Psi^2=1$ and $\int_{-1}^1\big((1-\tau^2)\Psi'^2+c^2\tau^2\Psi^2\big)=\chi_n$; by evenness $\int_0^1\Psi^2=\frac12$ and $\int_0^{1/\sqrt2}\Psi'^2\le2\int_0^1(1-\tau^2)\Psi'^2\le\chi_n$. Averaging $\Psi(0)^2\le\Psi(\tau)^2+2\int_0^{1/\sqrt2}|\Psi\Psi'|$ over $\tau\in[0,1/\sqrt2]$ and using Cauchy--Schwarz gives $\Psi(0)^2\le\sqrt2\cdot\frac12+2\cdot\frac1{\sqrt2}\sqrt{\chi_n}$. Insert \cref{thm:Lambda}.
+\end{proof}
+
+\subsection{Convergence on compact sets}
+\begin{theorem}[{\cite[Lemma~7.3]{CCM25}} on substrips; extension to $\C$]\label{thm:A}
+For every compact $K\subset\C$ there are $C_K,\lambda_K$ with $\sup_K|F_\lambda-\frac2{\sqrt3}\Xi|\le C_K\eps^{1/2}$ for $\lambda\ge\lambda_K$. Consequently (Hurwitz), for every bounded Jordan domain $D$ with $\Xi\ne0$ on $\partial D$, $F_\lambda$ and $\Xi$ have the same number of zeros in $D$ for $\lambda\ge\lambda_D$.
+\end{theorem}
+\begin{proof}
+The complete proof is given in \cref{app:proofs-conv}. In outline: on compact sets avoiding $\pm\frac i2$, $W-\frac2{\sqrt3}=O(\eps^{1/2})$ by the maximum principle applied to the entire function $(M_h-M_\infty)(s)\,s/g(s)$, using the quasimode bounds of \cref{lem:quasimode} in the form norm and an Agmon estimate for $\psi_n$; $R=O(\lambda^{-N})$ for every $N$ by the Euler--Maclaurin formula applied to $\sum_nh_\lambda(nu)$, the interior derivatives of $\psi_n$ being bounded through the Fourier representation of \ref{F2} and the edge values $h^{(k)}_\lambda(\lambda)$ being $O(\lambda^{C_k}e^{-\lambda})$; since $F_\lambda-\frac2{\sqrt3}\Xi$ is entire, the maximum principle on a circle $|z|=\rho\ne\frac12$ gives the bound inside, including near $\pm\frac i2$.
+\end{proof}
+In the substrips $|\Im z|<\frac12$ this is \cite[Lemma~7.3]{CCM25}; the extension to $\C$ and the counting statement are straightforward and we do not claim novelty for them, but since \cref{thm:bridge} uses the statement outside the strip we give a complete proof. In the compact zone the true rate is $\eps$, see \cref{thm:G3}. All further results concern \emph{growing} windows.

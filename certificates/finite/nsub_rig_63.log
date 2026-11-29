@@ -1,0 +1,16 @@
+
+=== THEOREM lam2=63: N=N_sub=505, edge om_N=765.8473  (645s, prec 3200 bits, Legendre terms 572)
+   prolate eigenvectors enclosed rigorously: ||error||_2 <= 0.0e+00 (psi_0), 0.0e+00 (psi_4); eigenvalue isolation by Sturm count: ok
+   rigorous coefficient error bound B = 0.0e+00; max radius of normalized coefficient balls = 0.0e+00
+   all 505 eigenvalues real, positive and simple: True
+   rigorous count of zeta zeros below the edge (Turing): 464; certified by sign change of xi: 464, enclosures disjoint: True
+   eigenvalues strictly below the edge: 464
+      k= 1  eigenvalue 14.1347251417   |eigenvalue - gamma_k| <= 1.00e-30
+      k= 2  eigenvalue 21.0220396388   |eigenvalue - gamma_k| <= 1.00e-30
+      k= 5  eigenvalue 32.9350615877   |eigenvalue - gamma_k| <= 1.00e-30
+      k=10  eigenvalue 49.7738324777   |eigenvalue - gamma_k| <= 1.00e-30
+      k=20  eigenvalue 77.1448400689   |eigenvalue - gamma_k| <= 1.00e-30
+      k=50  eigenvalue 143.1118458076   |eigenvalue - gamma_k| <= 1.00e-30
+      k=100  eigenvalue 236.5242296658   |eigenvalue - gamma_k| <= 1.00e-30
+      k=150  eigenvalue 318.8531042563   |eigenvalue - gamma_k| <= 1.00e-30
+   remaining eigenvalues: [766.025, 770.857, 781.766, 791.81, 804.532, 817.225, 832.567, 848.137, 866.341, 885.037, 906.506, 928.771, 954.087, 980.573, 1010.539, 1042.149, 1077.857, 1115.84, 1158.796, 1204.897, 1257.222, 1313.935, 1378.697, 1449.702, 1531.51, 1622.45, 1728.54, 1848.524, 1990.933, 2155.652, 2355.969, 2594.926, 2896.054, 3271.924, 3772.784, 4445.707, 5435.32, 6966.848, 9772.446, 16210.514, 49133.61]

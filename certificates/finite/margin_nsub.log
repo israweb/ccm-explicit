@@ -1,0 +1,12 @@
+=== THEOREM lam2=5: N=N_sub=13
+   MARGIN: pole-free root pairs: 3; critical perturbation rho = 2.36e-09 at z* = 48.838 (between roots 9,10 of 13)
+           margins of sign flips: |G(inf)|/sqrt(1+2N) = 8.19e-09, |C_0| = 6.61e-01, min|C_j| = 2.31e-09, |C_N| = 2.31e-09
+=== THEOREM lam2=13: N=N_sub=60
+   MARGIN: pole-free root pairs: 14; critical perturbation rho = 3.32e-30 at z* = 140.090 (between roots 48,49 of 60)
+           margins of sign flips: |G(inf)|/sqrt(1+2N) = 1.02e-29, |C_0| = 5.40e-01, min|C_j| = 1.34e-30, |C_N| = 1.65e-30
+=== THEOREM lam2=20: N=N_sub=111
+   MARGIN: pole-free root pairs: 24; critical perturbation rho = 3.61e-49 at z* = 231.654 (between roots 97,98 of 111)
+           margins of sign flips: |G(inf)|/sqrt(1+2N) = 2.31e-48, |C_0| = 5.03e-01, min|C_j| = 4.06e-49, |C_N| = 4.06e-49
+=== THEOREM lam2=30: N=N_sub=193
+   MARGIN: pole-free root pairs: 48; critical perturbation rho = 5.13e-76 at z* = 347.090 (between roots 167,168 of 193)
+           margins of sign flips: |G(inf)|/sqrt(1+2N) = 2.96e-75, |C_0| = 4.73e-01, min|C_j| = 9.31e-77, |C_N| = 2.48e-76

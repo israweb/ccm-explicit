@@ -1,0 +1,105 @@
+% =====================================================================
+\section{Introduction}\label{sec:intro}
+% =====================================================================
+
+\subsection{Background}
+The Hilbert--P\'olya philosophy asks for a self-adjoint operator whose spectrum is the set of ordinates $\gamma$ of the non-trivial zeros $\rho=\tfrac12+i\gamma$ of the Riemann zeta function. Among the many realisations of the zeros as spectral data (see e.g.\ \cite{Connes1999,BerryKeating1999} and the references there), the recent work of Connes, Consani and Moscovici \cite{CCM25} stands out by its concreteness. They consider the scaling operator on the multiplicative interval $[\lambda^{-1},\lambda]$, i.e.\ $D_0=-i\,\mathrm d/\mathrm dt$ on a circle of length $L=\ln\lambda^2$, and its rank-one perturbations, and they observe numerically that suitable perturbations have spectra matching the low zeros of $\zeta$ with striking accuracy. Two vectors play a role in \cite{CCM25}:
+\begin{enumerate}[label=(\alph*)]
+\item the minimal vector $\xi_\lambda$ of the Weil quadratic form restricted to the window; for it the perturbed operator $D^{(\lambda,N)}_{\log}$ is self-adjoint and, under simplicity and evenness assumptions, its regularised determinant (at truncation level $N$) is proportional to $\widehat{\xi_\lambda}$ \cite[Thm.~1.1, Thm.~5.10]{CCM25};
+\item an explicit ``educated guess'' $k_\lambda=\Ecal(h_\lambda)$, where $\Ecal(f)(u)=u^{1/2}\sum_{n\ge1}f(nu)$ and $h_\lambda$ is the unique (up to scaling) combination of the prolate spheroidal functions $\psi_0,\psi_4$ with vanishing integral.
+\end{enumerate}
+From \cite{CCM25} we use precisely the following: the construction of $k_\lambda$ and its Hermite limit \cite[Lemma~7.1]{CCM25}; the sup-norm quasimode estimate \cite[Lemma~7.2]{CCM25}; the convergence $\widehat{k_\lambda}\to\Xi$ uniformly on closed substrips of $|\Im z|<\frac12$ \cite[Lemma~7.3]{CCM25}; the monotonicity of the lowest eigenvalue $\mu_\lambda$ of the Weil form in $\lambda$ \cite[(3.27)]{CCM25}; and the implication $\mu_\lambda\to0\Rightarrow$ RH \cite[Cor.~3.8]{CCM25}. Positivity of the Weil form is Weil's criterion \cite{Weil1952}, see also \cite{CC23}. Connes and van Suijlekom \cite[Thm.~1.2]{CvS25} proved that, under the simplicity and evenness assumptions, $\widehat{\xi_\lambda}$ has only real zeros. Connes--Consani--Moscovici point out that a proof that the spectra converge would establish RH via Hurwitz's theorem, and identify the closeness of $k_\lambda$ to $\xi_\lambda$ as the main remaining obstacle \cite[\S\S7--8]{CCM25}.
+
+\subsection{What this paper does}
+This paper is a quantitative study of the explicit side (b). Our object is the entire function
+\[
+F_\lambda(z)=\int_{-L/2}^{L/2}k_\lambda(e^t)\cos(zt)\dd t=\widehat{k_\lambda}(z),
+\]
+and the question is how precisely, and in how large a window, its zeros follow those of $\Xi$. We do \emph{not} study the self-adjoint operators $D^{(\lambda,N)}_{\log}$ of \cite{CCM25}, nor the Weil minimiser $\xi_\lambda$. To keep a spectral language we attach to $k_\lambda$ a closed rank-one perturbation $\Hh_\lambda$ of $D_0$ whose non-zero spectrum is exactly the zero set of $F_\lambda$ (\cref{prop:operator}), for every $\lambda^2\ge23.88$; the construction needs $h_\lambda(\lambda)\ne0$, which is certified in \cref{lem:hlam}; $\Hh_\lambda$ is our own construction, modelled on \cite[\S5]{CCM25} but built from $k_\lambda$, and it is \emph{not} self-adjoint. The proposition holds for any even Paley--Wiener function of the appropriate type, so the operator adds no information beyond the zeros of $F_\lambda$: every ``spectral'' or ``trace'' statement below is a statement about the zeros of the explicit entire function $F_\lambda$, and through the Rouch\'e theorem about the zeros of $\Xi$. We use the operator language because it is the language of \cite{CCM25} and because it makes the comparison with that programme transparent.
+
+We work with $c=2\pi\lambda^2$, $\eps=\lambda^{-2}$, $s=\tfrac12+iz$ and $x=z/(2c)$, so that the ``spectral edge'' $|z|=4\pi\lambda^2$ corresponds to $|x|=1$. The main line of the paper is: the exact decomposition $F_\lambda=W\Xi+R$; an upper bound for $R$ and a lower bound for $W$; and the explicit Rouch\'e theorem that follows from them; everything else (traces, partner operators, criteria) is derived from it.
+
+\subsection{Main results}
+Let $\Xi(z)=\xi(\tfrac12+iz)$ and $g(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(\tfrac s2)$, so that $\Xi(z)=g(s)\zeta(s)$. Define
+\begin{equation}\label{eq:S-S1}
+S(x)=2\big(x\arcsin x+\sqrt{1-x^2}-1\big),\qquad S_1(x)=-\tfrac94\ln\frac{1+\sqrt{1-x^2}}2-\tfrac14\ln(1-x^2),
+\end{equation}
+and the \emph{domination exponent} $\Theta(x)=2+S(x)-\pi x$, which decreases from $\Theta(0)=2$ to $\Theta(1)=0$ (\cref{lem:Theta}); $\Theta(\tfrac12)=\sqrt3-\pi/3=0.68485\ldots$. Let $\Pi=\{|\Re z|\le c,\ |\Im z|\le 1\}$.
+
+\begin{mainthm}[Remainder; \cref{thm:B}]\label{thm:intro-B}
+There are an explicit meromorphic $W$ with simple poles only at $\pm\frac i2$, an entire $R$ and an explicit pole part $\Pcal_\lambda$, with simple poles at $\pm\frac i2$ cancelling those of $W\Xi$, such that $F_\lambda=W\,\Xi+R$ on $\C$ and, for $z\in\Pi$,
+\[
+|R(z)-\Pcal_\lambda(z)|\le K(c)\,c^{11/4}e^{-c},\qquad K(c)\le 75\ (c\ge40),\quad K(c)\le 53.71\ (c\ge240).
+\]
+On the real line the bound improves to $K_\R(c)\,c^{9/4}e^{-c}$ with $K_\R\le137$ $(c\ge40)$. For $|z\mp\frac i2|\ge\frac12$ the pole part is tiny: $|\Pcal_\lambda|\le|h_\lambda(0)|\lambda^{1/2}=O(c^{19/4}e^{-2c})$ on $\Pi$.
+\end{mainthm}
+
+The proof (\cref{sec:remainder}) combines a Poisson-summation identity, a Fourier-tail lemma for prolate functions based on Liouville--Green estimates, and explicit non-asymptotic bounds
+\[
+1-\lambda_n(c)\le A_n\,c^{n+1/2}e^{-2c}\qquad(n=0,1,4,\ c\ge20)
+\]
+for the Slepian eigenvalues (\cref{thm:Lambda}), with $A_0\le15.00$, $A_1\le117.4$, $A_4\le2533.3$ for $c\ge240$. The rate $c^{n+1/2}e^{-2c}$ is the true one: it is that of Fuchs' asymptotic formula \cite{Fuchs1964}, and our constants exceed Fuchs' by a factor $\approx2.1$. The classical theory of Slepian, Pollak and Landau \cite{SlepianPollak1961,LandauPollak1961,LandauPollak1962,Slepian1965} and the modern treatment \cite{ORX2013} give asymptotics, while the non-asymptotic bounds we found in the literature, notably those of Bonami, Jaming and Karoui \cite{BJK2021}, have the weaker rate $e^{-c}$ (of the form $1-\lambda_n(c)\le C c^{-1/2}(2c)^n e^{-c}/n!$). We could not locate a non-asymptotic bound with the rate $e^{-2c}$; such bounds may be of independent interest in time--frequency analysis.
+
+\begin{mainthm}[The weight $W$; \cref{thm:G3,thm:DII,thm:Mb,thm:D}; constants computer-assisted]\label{thm:intro-D}
+Let $\lambda^2\ge100$. Then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item in the rectangle $\Pi$, $W$ has, besides its two simple poles at $\pm\frac i2$, exactly two zeros $\pm z_*$; they are simple, purely imaginary and $|z_*-\frac i2|<|h_\lambda(0)|=O(c^{9/2}e^{-2c})$ (``dipoles'');
+\item for $|\Re z|\le10$: $W=-\frac{h_\lambda(0)}{2(\frac14+z^2)}+\Omega(z,\eps)+O^*(C_\Rcal\eps^2)$ with an explicit rational--algebraic $\Omega$ and explicit $C_\Rcal$;
+\item for $8\le|\Re z|\le10\sqrt c$: $\big|\ln W-\ln\frac{2}{\sqrt3}-\pi\lambda^2S(x)-S_1(x)\big|\le B(\lambda)$, with $B(\lambda)\le0.518$ for $\lambda^2\ge100$ and $B(\lambda)\le0.018$ for $\lambda^2\ge1040$;
+\item for $10\sqrt c\le|\Re z|\le c$: $|W(z)|\ge\frac{2}{\sqrt3}\exp\big(\pi\lambda^2S(x)-0.0351-B(\lambda)\big)$, $x=\Re z/(2c)$.
+\end{enumerate}
+For $44.4\le\lambda^2<100$ we do not state (a)--(d) as a theorem; the versions of them needed for \cref{thm:intro-R} on $45.6\le\lambda^2<100$ (with $B(\lambda)$ from \cref{tab:B}) are established in the proof of \cref{thm:R}, items (i)--(iii).
+\end{mainthm}
+
+Here $O^*(A)$ denotes a quantity of absolute value at most $A$. The law $\ln W\approx\ln\frac2{\sqrt3}+\pi\lambda^2S+S_1$ is first obtained \emph{formally}, by a WKB analysis of an exact three-term recurrence satisfied by the Mellin transforms of prolate functions (\cref{lem:threeterm}); what is proved are the bounds (a)--(d), whose error terms are $O(\lambda^{-2})$ only in the compact zone (b) and bounded but not tending to zero in the middle zone (c), while (d) is one-sided. The rigorous step is a quantitative discrete Levinson lemma (\cref{lem:R,lem:Rprime}). Asymptotic theories of linear recurrences \cite{BenzaidLutz1987,CostinCostin1996} do not apply directly on the critical line, where the characteristic roots have equal modulus; our lemma replaces them by explicit, non-asymptotic Riccati bounds.
+
+\begin{mainthm}[Explicit Rouch\'e theorem; \cref{thm:R}; constants computer-assisted]\label{thm:intro-R}
+Let $\lambda^2\ge45.6$. There is $T'\in[c-0.45,c]$ such that, in $\Pi'=\{|\Re z|\le T',|\Im z|\le1\}$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $|R|<|W\Xi|$ on $\partial\Pi'$; the logarithmic margin $\min_{\partial\Pi'}\ln|W\Xi/R|$ is at least $0.204$ for $45.6\le\lambda^2<100$, and for $\lambda^2\ge100$ it is at least $V(\lambda)=\pi\Theta(\frac12)\lambda^2-17\ln\lambda^2-31.8\ge V(10)=105.06\ldots$, which grows linearly in $\lambda^2$ (\cref{thm:R}(1), \cref{tab:margins});
+\item $F_\lambda$ and $\Xi$ have the same number of zeros in $\Pi'$ (with multiplicity), and $F_\lambda$ has no zeros with $|\Re z|\le10$;
+\item every zero of $F_\lambda$ in $\Pi'$ lies within distance $\delta(\lambda)$ of a zero of $\Xi$; here $\delta(\lambda)\le0.95$, $0.262$, $9.0\cdot10^{-3}$, $2.8\cdot10^{-7}$, $2.1\cdot10^{-14}$ for all $\lambda^2$ beyond $57.5$, $100$, $200$, $500$, $1000$, respectively (\cref{tab:delta}), and $\ln\delta(\lambda)\le-0.215\,\lambda^2/\ln\lambda^2$ for $\lambda^2\ge1000$.
+\end{enumerate}
+\end{mainthm}
+
+Since $T'\asymp\lambda^2$, the number of zeros of $F_\lambda$ (eigenvalues of $\Hh_\lambda$) controlled by \cref{thm:intro-R} grows like $\lambda^2\ln\lambda^2$. This quantifies the accuracy of the explicit approximation $k_\lambda$; it says nothing directly about the spectra of the self-adjoint operators of \cite{CCM25}, which would require $\xi_\lambda\approx k_\lambda$. For $45.6\le\lambda^2<56.67$ we only have $\delta(\lambda)<1.49$, so (c) is then only a weak statement; $\delta(\lambda)<1$ for $\lambda^2\ge56.67$ (\cref{thm:R}(3)).
+
+\emph{A remark on the CCM strategy.} Combining \cite[Lemma~7.3]{CCM25}, the theorem of Connes and van Suijlekom \cite{CvS25} on the reality of the zeros of $\widehat{\xi_\lambda}$, and Hurwitz's theorem, one sees in a few lines (\cref{thm:bridge}) that if, along a sequence $\lambda_m\to\infty$, the lowest eigenvalue of the Weil form is simple with an even normalised eigenvector $\xi_m$ and $\xi_m$ is approximated in $L^2$ by multiples $a_m\kev_{\lambda_m}$ of the even part of $k_{\lambda_m}$, with $a_m\to a\ne0$ (so that $\|\kev_{\lambda_m}\|\to1/|a|$), at a rate slightly better than $\lambda_m^{-1/2}$, then RH holds. This is essentially the mechanism described in \cite[\S\S7--8]{CCM25}; we record it only to make explicit the $L^2$ rate at which the approximation becomes as strong as RH. It is a sufficient condition for RH, not a negative result about the programme of \cite{CCM25}.
+
+\begin{mainthm}[Partner operators and difference of traces; \cref{sec:partner}]\label{thm:intro-partner}
+For a prime $d\equiv3\pmod4$ let $\chi_d=(\cdot/d)$. Replacing $h_\lambda$ by the odd prolate function $\psi_1$ and twisting by $\chi_d$ gives a partner $F^{(d)}_\lambda=d^{-1/2}\Wcal\,\Xi_{\chi_d}+R^{(d)}$, where the partner weight $\Wcal$ (not to be confused with $W$) is entire, independent of $d$, and zero-free in $\Pi$, and $|R^{(d)}|\le10.33\,d^{3/4}c^{5/4}e^{-c}$ on $\Pi$ for all $c\ge20$ and all $d$. An explicit Rouch\'e theorem holds for $\lambda^2\ge\lambda_0^2(d)$ and $d\in\{3,7,11,19,23,10^6+3\}$, e.g.\ with $\lambda_0^2(3)=54.73$, $\lambda_0^2(7)=60.34$ (\cref{thm:Rd}). For \emph{every} prime $d\equiv3\pmod4$ the Rouch\'e theorem and a matching of eigenvalues and zeros hold for $\lambda^2\ge10(\ln d+20)^2$, with an explicit proximity bound $\ln\delta_\chi(\lambda,d)\le-(1+o(1))\lambda^2/(8.014\ln(d\lambda^2))$ (\cref{prop:Pd}); this is deduced from the certificates for $d=3,7$ by exact $d$-shifts, without new box-wise computation for other $d$. For $d=7$, the difference of the truncated traces of $\Hh_\lambda$ and $\Hh^{(d)}_\lambda$ with the weight $(\frac14+z^2)^{-1}\cos(tz)$ equals
+\[
+e^{t/2}R_1(e^t)-\kappa_de^{-t/2}-e^{t/2}h(e^{-t}),
+\]
+where $h(u)=(1+u)\ln(1+u)-u$ and $\kappa_d=\ln d-\gamma_E+\frac{L'}{L}(1,\chi_d)$,
+up to an error at most $E^*=0.03128$ (certified in ball arithmetic) at $\lambda^2=\lambda(t)^2=\max(1040,(t+\ln7+4)e^{t/2})$, for all $t\ge0$ (\cref{thm:T,thm:K}), where
+\[
+R_1(x)=\sum_{n\le x}\Lambda(n)\big(1-\chi_d(n)\big)\Big(\frac1n-\frac1x\Big)-\ln x-\Big(\frac{L'}{L}(1,\chi_d)-\gamma_E-1\Big).
+\]
+Consequently, for $d=7$ and $x=e^t\ge e^{t_0}$, a one-sided bound $R_1(x)\le Cx^{-1/2+\eps}$ implies the one-sided bound $\le Ce^{\eps t}+E^*$ for this difference of traces at $\lambda=\lambda(t)$, and conversely with the constant $C'+E^*+\kappa_7+\frac12$; for $t\ge60$ the displacement part of the error is at most $e^{-2\cdot10^{12}}$, by the closed-form proximity bounds of \cref{thm:R}(3) and \cref{prop:Pd}. Thus, for $d=7$, the one-sided bound $R_1(x)\ll x^{-1/2+\eps}$ and the one-sided bound $\ll e^{\eps t}$ for the difference of traces along $\lambda=\lambda(t)$ are equivalent, with explicit constants. Finally (\cref{thm:I}(a)), if for \emph{every} prime $d\equiv7\pmod8$ there is $C_d$ with $R_1(x)\le C_dx^{-1/2+\eps}$ for all large $x$, then $\zeta(s)\ne0$ for $\Re s>\frac12+\eps$; \cref{thm:I}(b) gives the same conclusion from one-sided bounds for the differences of traces, under one further hypothesis for every such $d$, the boundedness (H$_\delta$) of the displacement term; the partner Rouch\'e theorem with matching of zeros that this uses (property (P$_d$) of \cref{sec:partner}) is proved for every $d$ (\cref{prop:Pd}).
+\end{mainthm}
+
+The quantifier over $d$ in the last statement is essential: the argument chooses, depending on a hypothetical zero $\rho_0$ of $\zeta$ with $\Re\rho_0>\frac12+\eps$, a prime $d$ for which $L(s,\chi_d)$ has no zero near $\rho_0$ nor on the real segment $[\Re\rho_0,1]$, and no single fixed $d$ (in particular not $d=7$) suffices. The proof of \cref{thm:I} is classical: the exact explicit formula for the pair $\zeta,L(\cdot,\chi_d)$ (\cref{lem:EF}), Landau's theorem on Dirichlet integrals with non-negative integrand \cite{Landau1905}, \cite[Lemma~15.1]{MontgomeryVaughan2007}, and a zero-density estimate for quadratic characters \cite[Thm.~3]{HeathBrown1995} (see also \cite{Jutila1975}); one-sided oscillation arguments of this kind go back to Knapowski--Tur\'an, Pintz and Kaczorowski--Pintz \cite{KnapowskiTuran1962,Pintz1980,KaczorowskiPintz1986}. Its structure---a one-sided bound for a twisted prime sum, a Landau-type sign argument, and a non-constructive choice of $d$ via a zero-density estimate that includes the real axis---is, as far as we understand it, the structure of the analytic endgame of the proof of the generalised Riemann hypothesis announced by Alp\"oge \cite{Alpoge2026}, as presented in \cite{Rubinstein2026}, and we credit this structure to that source; see \cref{sec:alpoge}. We have \emph{not} verified that proof, nothing here depends on it, and the operators add no arithmetic: \cref{thm:T,thm:K,thm:I} are an explicit operator-theoretic translation of the classical explicit formula, which locates all arithmetic content in the one-sided inequality.
+
+\subsection{What is new}
+In view of the above, we summarise what we believe to be genuinely new.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Explicit uniform bounds in growing windows.} \cite[Lemma~7.3]{CCM25} gives convergence on compact subsets of substrips without rates. \Cref{thm:intro-B,thm:intro-D} give explicit bounds on rectangles of width $\asymp\lambda^2$, and \cref{thm:intro-R} turns them into an explicit Rouch\'e theorem with explicit threshold $\lambda^2\ge45.6$ and explicit proximity $\delta(\lambda)$.
+\item \emph{Explicit Slepian bounds} $1-\lambda_n(c)\le A_nc^{n+1/2}e^{-2c}$ ($n=0,1,4$) with the correct exponential rate (\cref{thm:Lambda}).
+\item \emph{An exact three-term Mellin recurrence} for prolate functions and a \emph{quantitative discrete Levinson lemma} for it (\cref{lem:threeterm,lem:R,lem:Rprime}), which give explicit control of $W$ in a regime where the characteristic roots have equal modulus.
+\item \emph{Partner operators} for odd quadratic characters with an explicit Rouch\'e theorem (\cref{thm:Rd}), for every prime $d\equiv3\pmod4$ with an explicit threshold and proximity (\cref{prop:Pd}), and an \emph{exact} explicit formula for the pair $\zeta,L(\cdot,\chi_d)$ including the trivial-zero term $h(u)$ (\cref{lem:EF}), with certified explicit constants in the two-sided comparison of \cref{thm:K}, valid for all $x$.
+\item \emph{Interval certificates} for finite sections of $\Hh_\lambda$ and for truncated Weil forms (\cref{app:certificates}).
+\end{enumerate}
+By contrast, the operator $\Hh_\lambda$ itself (\cref{prop:operator}) is a routine rank-one construction; the remark on the CCM strategy above is a short corollary of \cite{CCM25,CvS25} and Hurwitz's theorem; and the trace statements of \cref{sec:trace,sec:partner} are reformulations of the classical explicit formula. The Davenport--Heilbronn experiment of \cref{sec:dh} is numerical.
+
+\subsection{Status of the results and computer assistance}
+We distinguish three kinds of statements.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Analytic} statements with complete proofs in the text, e.g.\ \cref{lem:decomp,lem:poisson,lem:threeterm,lem:R,lem:Rprime,lem:EF} and \cref{prop:operator}; \cref{lem:tail} is analytic once the suprema of \cref{rem:smallc} (certified by branch and bound) are inserted.
+\item \emph{Computer-assisted} statements (marked as such in their headers): their proofs reduce them to finitely many explicit inequalities, which are verified in ball arithmetic using the Arb library \cite{Johansson2017} through its Python interface \texttt{python-flint}; the correctness of the library is assumed, as is customary. This includes the constants of \cref{thm:Lambda} on $[20,240]$ (for $c\ge100$ \cref{thm:Lambda} is proved analytically in \cref{app:proofs-slepian}; only finitely many $c$-independent constants---integrals of explicit rational functions, Gamma values and $3\times3$ eigenvalue bounds---are evaluated in balls), the sign of $h_\lambda(\lambda)$ in \cref{lem:hlam}, the constants of \cref{thm:intro-D,thm:intro-R}, of the partner Rouch\'e theorem (including \cref{prop:Pd}, which uses the certificates for $d=3,7$), and the constants $E^*\le0.03128$ and $\mathcal A,\mathcal B\le5.93\cdot10^{-10}$ (at $\lambda^2=1040$) of \cref{thm:T,thm:K}.
+\item \emph{Numerical} observations in floating point, which are never used in proofs and are labelled as numerical: the Davenport--Heilbronn test (\cref{sec:dh}), the accuracy and trace tables of \cref{app:tables}, and the comparisons with conjectured sharp constants.
+\end{enumerate}
+The certified steps and the scripts are described in \cref{app:certificates}; all constants are collected in \cref{app:tables}. We also use standard facts on prolate spheroidal functions \cite{SlepianPollak1961,Slepian1965,ORX2013} and classical results of complex analysis \cite{Ahlfors,Levin1964}, which we state precisely when used. Statements that are only partly proved are clearly marked as such (\cref{sec:open}).
+
+\subsection{Organisation}
+\Cref{sec:setup} fixes notation, recalls the CCM construction and proves the exact decomposition. \Cref{sec:remainder} proves \cref{thm:intro-B}. \Cref{sec:weight} studies $W$ through the three-term recurrence and proves \cref{thm:intro-D}. \Cref{sec:rouche} proves \cref{thm:intro-R}. \Cref{sec:trace} contains the trace formula, the window criterion (\cref{thm:F}, for windows $[T,\alpha T]$ with $\alpha\ge1.17$, proved with a Gaussian kernel) and the remark on the CCM strategy. \Cref{sec:partner} treats partner operators and $L(s,\chi_d)$; \cref{sec:dh} reports the Davenport--Heilbronn test; \cref{sec:alpoge} comments on the relation with the announced proof of Alp\"oge; \cref{sec:open} lists open problems.

@@ -1,0 +1,1 @@
+G: max |ln g - ln ghat| / eG(|s|) over 40 test points (Re s in [-1/2, 30], |s| >= 40) = 0.003822  (< 1 required)

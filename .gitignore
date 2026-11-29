@@ -1,0 +1,13 @@
+build/
+__pycache__/
+*.pyc
+# LaTeX intermediates (paper/main.pdf and paper/main.bbl are kept on purpose)
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+paper/sections/*.aux
+build_rows

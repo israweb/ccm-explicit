@@ -1,0 +1,1 @@
+zeta alone, lambda_F(t)^2 = max(500,(t+4)e^(t/2)): sup_(t in [0,60]) E_F = 1.6044e-02 at t = 7.55 (lam2 = 503.6, tail 1.59e-02, disp 9.41e-05); t>=60: majorant (t/2+ln(t+4)+1)/(4pi^2(t+4))*(1+o(1)) <= 0.0139

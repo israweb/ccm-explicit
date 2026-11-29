@@ -1,0 +1,62 @@
+Traceback (most recent call last):
+  File "/home/claude/rh/formalD/r12_const.py", line 173, in <module>
+    {'M': partM, 'P': partP, 'O': partO, 'J': partJ, 'R': partR}[part](log)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/claude/rh/formalD/r12_const.py", line 100, in partO
+    Sg = torus_sup(g, zc, r, arb(1)/20, 64, 16, tol=0.1, floor=1e-2, maxdepth=10)
+  File "/home/claude/rh/formalD/r12_const.py", line 37, in torus_sup
+    v = adapt_rel(fun, A, 2*pi*i/N1, 2*pi*(i+1)/N1, 2*pi*j/N2, 2*pi*(j+1)/N2, **kw)
+  File "/home/claude/rh/formalD/r12_const.py", line 30, in adapt_rel
+    return max(adapt_rel(fun, A, x0, x1, y0, y1, depth+1, tol, floor, maxdepth) for (x0, x1) in ((a, m1), (m1, b)) for (y0, y1) in ((c_, m2), (m2, d)))
+  File "/home/claude/rh/formalD/r12_const.py", line 30, in <genexpr>
+    return max(adapt_rel(fun, A, x0, x1, y0, y1, depth+1, tol, floor, maxdepth) for (x0, x1) in ((a, m1), (m1, b)) for (y0, y1) in ((c_, m2), (m2, d)))
+               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/rh/formalD/r12_const.py", line 30, in adapt_rel
+    return max(adapt_rel(fun, A, x0, x1, y0, y1, depth+1, tol, floor, maxdepth) for (x0, x1) in ((a, m1), (m1, b)) for (y0, y1) in ((c_, m2), (m2, d)))
+  File "/home/claude/rh/formalD/r12_const.py", line 30, in <genexpr>
+    return max(adapt_rel(fun, A, x0, x1, y0, y1, depth+1, tol, floor, maxdepth) for (x0, x1) in ((a, m1), (m1, b)) for (y0, y1) in ((c_, m2), (m2, d)))
+               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/rh/formalD/r12_const.py", line 30, in adapt_rel
+    return max(adapt_rel(fun, A, x0, x1, y0, y1, depth+1, tol, floor, maxdepth) for (x0, x1) in ((a, m1), (m1, b)) for (y0, y1) in ((c_, m2), (m2, d)))
+  File "/home/claude/rh/formalD/r12_const.py", line 30, in <genexpr>
+    return max(adapt_rel(fun, A, x0, x1, y0, y1, depth+1, tol, floor, maxdepth) for (x0, x1) in ((a, m1), (m1, b)) for (y0, y1) in ((c_, m2), (m2, d)))
+               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/rh/formalD/r12_const.py", line 30, in adapt_rel
+    return max(adapt_rel(fun, A, x0, x1, y0, y1, depth+1, tol, floor, maxdepth) for (x0, x1) in ((a, m1), (m1, b)) for (y0, y1) in ((c_, m2), (m2, d)))
+  File "/home/claude/rh/formalD/r12_const.py", line 30, in <genexpr>
+    return max(adapt_rel(fun, A, x0, x1, y0, y1, depth+1, tol, floor, maxdepth) for (x0, x1) in ((a, m1), (m1, b)) for (y0, y1) in ((c_, m2), (m2, d)))
+               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/rh/formalD/r12_const.py", line 30, in adapt_rel
+    return max(adapt_rel(fun, A, x0, x1, y0, y1, depth+1, tol, floor, maxdepth) for (x0, x1) in ((a, m1), (m1, b)) for (y0, y1) in ((c_, m2), (m2, d)))
+  File "/home/claude/rh/formalD/r12_const.py", line 30, in <genexpr>
+    return max(adapt_rel(fun, A, x0, x1, y0, y1, depth+1, tol, floor, maxdepth) for (x0, x1) in ((a, m1), (m1, b)) for (y0, y1) in ((c_, m2), (m2, d)))
+               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/rh/formalD/r12_const.py", line 30, in adapt_rel
+    return max(adapt_rel(fun, A, x0, x1, y0, y1, depth+1, tol, floor, maxdepth) for (x0, x1) in ((a, m1), (m1, b)) for (y0, y1) in ((c_, m2), (m2, d)))
+  File "/home/claude/rh/formalD/r12_const.py", line 30, in <genexpr>
+    return max(adapt_rel(fun, A, x0, x1, y0, y1, depth+1, tol, floor, maxdepth) for (x0, x1) in ((a, m1), (m1, b)) for (y0, y1) in ((c_, m2), (m2, d)))
+               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/rh/formalD/r12_const.py", line 30, in adapt_rel
+    return max(adapt_rel(fun, A, x0, x1, y0, y1, depth+1, tol, floor, maxdepth) for (x0, x1) in ((a, m1), (m1, b)) for (y0, y1) in ((c_, m2), (m2, d)))
+  File "/home/claude/rh/formalD/r12_const.py", line 30, in <genexpr>
+    return max(adapt_rel(fun, A, x0, x1, y0, y1, depth+1, tol, floor, maxdepth) for (x0, x1) in ((a, m1), (m1, b)) for (y0, y1) in ((c_, m2), (m2, d)))
+               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/rh/formalD/r12_const.py", line 30, in adapt_rel
+    return max(adapt_rel(fun, A, x0, x1, y0, y1, depth+1, tol, floor, maxdepth) for (x0, x1) in ((a, m1), (m1, b)) for (y0, y1) in ((c_, m2), (m2, d)))
+  File "/home/claude/rh/formalD/r12_const.py", line 30, in <genexpr>
+    return max(adapt_rel(fun, A, x0, x1, y0, y1, depth+1, tol, floor, maxdepth) for (x0, x1) in ((a, m1), (m1, b)) for (y0, y1) in ((c_, m2), (m2, d)))
+               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/rh/formalD/r12_const.py", line 30, in adapt_rel
+    return max(adapt_rel(fun, A, x0, x1, y0, y1, depth+1, tol, floor, maxdepth) for (x0, x1) in ((a, m1), (m1, b)) for (y0, y1) in ((c_, m2), (m2, d)))
+  File "/home/claude/rh/formalD/r12_const.py", line 30, in <genexpr>
+    return max(adapt_rel(fun, A, x0, x1, y0, y1, depth+1, tol, floor, maxdepth) for (x0, x1) in ((a, m1), (m1, b)) for (y0, y1) in ((c_, m2), (m2, d)))
+               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/rh/formalD/r12_const.py", line 30, in adapt_rel
+    return max(adapt_rel(fun, A, x0, x1, y0, y1, depth+1, tol, floor, maxdepth) for (x0, x1) in ((a, m1), (m1, b)) for (y0, y1) in ((c_, m2), (m2, d)))
+  File "/home/claude/rh/formalD/r12_const.py", line 30, in <genexpr>
+    return max(adapt_rel(fun, A, x0, x1, y0, y1, depth+1, tol, floor, maxdepth) for (x0, x1) in ((a, m1), (m1, b)) for (y0, y1) in ((c_, m2), (m2, d)))
+               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/rh/formalD/r12_const.py", line 28, in adapt_rel
+    if depth >= maxdepth: raise ValueError('refinement failed')
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: refinement failed

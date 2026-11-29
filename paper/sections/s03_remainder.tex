@@ -1,0 +1,137 @@
+% =====================================================================
+\section{The remainder: Fourier-tail lemma and explicit Slepian bounds}\label{sec:remainder}
+% =====================================================================
+
+\subsection{A Poisson identity}
+For $f$ supported in $[-\lambda,\lambda]$ put $T_f(s)=\sum_{k\ge1}\int_\lambda^\infty\widehat f(kv)\,v^{-s}\dd v$.
+
+\begin{lemma}[Poisson identity for the remainder]\label{lem:poisson}
+For $\Re s>0$,
+\begin{equation}\label{eq:RG-poisson}
+R_G(s)=-\frac{h_\lambda(0)\lambda^{-s}}{2s}+T_{h}(s),\qquad\text{hence}\qquad R(z)=\Pcal_\lambda(z)-\tfrac12\big[T_h(s)+T_h(1-s)\big],
+\end{equation}
+Moreover $T_h=I_0T_{\psi_4}-I_4T_{\psi_0}$, and $T_h$ is holomorphic in $\Re s>-1$; hence \eqref{eq:RG-poisson} provides the meromorphic continuation of $R_G$ to $\Re s>-1$, and the formula for $R$ holds for $-1<\Re s<2$, in particular on $\Pi$.
+\end{lemma}
+\begin{proof}
+Let $0<u<1/\lambda$ with $\lambda/u\notin\Z$. Poisson summation for the even function $x\mapsto h(xu)$ of bounded variation \cite[Ch.~II]{Zygmund}, with symmetric partial sums and $\widehat h(0)=0$, gives
+$\sum_{n\ge1}h(nu)=-\frac{h(0)}2+u^{-1}\lim_{M\to\infty}\sum_{m=1}^M\widehat h(m/u)$.
+Because of the jump of $h$ at $\pm\lambda$ one has $\widehat h(y)=h(\lambda)\frac{\sin2\pi\lambda y}{\pi y}+O(y^{-2})$; the partial sums of the jump part are bounded uniformly by $2|h(\lambda)|/\pi$ (the classical bound $|\sum_{m\le M}\sin(m\theta)/m|<2$), so the limit may be taken under $\int_0^{1/\lambda}u^{s-1}\cdot\dd u$ by dominated convergence. The substitution $v=1/u$ turns $u^{s-2}\dd u$ into $-v^{-s}\dd v$, giving \eqref{eq:RG-poisson} for $\Re s>0$; the formula for $R$ follows from \eqref{eq:W-R}.
+
+\emph{Continuation.} For $n\in\{0,1,4\}$ write $T_{\psi_n}(s)=\sum_kk^{s-1}J_k(s)$ with $J_k(s)=\int_{k\lambda}^\infty\widehat\psi_n(y)y^{-s}\dd y$. Step 2 of the proof of \cref{lem:tail} below rewrites $J_k$, by two integrations by parts (valid for $\Re s>0$), as a boundary term $B_k(s)$ plus $-\int_{k\lambda}^\infty g'\widehat\psi_n\dd y$ with $|g'|\le P_sy^{-2-\Re s}/(2\pi^2\lambda^2)$; by Steps 3 and 5, $|B_k(s)|\ll_s k^{-1-\Re s}$ and the integral is $\ll_s k^{-3/2-\Re s}$, locally uniformly in $s$, and these expressions are holomorphic in $\Re s>-\frac32$. Hence $\sum_kk^{s-1}J_k(s)$ converges absolutely and locally uniformly for $\Re s>-1$ (the terms are $\ll k^{-2}$ there), and $T_{\psi_n}$, hence $T_h$, is holomorphic in $\Re s>-1$. Since both sides of \eqref{eq:RG-poisson} are meromorphic there and agree for $\Re s>0$, the identity persists.
+\end{proof}
+
+\begin{remark}
+As a numerical check, \eqref{eq:RG-poisson} holds to $10^{-277}$ at $\lambda^2=13$. The smooth part and the jump part of $\widehat h$ cancel to $85$--$100\%$.
+\end{remark}
+
+\subsection{\texorpdfstring{Explicit bounds for $1-\lambda_n(c)$}{Explicit bounds for 1-lambda_n(c)}}
+Fuchs \cite{Fuchs1964} proved $1-\lambda_n(c)\sim\frac{4\sqrt\pi\,8^n}{n!}c^{n+1/2}e^{-2c}$. For \cref{thm:B} we need a non-asymptotic upper bound with the correct exponential rate $e^{-2c}$; the bounds we found in the literature give only $e^{-c}$ (e.g.\ \cite{BJK2021}) or are asymptotic.
+
+\begin{theorem}[Explicit Slepian bounds; computer-assisted]\label{thm:Lambda}
+For $n\in\{0,1,4\}$ and $c\ge20$, $D_n(c)=1-\lambda_n(c)\le A_n\,c^{n+1/2}e^{-2c}$ with
+\begin{center}
+\begin{tabular}{lcccl}
+\toprule
+range of $c$ & $A_0$ & $A_1$ & $A_4$ & method\\
+\midrule
+$[20,40)$ & $19.06$ & $149.6$ & $2667$ & 123 ball-arithmetic certificates + monotonicity\\
+$[40,240]$ & $19.24$ & $153.5$ & $3182$ & 1203 certificates\\
+$[100,\infty)$ & $15.03$ & $118.2$ & $2728.2$ & analytic, \cref{app:proofs-slepian}\\
+$[240,\infty)$ & $15.00$ & $117.4$ & $2533.3$ & analytic, \cref{app:proofs-slepian}\\
+\midrule
+Fuchs constant & $7.09$ & $56.72$ & $1210.0$ & asymptotic only\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the analytic rows the proof is complete on paper; the computer is used only for finitely many $c$-independent constants (integrals of explicit rational functions, Gamma values and $3\times3$ eigenvalue bounds).
+\end{theorem}
+
+\begin{proof}
+\emph{Min-max with parity.} For $f\in L^2(-\lambda,\lambda)$ let $\delta(f)=\mathrm{Out}(f)/(\mathrm{In}(f)+\mathrm{Out}(f))$, where $\mathrm{In},\mathrm{Out}$ are the energies of $\widehat f$ inside and outside $[-\lambda,\lambda]$. Then $D_0\le\delta(f)$ for every $f$, $D_1\le\delta(f)$ for every odd $f$, and $D_4\le\max_{f\in V}\delta(f)$ for every three-dimensional space $V$ of even functions (min-max for the compact operator $Q^*Q$ restricted to a parity class).
+
+\emph{Grid certificates for $c\in[20,240]$.} The trial functions are polynomials (Legendre expansions with fixed dyadic coefficients); their Fourier transforms are computed exactly through boundary derivatives, the outside energy through a recursion for $E_1(2ic)$, and the Gram matrices exactly in ball arithmetic. An inaccurate trial eigenvector only weakens the bound. Since $D_n$ decreases in $c$ \ref{F3}, a certificate at a node $c_i$ bounds $D_n$ on $[c_i,c_{i+1}]$ at the cost of a factor $e^{2(c_{i+1}-c_i)}$ (nodes with step $1/2$).
+
+\emph{Analytic bound for $c\ge c_0\ge100$.} This part is proved in full in \cref{app:proofs-slepian}; we summarise the argument. Let $\sigma(w)=\sinh w/w$ and, for $\beta>0$,
+\[
+G_\beta(\rho)=\int_{-1}^1\frac{\cosh\beta u}{\cosh\beta}\cosh(\rho u)\dd u=\frac{\sigma(\beta+\rho)+\sigma(\beta-\rho)}{\cosh\beta},\qquad H_\beta(\omega)=G_\beta\big(\sqrt{c^2-\omega^2}\big).
+\]
+Finite combinations $\sum_ka_kH_{\beta_k}$ (times $\omega$ in the odd case) are Fourier transforms of functions supported in $[-1,1]$ of the required parity (\cref{lem:C-sonine}; $\beta\to0$ gives the Kaiser window). For $\omega>c$, $H_\beta(\omega)=2\Re[e^{ir}W_\beta(r)]$ with $r=\sqrt{\omega^2-c^2}$ and $W_\beta(r)=\frac1{\beta+ir}-\frac{\beta(1-\tanh\beta)}{\beta^2+r^2}$; inside the band $G_\beta(\rho)=e^\rho/(\beta+\rho)+e_\beta(\rho)$ with $|e_\beta(\rho)|\le4e^{\rho-2\beta}+2e^{-\rho}$. With $\beta_k=b_kc$ and the coefficients $a_k$ parametrised by partial fractions, $\sum_ka_k/(\beta_k+\rho)=P(c-\rho)/\prod_k(\rho+\beta_k)$, the out-of-band energy is, up to an exponentially small relative error, $\frac4\pi c^{1-2K}\gamma^{\!\top}\hat O\gamma$ (times $c^2$ in the odd case) with a $c$-independent matrix $\hat O$ (\cref{lem:C-out}), and the in-band energy is at least $\frac{e^{2c}\kappa_c}{\pi c^{2K}B^2}\alpha^{\!\top}M_c\alpha$ with an explicit Gamma-function matrix $M_c$ increasing in $c$ (\cref{lem:C-in}); here $P(x)=\sum_m\alpha_mx^m$ and $\gamma_m=c^m\alpha_m$. The trial spaces are one function ($n=0$, $b=\frac3{10}$), one odd function with $g(\pm1)=0$ ($n=1$, $b=(\frac3{20},\frac85)$) and a three-dimensional space ($n=4$, $b=(\frac17,\frac65,\frac75)$). The remaining $c$-independent constants ($\hat O$, $\lambda_{\min}(\hat O)$, $\lambda_{\min}(M_{c_0})$, $\Lambda_n(c_0)$) are evaluated in ball arithmetic (in closed form for $n=0,1$), \texttt{src/fl34/l4\_cert.py}, \texttt{certificates/fl34/l4\_cert.log}. Of the loss of a factor $\approx2.1$ relative to Fuchs, a factor $2$ comes from the inequality $|\Re w|^2\le|w|^2$ and the remaining $3$--$6\%$ from the choice of the trial family (\cref{rem:C-loss}).
+\end{proof}
+
+\begin{remark}
+On the grid, $D_n/(\text{Fuchs asymptotic})<1$ and increases monotonically towards $1$; we conjecture $D_n(c)\le\frac{4\sqrt\pi8^n}{n!}c^{n+1/2}e^{-2c}$ for all $c\ge20$. For $n=0$ a Kaiser-window argument also gives $D_0\le\kappa_K(c)c^{1/2}e^{-2c}$ with $\kappa_K(40)=22.46$, $\kappa_K(240)=30.2$.
+\end{remark}
+
+\subsection{The Fourier-tail lemma}
+Let $\Phi_n=\widehat\psi_n$. It satisfies the dual prolate equation on all of $\R$:
+\begin{equation}\label{eq:dual-ode}
+\big((y^2-\lambda^2)\Phi_n'\big)'+q\,\Phi_n=0,\qquad q(y)=4\pi^2\lambda^2y^2-\chi_n .
+\end{equation}
+
+\begin{lemma}[Fourier tail]\label{lem:tail}
+Let $n\in\{0,1,4\}$, $c\ge20$, $\sigma=\Re s\in[-\frac12,\frac32]$, $P_s=|s|^2+7|s|+20$, and $T_n=T_{\psi_n}$. Then
+\begin{equation}\label{eq:tail}
+|T_n(s)|\le\frac{\sqrt{D_n}}{2\pi^2\lambda^{7/2+\sigma}}\Big[\frac{\zeta(\frac52)P_s}{\sqrt{4\sigma+6}}+\Gamma_0\big(\zeta(3)-1\big)(|s|+4)+\Gamma_1\big(\zeta(2)-1\big)\lambda^2\Big],
+\end{equation}
+with $\Gamma_0\le2.13$, $\Gamma_1\le16.3$ for $c\ge40$ (and $\Gamma_0\le2.20$, $\Gamma_1\le17.2$ for $20\le c<40$, see \cref{rem:smallc}).
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1 (positivity of $q$).} For $y\ge\lambda$ and $\chi_n\le c^2/2$ we have $q\ge2\pi^2\lambda^2y^2$. The condition $\chi_n\le c^2/2$ holds for $c\ge18$ by the bound $\chi_n\le(2n+1)c(1+\eps_n)$ (with $\eps_4\le3.7\cdot10^{-5}$ for $c\ge20$).
+
+\emph{Step 2 (double integration by parts).} Write $T_n(s)=\sum_kk^{s-1}J_k$, $J_k=\int_{k\lambda}^\infty\Phi_n(y)y^{-s}\dd y$. Substituting $\Phi_n=-((y^2-\lambda^2)\Phi_n')'/q$ and integrating by parts twice with $g=(y^2-\lambda^2)(y^{-s}/q)'$,
+\[
+J_k=B_k-\int_{k\lambda}^\infty g'\Phi_n\dd y,\qquad B_k=\Big[\frac{(y^2-\lambda^2)\Phi_n'y^{-s}}q-g\Phi_n\Big]_{y=k\lambda},\qquad B_1=0 .
+\]
+Writing $g=-y^{-s-1}\varrho(s+Q_y)$ with $\varrho=(y^2-\lambda^2)/q\le(2\pi^2\lambda^2)^{-1}$ and $Q_y=yq'/q\in[2,4]$, one obtains $|g|\le\frac{(|s|+4)y^{-1-\sigma}}{2\pi^2\lambda^2}$ and $|g'|\le\frac{P_sy^{-2-\sigma}}{2\pi^2\lambda^2}$.
+
+\emph{Step 3 (Cauchy--Schwarz).} By parity, $\|\Phi_n\|_{L^2(k\lambda,\infty)}\le\sqrt{D_n/2}$, and $\|g'\|_{L^2(k\lambda,\infty)}\le\frac{P_s(k\lambda)^{-\sigma-3/2}}{2\pi^2\lambda^2\sqrt{2\sigma+3}}$; summing over $k$ produces $\zeta(\frac52)$ and the first term of \eqref{eq:tail}.
+
+\emph{Step 4 (energy).} In the variable $\tau=y/\lambda$, put $\phi(\tau)=\Phi_n(\lambda\tau)$, $p=\tau^2-1$, $Q=c^2\tau^2-\chi_n$, and $\Ecal=\phi^2+\frac pQ\phi'^2$. Then $\Ecal'=-\frac{(pQ)'}{Q^2}\phi'^2\le0$ for $\tau\ge1$, and from $(p\phi\phi')'=p\phi'^2-Q\phi^2$ we get the identity
+\[
+\int_1^\infty\Ecal=2\int_1^\infty\phi^2-\int_1^\infty\varrho'\phi^2,\qquad\varrho=\frac{pQ'}{2Q^2},\qquad|\varrho'|\le36/c^2,
+\]
+whence, since $\int_1^\infty\phi^2=\lambda^{-1}\int_\lambda^\infty\Phi_n^2=D_n/(2\lambda)$, $\Ecal(2)\le\int_1^2\Ecal\le(1+18/c^2)D_n/\lambda$.
+
+\emph{Step 5 (Liouville--Green and Gronwall for $\tau\ge2$).} With $m=(pQ)^{-1/4}$, $\xi'=\sqrt{Q/p}$ and $\phi=mU$, one gets $U_{\xi\xi}+(1+\sigma_{\mathrm{LG}})U=0$ with $\sigma_{\mathrm{LG}}=m(pm')'\sqrt{p/Q}$. The amplitude $A^2=U^2+U_\xi^2$ satisfies $|\mathrm dA^2/\mathrm d\xi|\le|\sigma_{\mathrm{LG}}|A^2$, so $A(\tau)\le A(2)e^{\Sigma/2}$ with $\Sigma=\int_2^\infty|m(pm')'|\dd\tau\le0.064/c$ (from $|c\,m(pm')'|\le1.528\tau^{-4}$). Together with $A(2)\le\sqrt{\Ecal(2)}(pQ(2))^{1/4}(1+\kappa)$, $\kappa\le0.71/c$, this yields for $k\ge2$
+\[
+|\Phi_n(k\lambda)|\le\Gamma_0\frac{\sqrt{D_n}}{\sqrt\lambda\,k},\qquad|\Phi_n'(k\lambda)|\le\Gamma_1\frac{\sqrt\lambda\sqrt{D_n}}k,
+\]
+with $\Gamma_0=2.07(1+\frac{0.71}c)e^{0.032/c}\sqrt{1+18/c^2}$ and $\Gamma_1=2\pi\cdot2.482(1+\frac{0.71}c)^2e^{0.032/c}\sqrt{1+18/c^2}$.
+
+\emph{Step 6 (boundary terms).} Inserting Step 5 into $B_k$ ($k\ge2$) and using the bounds on $g$ and $\varrho$ gives the two remaining terms of \eqref{eq:tail}, with $\sum_{k\ge2}k^{-3}=\zeta(3)-1$ and $\sum_{k\ge2}k^{-2}=\zeta(2)-1$.
+\end{proof}
+
+\begin{remark}\label{rem:smallc}
+The suprema of the Liouville--Green quantities entering Steps 3--5 are certified by interval arithmetic for all $c\ge20$ simultaneously (\cref{app:certificates}, item (A7)). With $a=\chi_n/c^2$ one has $a\le(2n+1)/(c(1-\eps_n(c)))\le0.4500167$ for $n\in\{0,1,4\}$ and $c\ge20$, and all six quantities are algebraic in $(a,s)$, $s=1/t\in[0,\frac12]$ (for $\rho'$: $s\in[0,1]$), so the point $t=\infty$ belongs to a compact parameter domain. Branch and bound over dyadic boxes of $[0,0.4501]\times[0,\frac12]$ gives the certified suprema
+\begin{gather*}
+\sup t^4|c\,m(pm')'|\le0.500001,\qquad\sup c\kappa\le0.565394,\qquad\sup c^2|\rho'|\le6.61398,\\
+C_0\le2.0000005,\qquad C_1\le2.309402,
+\end{gather*}
+all strictly below the majorants $1.528$, $0.71$, $36$, $2.07$, $2.482$ used above (in fact $C_0=2$ identically at $t=2$). Consequently $\Gamma_0\le2.07$ and $\Gamma_1\le15.42$ for all $c\ge20$ (maximum at $c=20$), so the weaker values stated in Step 5 remain valid, and the bounds of this section are fully rigorous for all $c\ge20$. Numerically the bound \eqref{eq:tail} exceeds the true value by a factor $18$--$30$, and the Liouville--Green bound is nearly sharp (ratio $0.983$--$0.996$).
+\end{remark}
+
+\subsection{The remainder theorem}
+Recall $|I_n|\le\lambda^{-1/2}\big((1+2\sqrt{\chi_n})/\sqrt2\big)^{1/2}$.
+
+\begin{theorem}[Exponential smallness of $R-\Pcal_\lambda$]\label{thm:B}
+Let $c\ge20$, $|\Re z|\le c$, $|\Im z|\le1$, $S_c=\sqrt{c^2+9/4}$, and
+\[
+Q^*(c)=\tfrac{\zeta(5/2)}2(S_c^2+7S_c+20)+0.2021\,\Gamma_0(S_c+4)+0.6450\,\Gamma_1\tfrac{c}{2\pi}.
+\]
+Then
+\[
+|R(z)-\Pcal_\lambda(z)|\le\Big(\frac{2\pi}c\Big)^{3/2}\frac{Q^*(c)}{2\pi^2}\Big(|I_0|\sqrt{D_4(c)}+|I_4|\sqrt{D_0(c)}\Big)\le K(c)\,c^{11/4}e^{-c},
+\]
+with $K(c)\le87$ for $20\le c<40$, $K(c)\le75$ for $c\ge40$, $K(c)\le53.71$ for $c\ge240$, and $\lim_{c\to\infty}K(c)=50.72$. On the real line $\Im z=0$ the same argument gives $|R-\Pcal_\lambda|\le K_\R(c)c^{9/4}e^{-c}$ with $K_\R\le160,137,95.67$ in the same ranges. The pole part $\Pcal_\lambda$ of \eqref{eq:pole-part} has simple poles at $z=\pm\frac i2$ (i.e.\ $s=0,1$); away from them, namely for $|s|,|1-s|\ge\frac12$, one has $|\Pcal_\lambda|\le|h_\lambda(0)|\lambda^{1/2}=O(c^{19/4}e^{-2c})$ on $\Pi$.
+\end{theorem}
+
+\begin{proof}
+By \cref{lem:poisson}, $R-\Pcal_\lambda=-\frac12[T_h(s)+T_h(1-s)]$ with $T_h=I_0T_4-I_4T_0$. Both $s$ and $1-s$ have real part in $[-\frac12,\frac32]$ and modulus $\le S_c$, so \cref{lem:tail} applies at both points. We use $\lambda^{-7/2-\sigma}\le\lambda^{-3}=(2\pi/c)^{3/2}$, $\sqrt{4\sigma+6}\ge2$, insert \cref{thm:Lambda} for $D_n$ and the bound on $|I_n|$ (proved in \cref{lem:h0}), and evaluate the resulting explicit expression on each of the stated $c$-ranges; the evaluation of $K(c)$ is described in \cref{app:certificates}.
+\end{proof}
+
+\begin{remark}\label{rem:B}
+(a) Numerically $\max_\Pi|R-\Pcal_\lambda|/(c^{9/4}e^{-c})=0.197,0.182,0.211,0.180$ at $\lambda^2=7,10,13,20$, and the bound of \cref{thm:B} exceeds the truth by a factor $(2.5$--$4.1)\cdot10^{3}$. We conjecture that the true order on $\Pi$ is $c^{9/4}e^{-c}$.
+(b) The bound is not uniform in the whole strip: for $|\Re z|\gtrsim2c$ the remainder grows by factors $10$--$70$; growing windows of width $\asymp\lambda^2$ are therefore natural.
+(c) For $|\Re z|\le2cx_0$ with $x_0\in(\frac12,1)$ the same proof applies with $S_c$ replaced by $\sqrt{4x_0^2c^2+9/4}$, since \cref{lem:tail} is uniform in $\Im s$.
+\end{remark}

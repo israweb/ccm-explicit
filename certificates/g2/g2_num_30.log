@@ -1,0 +1,28 @@
+lam2=30.0  c=188.4956  nu=5.3052e-03   X_0=0.996015813928  X_4=8.94259886416  (assumed ranges [0.95,1], [8.8,9])
+O: outer zone, e_n = ln Wt_n - ln K_n - ln Y3_n  (columns: c*|e_n|)
+  n=4: Rez=  137.3,Imz=0: 0.002;  Rez=  137.3,Imz=1: 0.002;  Rez=   47.1,Imz=0: 0.004;  Rez=   47.1,Imz=1: 0.005;  Rez=   94.2,Imz=0: 0.003;  Rez=   94.2,Imz=1: 0.003;  Rez=  169.6,Imz=0: 0.003;  Rez=  169.6,Imz=1: 0.003;  real s=377: 0.0000;  real s=942: 0.0000
+  n=0: Rez=  137.3,Imz=0: 0.000;  Rez=  137.3,Imz=1: 0.000;  Rez=   47.1,Imz=0: 0.000;  Rez=   47.1,Imz=1: 0.000;  Rez=   94.2,Imz=0: 0.000;  Rez=   94.2,Imz=1: 0.000;  Rez=  169.6,Imz=0: 0.000;  Rez=  169.6,Imz=1: 0.000;  real s=377: 0.0000;  real s=942: 0.0000
+  n=4: max over outer rays of |theta^(3)| |s|^4/16 = 10.088   (rigorous M_out = nan)
+  n=0: max over outer rays of |theta^(3)| |s|^4/16 = 0.182   (rigorous M_out = nan)
+J: junction D_n(s) = ln Y3_n(s) - ln Y7_n(s) on the overlap 40 <= |s| <= c/2 (X = X_7 in both)
+  n=4: D at 12 overlap points: Re in [-14.791383, -14.791352], max|Im| 1.45e-5;  spread*c = 0.0065;  leading Gamma_n^(0) = -14.810319, (D - Gamma^(0))*c/ln c = 0.68127
+     F_n check at s=(60.0 + 20.0j): finite diff (-1.0336482e-8 - 1.4256275e-7j)  vs  analytic (-1.033648168684909e-08-1.4256275027111547e-07j)
+     F_n check at s=(62.832 + 31.416j): finite diff (-1.046782e-7 - 9.3797363e-8j)  vs  analytic (-1.0467820456069324e-07-9.379736283145939e-08j)
+  n=0: D at 12 overlap points: Re in [-0.17195628, -0.17195493], max|Im| 1.77e-6;  spread*c = 0.0003;  leading Gamma_n^(0) = -0.1732868, (D - Gamma^(0))*c/ln c = 0.047896
+     F_n check at s=(60.0 + 20.0j): finite diff (-1.1796232e-9 + 2.22636e-9j)  vs  analytic (-1.1796232037338293e-09+2.2263599899528837e-09j)
+     F_n check at s=(62.832 + 31.416j): finite diff (-9.3319121e-9 + 7.578508e-10j)  vs  analytic (-9.331912101160805e-09+7.578508005969226e-10j)
+N: normalisation consistency  ln Kcal_n = [ln Wt_n - ln Y7_n](1)   vs   ln K_n + D_n(s_ov)
+  n=4: ln Kcal = -2.11729817928;  ln K + D = -2.11730594359;  diff*c = +0.0015 (Im diff mod 2pi 0.0)
+  n=0: ln Kcal = -0.520360073062;  ln K + D = -0.520360233386;  diff*c = +0.0000 (Im diff mod 2pi 0.0)
+W: outer zone.  cols: |W|, lam2*(ln W - pred_D2), lam2*ln(W / W_out),  W_out from K_n Y3_n and I_n = 2 Wt_n(1)
+  wz4-evaluator check at z=(137.29 + 0.5j): W_modes/W_wz4 = (1.0 - 2.06983016034e-31j)
+  Re z=  137.29 (x=0.364) Im z=0: |W|=3.98972e+05  -0.1615+0.0000i  +0.00007-0.00000i
+  Re z=  137.29 (x=0.364) Im z=1: |W|=3.98685e+05  -0.1615+0.0011i  +0.00007+0.00000i
+  Re z=   75.40 (x=0.200) Im z=0: |W|=5.20680e+01  -0.2092+0.0000i  -0.00020-0.00000i
+  Re z=   75.40 (x=0.200) Im z=1: |W|=5.20324e+01  -0.2092+0.0005i  -0.00020+0.00001i
+  Re z=  113.10 (x=0.300) Im z=0: |W|=6.38303e+03  -0.1846+0.0000i  -0.00002-0.00000i
+  Re z=  113.10 (x=0.300) Im z=1: |W|=6.37855e+03  -0.1846+0.0008i  -0.00002+0.00000i
+  Re z=  150.80 (x=0.400) Im z=0: |W|=5.77835e+06  -0.1455+0.0000i  +0.00012-0.00000i
+  Re z=  150.80 (x=0.400) Im z=1: |W|=5.77412e+06  -0.1455+0.0013i  +0.00012+0.00000i
+  Re z=  188.50 (x=0.500) Im z=0: |W|=4.21008e+10  -0.0853+0.0000i  +0.00029-0.00000i
+  Re z=  188.50 (x=0.500) Im z=1: |W|=4.20681e+10  -0.0853+0.0020i  +0.00029+0.00001i

@@ -1,0 +1,7 @@
+[0.20,29.95] winding 12.000 maxstep 0.41 real zeros 12
+[29.95,50.11] winding 12.000 maxstep 0.46 real zeros 12
+[50.11,67.88] winding 12.000 maxstep 0.54 real zeros 12
+[67.88,85.15] winding 12.000 maxstep 0.53 real zeros 12
+[85.15,101.49] winding 12.000 maxstep 0.56 real zeros 12
+[101.49,105.02] winding 3.000 maxstep 0.52 real zeros 3
+N 65 total winding 63 real zeros in range 63 => complex zeros 0 time 22.212719440460205

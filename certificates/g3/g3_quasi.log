@@ -1,0 +1,13 @@
+n=0: E1 = -3/4 = -0.7500000000,  residual check = 0,  <phi1,phi> = 0
+      rho2 = ||(B-E1)phi1|| = sqrt(1239)/(32*pi) = 0.350135222947,  ||phi1||^2 = 3/(512*pi**2) = 0.000593678810404
+      J^inf = int Psi = 2**(1/4) + eps*(-3*2**(1/4)/(64*pi)) = 1.189207115 + eps*-0.01774389288
+      phi1(0) = -0.01774389288,  sup-free Gaussian factor check: p1*exp(pi x^2) = -2**(1/4)*(16*pi**2*x**4 - 24*pi*x**2 + 3)/(64*pi)
+n=4: E1 = -43/4 = -10.75000000,  residual check = 0,  <phi1,phi> = 0
+      rho2 = ||(B-E1)phi1|| = sqrt(639219)/(32*pi) = 7.95289020323,  ||phi1||^2 = 213/(512*pi**2) = 0.0421511955387
+      J^inf = int Psi = 2**(3/4)*sqrt(3)/4 + eps*(-27*2**(3/4)*sqrt(3)/(256*pi)) = 0.7282376576 + eps*-0.09779283811
+      phi1(0) = -0.09779283811,  sup-free Gaussian factor check: p1*exp(pi x^2) = -2**(3/4)*sqrt(3)*(256*pi**4*x**8 - 1792*pi**3*x**6 + 3360*pi**2*x**4 - 1680*pi*x**2 + 81)/(768*pi)
+P(1) = 0  (must be 0);  a0 = h^m(0)*N0N4 = 0 = 0
+division remainder: 0
+N0N4*W_main(z,eps) = epsilon**2*(-sqrt(3)*z**2/(512*pi**2) + 9*sqrt(3)/(1024*pi**2)) + epsilon*(sqrt(3)*z**2/(24*pi) - 15*sqrt(3)/(32*pi)) + 2*sqrt(3)/3
+order 0: 2*sqrt(3)/3    order 1 / (2/sqrt3): z**2/16 - 45/64 /pi   (expect z^2/16 - 45/64)
+order 2 coefficient of N0N4*W_main: -sqrt(3)*z**2/(512*pi**2) + 9*sqrt(3)/(1024*pi**2) = 0.0015424228 - 0.00034276062*z**2

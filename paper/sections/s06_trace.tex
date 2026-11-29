@@ -1,0 +1,209 @@
+% =====================================================================
+\section{Trace formula and window criteria}\label{sec:trace}
+% =====================================================================
+
+Throughout this section $\lambda^2\ge100$, and $T'$, $\Pi'$, $\Pi_I$, $V(\lambda)$ are as in \cref{thm:R}. Let $\Pi''=\Pi'\setminus\operatorname{int}\Pi_I=\{10\le|\Re z|\le T',\ |\Im z|\le1\}$.
+
+\subsection{An explicit operator trace formula}
+For $\phi$ holomorphic near $\Pi'$ let $P_{\Pi'}$ be the Riesz projection of $\Hh_\lambda$ onto the part of the spectrum in $\Pi'\setminus\{0\}$ (a finite set by \cref{prop:operator}); then $\operatorname{Tr}\big(\phi(\Hh_\lambda)P_{\Pi'}\big)=\sum_{z\in\Zset(F_\lambda)\cap\Pi'}\phi(z)$, counted with multiplicity.
+
+\begin{theorem}[Explicit trace formula]\label{thm:trace}
+Let $\phi$ be holomorphic in a neighbourhood of $\Pi''$ and $\ell_\phi=\int_{\partial\Pi''}|\phi'(z)|\,|\mathrm dz|$. Then
+\[
+\Big|\operatorname{Tr}\big(\phi(\Hh_\lambda)P_{\Pi'}\big)-\sum_{\gamma\in\Zset(\Xi)\cap\Pi'}\phi(\gamma)\Big|\le\frac{\ell_\phi}{2\pi}\Big(-\ln\big(1-e^{-V(\lambda)}\big)\Big)\le\frac{1.01\,\ell_\phi}{2\pi}e^{-V(\lambda)} .
+\]
+Here $V(\lambda)$ is the closed form of \cref{thm:R}(1), which bounds the Rouch\'e margin at every point of $\partial\Pi'\cup\partial\Pi_I$ for every $\lambda$ with $\lambda^2\ge100$.
+\end{theorem}
+\begin{proof}
+By \cref{thm:R}(2) and \ref{S-14} neither $F_\lambda$ nor $\Xi$ vanishes in $\Pi_I$, so both sums may be taken over $\Pi''$. On $\Pi''$ the function $W$ has neither zeros nor poles (\cref{thm:D}). On $\partial\Pi''\subset\partial\Pi'\cup\partial\Pi_I$ write $F_\lambda=W\Xi(1+\varrho)$ with $\varrho=R/(W\Xi)$, $|\varrho|\le e^{-V(\lambda)}<1$ (\cref{thm:R}(1)). The argument principle with weight $\phi$ gives
+\[
+\sum_{\Zset(F_\lambda)\cap\Pi''}\phi-\sum_{\Zset(\Xi)\cap\Pi''}\phi=\frac1{2\pi i}\oint_{\partial\Pi''}\phi\,\frac{(1+\varrho)'}{1+\varrho}\dd z=-\frac1{2\pi i}\oint_{\partial\Pi''}\phi'\,\mathrm{Log}(1+\varrho)\dd z,
+\]
+where we integrated by parts on each closed component of $\partial\Pi''$; this is legitimate because $\mathrm{Log}(1+\varrho)$ (principal branch) is single-valued and continuous on $\partial\Pi''$. Finally $|\mathrm{Log}(1+\varrho)|\le-\ln(1-|\varrho|)$.
+\end{proof}
+
+\subsection{Matching of eigenvalues and zeros}
+The following two lemmas upgrade \cref{thm:R}(2),(3) to a matching which is sufficient for Lipschitz functionals of the spectrum. Let $\gamma_\rho=-i(\rho-\frac12)=a_\rho+ib_\rho$, so $|b_\rho|<\frac12$ unconditionally, and put $\delta=\delta(\lambda)$.
+
+\begin{lemma}\label{lem:Rplus}
+Let $\lambda^2\ge100$, $z\in\Pi'$, $10\le|\Re z|\le T'$, and $\operatorname{dist}(z,\Zset(\Xi))>\delta$. Then $|R(z)|<|W(z)\Xi(z)|$.
+\end{lemma}
+\begin{proof}
+Otherwise $|\zeta(s^*)|\le|R|/(|W||g(s^*)|)\le\eps_\Pi$, and \cref{lem:Delta}, applied exactly as in the proof of \cref{thm:R}(3) (for all $t_e\in[10,c]$), produces a zero of $\Xi$ within $\delta$ of $z$ (after conjugation if $\Im z>0$), a contradiction.
+\end{proof}
+
+\begin{lemma}[Equal counts in components]\label{lem:M}
+Let $\lambda^2\ge100$, $\delta^+\in(\delta,2\delta)$, $U=\bigcup_\rho\bar D(\gamma_\rho,\delta^+)$, and let $C$ run over the connected components of $U\cap\Pi'$ in $\{|\Re z|\ge10\}$. Let $Q_\zeta(T)$ be an admissible error term in the Riemann--von Mangoldt formula, $|N(T)-\frac T{2\pi}\ln\frac T{2\pi e}|\le Q_\zeta(T)$. Then:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item all eigenvalues of $\Hh_\lambda$ in $\Pi'\setminus\{0\}$ lie in $U$;
+\item in each $C$ the number of eigenvalues (with algebraic multiplicity) equals the number $n_C$ of zeros of $\Xi$ (with multiplicity);
+\item $n_C\le n_*:=\max\big(1,2Q_\zeta(T'+1)/(1-\theta)\big)$ with $\theta=\delta\ln((T'+1)/2\pi)/\pi<1$, and $\operatorname{diam}C\le2n_*\delta^+$; here $N(T)$ counts the zeros $\rho$ with $0<\Im\rho\le T$ with multiplicity, and $n_C$ counts zeros of $\Xi$ in $C$ with multiplicity.
+\end{enumerate}
+Consequently, for $f$ holomorphic near the convex hulls of the components,
+\[
+\Big|\sum_{z\in\Zset(F_\lambda)\cap\Pi'}f(z)-\sum_{|a_\rho|\le T'}f(\gamma_\rho)\Big|\le2\delta\,n_*\sum_\rho\operatorname{Lip}_{\operatorname{conv}C(\rho)}(f).
+\]
+\end{lemma}
+\begin{proof}
+(1) is \cref{thm:R}(2),(3). (2) The boundary of $C$ consists of arcs of $\partial U$ inside $\Pi'$, on which Rouch\'e's inequality holds by \cref{lem:Rplus}, and of segments of $\partial\Pi'$, where it holds by \cref{thm:R}(1); $W$ is holomorphic and zero-free in $C$ since $|\Re z|\ge10$. (3) $C$ lies in $\{\Re z\ge10\}$ or in $\{\Re z\le-10\}$; by the symmetry $\gamma\mapsto-\gamma$ we may assume the former. Let $k\ge n_C$ be the number (with multiplicity) of zeros of $\Xi$ whose discs $\bar D(\gamma_\rho,\delta^+)$ meet $C$. These discs form a connected chain covering $C$, so $\operatorname{diam}C\le2k\delta^+$, and the real parts of their centres lie in an interval $[a,b]\subset[9,T'+1]$ with $b-a\le2k\delta^+$ (as $\delta^+<1$). With $M(T)=\frac T{2\pi}\ln\frac T{2\pi e}$ and two applications of the Riemann--von Mangoldt bound, at $b$ and at $a-0$,
+\begin{align*}
+k\le N(b)-N(a-0)&\le M(b)-M(a)+2Q_\zeta(T'+1)\le(b-a)\max_{[a,b]}M'+2Q_\zeta(T'+1)\\
+&\le\frac{2k\delta^+}{2\pi}\ln\frac{T'+1}{2\pi}+2Q_\zeta(T'+1),
+\end{align*}
+since $M'(T)=\frac1{2\pi}\ln\frac T{2\pi}$ and $Q_\zeta$ is increasing. Hence $n_C\le k$ and $k(1-\theta^+)\le2Q_\zeta(T'+1)$ with $\theta^+=\delta^+\ln((T'+1)/2\pi)/\pi$; let $\delta^+\downarrow\delta$. For the final estimate, match the $n_C$ points of each kind in $C$ arbitrarily; each matched pair contributes at most $\operatorname{Lip}_{\operatorname{conv}C}(f)\operatorname{diam}C\le2n_*\delta^+\operatorname{Lip}_{\operatorname{conv}C}(f)$.
+\end{proof}
+For $\lambda^2\ge1040$ one has $n_*\approx23$--$25$; at $\lambda^2=100$, $\delta=0.262$ and $n_*=36$, so that the displacement term is formally valid but useless for $t\gtrsim3$; it becomes negligible from $\lambda^2\approx500$ on ($\delta\le6\cdot10^{-7}$).
+
+Note that no contribution of the dipoles of $W$ appears, because they lie in $\Pi_I$, where neither $F_\lambda$ nor $\Xi$ vanishes. This allows test functions with poles at $\pm\frac i2$, such as the classical weight of the explicit formula. For $t\ge0$ define the \emph{truncated operator trace}
+\begin{equation}\label{eq:Jlambda}
+J_\lambda(t)=\operatorname{Tr}\big(\phi_t(\Hh_\lambda)P_{\Pi'}\big)=\sum_{z\in\Zset(F_\lambda)\cap\Pi'}\frac{\cos(tz)}{\frac14+z^2},\qquad\phi_t(z)=\frac{\cos(tz)}{\frac14+z^2},
+\end{equation}
+and $J_\Xi(t)=\sum_\gamma\frac{\cos(t\gamma)}{\frac14+\gamma^2}$, the sum over all zeros $\gamma$ of $\Xi$ (absolutely convergent; no hypothesis on the location of $\gamma$ is made). $J_\lambda(t)$ depends on the choice of $T'\in[c-0.45,c]$ in \cref{thm:R}, which need not be unique; all statements below hold for every admissible choice $T'=T'(\lambda)$ (changing $T'$ within $[c-0.45,c]$ changes $J_\lambda(t)$ by $O(\cosh(\frac t2)\ln c/c^2)$).
+
+\begin{lemma}\label{lem:ell}
+For $T'\ge600$ and $t\ge0$, $\ell_{\phi_t}\le e^t(0.5\,t+0.1)$.
+\end{lemma}
+\begin{proof}
+On $|\Im z|\le1$, $|\cos tz|,|\sin tz|\le\cosh t\le e^t$, and for $|\Re z|\ge10$, $|\frac14+z^2|\ge(\Re z)^2-\frac14$, $|\phi_t'|\le e^t\big(t|\tfrac14+z^2|^{-1}+2|z||\tfrac14+z^2|^{-2}\big)$. Integrating over the four horizontal segments and the four vertical segments of $\partial\Pi''$ gives at most $e^t(0.402t+0.041)+e^t(0.041t+0.009)+O(e^tt/T'^2)$.
+\end{proof}
+
+\begin{corollary}[Operator form of the explicit formula]\label{cor:explicit}
+Let $G(x)=\sum_{n\le x}\Lambda(n)(\frac xn-1)-x\ln x+(1+\gamma_E)x$. For $\lambda^2\ge100$ and $t\ge0$,
+\begin{gather*}
+e^{-t/2}\big(G(e^t)-\ln2\pi\big)=J_\lambda(t)-\sum_{k\ge1}\frac{e^{-(2k+\frac12)t}}{2k(2k+1)}+E,\\
+|E|\le\cosh(\tfrac t2)\,\frac{\ln(T'/2\pi)+2}{\pi T'}+\frac{(t+1)e^{t-V(\lambda)}}{10}.
+\end{gather*}
+\end{corollary}
+\begin{proof}
+The classical explicit formula (Perron's formula with kernel $x^s/(s(s-1))$; \cite{Ingham1932}) gives, unconditionally, $G(x)=\ln2\pi-\sum_\rho\frac{x^\rho}{\rho(\rho-1)}-\sum_{k\ge1}\frac{x^{-2k}}{2k(2k+1)}$. Since $\rho(\rho-1)=-(\frac14+\gamma^2)$ for $\rho=\frac12+i\gamma$ and the zeros are symmetric under $\gamma\mapsto-\gamma$, $-\sum_\rho\frac{x^{\rho}}{\rho(\rho-1)}=x^{1/2}J_\Xi(t)$. All $\gamma$ satisfy $|\Im\gamma|<\frac12$, so the zeros with $|\Re\gamma|\le T'$ are exactly $\Zset(\Xi)\cap\Pi'$, and the remaining ones contribute at most $\cosh(\frac t2)\cdot2\sum_{\Re\gamma>T'}|\frac14+\gamma^2|^{-1}$, which is bounded by the first error term using the explicit Riemann--von Mangoldt formula $|N(T)-\frac T{2\pi}\ln\frac T{2\pi e}|\le Q_\zeta(T)=0.137\ln T+0.443\ln\ln T+9.4925$ ($T\ge e$; see \cref{sec:partner} for the sources): partial summation gives $2\sum_{\gamma>T'}\gamma^{-2}\le\frac{\ln(T'/2\pi)+1}{\pi T'}+\frac{4Q_\zeta(T')}{T'^2}$, and $4Q_\zeta(T')/T'^2\le1/(\pi T')$ for $T'\ge600$. The second error term is \cref{thm:trace} with \cref{lem:ell}.
+\end{proof}
+
+\begin{remark}
+(a) Numerically, at $\lambda^2=13$ (outside the range of \cref{thm:R}), the trace over the $58$ real zeros of $F_\lambda$ below $0.98$ of the edge agrees with the same trace over the zeros of $\zeta$ to $\sim10^{-4}$ for $t\le2L$; with the smoother weights $(\frac14+z^2)^{-m}$ the truncation error is $\sim10^{-3},10^{-8},10^{-13}$ for $m=1,2,3$, with no growth in $t$ up to $6L$ (\cref{tab:trace2}).
+(b) For $\Phi_m=(\frac14+z^2)^{-m}$ the unconditional tail is $O(e^{t/2}T_0^{1-2m}\ln T_0)$, so with $T_0\asymp\lambda^2$ it is small as long as $t<(4m-2)L$.
+\end{remark}
+
+\begin{remark}[Explicit ring]\label{rem:Fexpl}
+Combining \cref{cor:explicit} with \cref{lem:M} and the tail bound of \cref{lem:T} below (with the exact trivial-zero terms $g(u)=(1-u)\ln(1-u)+u$) gives, for $\lambda_F(t)^2=\max\big(500,(t+4)e^{t/2}\big)$,
+\[
+\big|J_{\lambda_F(t)}(t)-J_\Xi(t)\big|\le0.0163\qquad(t\ge0).
+\]
+The constant is certified in ball arithmetic by bisection of $t\in[0,60]$ together with a monotone majorant for $t\ge60$ (\cref{app:proofs-trace}). In particular, under RH, $J_{\lambda_F(t)}(t)\le0.04619+0.0163$ for all $t$.
+\end{remark}
+
+\subsection{A window criterion}
+Throughout this subsection $\Zset^*$ denotes the multiset of the numbers $w=\rho-\frac12$, $\rho$ a non-trivial zero of $\zeta$ (with multiplicity $m_w$), so that $\Zset^*$ is invariant under $w\mapsto-w$ and $w\mapsto\bar w$, $|\Re w|<\frac12$ and $|\Im w|\ge14$ (\ref{S-14}). For every real $t$,
+\[
+J_\Xi(t)=\sum_{w\in\Zset^*}\frac{e^{wt}}{\frac14-w^2},\qquad|J_\Xi(t)|\le A\,e^{|t|/2},\qquad A:=\sum_{w\in\Zset^*}\frac1{|\frac14-w^2|}<\infty ,
+\]
+since $\frac14-w^2=-\rho(\rho-1)=\frac14+\gamma^2$ for $w=i\gamma$. We use the Gaussian integral
+\begin{equation}\label{eq:gauss}
+\int_\R e^{zt}\,e^{-(t-\mu)^2/(2v)}\dd t=\sqrt{2\pi v}\;e^{z\mu+z^2v/2}\qquad(z\in\C,\ v>0).
+\end{equation}
+
+\begin{lemma}[Exponential sums]\label{lem:dirichlet}
+Let $S(\mu)=\sum_{j=1}^Na_je^{i\theta_j\mu}$ with distinct real $\theta_j$ and $Q=\sum_j|a_j|^2>0$. There is $L_0$ such that every interval of length $L_0$ contains a $\mu$ with $|S(\mu)|^2\ge Q/2$.
+\end{lemma}
+\begin{proof}
+For an interval $I$ of length $L$, $\frac1L\int_I|S|^2=Q+\sum_{j\ne k}a_j\bar a_k\frac1L\int_Ie^{i(\theta_j-\theta_k)\mu}\dd\mu$, and each integral has modulus $\le2/|\theta_j-\theta_k|$. Take $L_0=4Q^{-1}\sum_{j\ne k}|a_ja_k|/|\theta_j-\theta_k|$; then the mean of $|S|^2$ over $I$ is $\ge Q/2$. (If $N=1$ the sum is empty, $L_0=0$ and $|S|^2=Q$ identically.)
+\end{proof}
+
+\begin{theorem}[Window criterion]\label{thm:F}
+Let $\alpha\ge1.17$ and $0<\eps<\frac12$, and let $J_\lambda(t)$ be the truncated trace \eqref{eq:Jlambda}, taken over the window $\Pi'$ with the $T'=T'(\lambda)$ of \cref{thm:R}. Suppose that there are $T_m\to\infty$, $\lambda_m$ with $\lambda_m^2\ge100$ and $T'(\lambda_m)\ge\alpha T_m\,e^{\alpha T_m/2}$, and a constant $C$, such that
+\[
+J_{\lambda_m}(t)\le Ce^{\eps t}\qquad\text{for all }t\in[T_m,\alpha T_m]\text{ and all }m.
+\]
+Then $\zeta(s)\ne0$ for $\Re s>\frac12+\eps$. Conversely, if RH holds, then for every $\lambda$ with $\lambda^2\ge100$ and every $t\in[0,t_*(\lambda)]$, where $t_*\ge1$ is defined by $t_*^2e^{t_*/2}=T'(\lambda)$,
+\[
+J_\lambda(t)\le\sum_\gamma\frac1{\frac14+\gamma^2}+\eta(\lambda)=2+\gamma_E-\ln4\pi+\eta(\lambda),\qquad\eta(\lambda)=\frac{t_*/2+2\ln t_*+0.17}{\pi t_*^2}+e^{-\lambda^2/2}\longrightarrow0 .
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Step 0: transfer.} By \cref{thm:trace}, \cref{lem:ell} and the proof of \cref{cor:explicit}, for $0\le t$ and $T'=T'(\lambda)\ge600$,
+\begin{equation}\label{eq:transfer}
+|J_\lambda(t)-J_\Xi(t)|\le\cosh(\tfrac t2)\frac{\ln(T'/2\pi)+2}{\pi T'}+\frac{(t+1)e^{t-V(\lambda)}}{10}.
+\end{equation}
+The function $x\mapsto(\ln(x/2\pi)+2)/x$ decreases for $x\ge2\pi/e$. If $8\le t\le\alpha T_m$ and $T'\ge\alpha T_me^{\alpha T_m/2}\ge te^{t/2}$, the first term is at most $(t/2+\ln t+0.17)/(\pi t)\le0.53$. Moreover $V(\lambda)\ge\lambda^2$ for $\lambda^2\ge100$, and $\lambda^2\ge T'/2\pi\ge te^{t/2}/2\pi\ge2t$ for $t\ge8$, so the second term is $\le(t+1)e^{-t}/10<1$. Hence, for $m$ so large that $T_m\ge8$, the hypothesis gives $J_\Xi(t)\le C'e^{\eps t}$ on $[T_m,\alpha T_m]$ with $C'=C+2$.
+
+\emph{Step 1: the dominant zeros.} Suppose $\zeta(\rho_0)=0$ with $\delta_0=\Re\rho_0-\frac12>\eps$; by symmetry $\gamma_0:=\Im\rho_0\ge14$. Fix
+\[
+\sigma=\tfrac1{190},\qquad\tau=0.073 .
+\]
+For $w=\delta+iu\in\Zset^*$ put $E(w)=(w-i\gamma_0)+\frac\sigma2(w-i\gamma_0)^2$, so that
+\[
+\Re E(w)=M(w):=\delta+\tfrac\sigma2\big(\delta^2-(u-\gamma_0)^2\big),\qquad\Im E(w)=\theta_w:=(u-\gamma_0)(1+\sigma\delta).
+\]
+Since $M(w)\le\frac12+\frac\sigma8-\frac\sigma2(u-\gamma_0)^2$, only finitely many $w$ satisfy $M(w)\ge M(w_0)$, $w_0=\rho_0-\frac12$; hence $M^*:=\max_{\Zset^*}M$ exists, and
+\[
+M^*\ge M(w_0)=\delta_0+\tfrac\sigma2\delta_0^2>\eps+\tfrac\sigma2\eps^2 .
+\]
+Let $\mathcal D=\{w\in\Zset^*:M(w)=M^*\}$ (finite, counted without multiplicity). Distinct $w\in\mathcal D$ have distinct $\theta_w$: with $X=(1+\sigma\delta)^2>0$ one has $1+2\sigma M(w)=X-\sigma^2\theta_w^2/X$, so $X$ is the unique positive root of $X^2-(1+2\sigma M)X-\sigma^2\theta_w^2=0$, which determines $\delta$ and then $u$. (Equivalently: $E$ is injective on the convex strip $|\Re w|<\frac12$, since $\Re E'(w)=1+\sigma\delta>0$ there; and $w,w'\in\mathcal D$ with $\theta_w=\theta_{w'}$ have $E(w)=M^*+i\theta_w=E(w')$.) Put $a_w=m_w/(\frac14-w^2)\ne0$, $S(\mu)=\sum_{w\in\mathcal D}a_we^{i\theta_w\mu}$, $Q=\sum_{\mathcal D}|a_w|^2>0$, and
+\[
+r(\mu)=\sum_{w\in\Zset^*\setminus\mathcal D}\frac{e^{\mu(M(w)-M^*)}}{|\frac14-w^2|}\qquad(\text{with multiplicity}).
+\]
+Each term decreases to $0$ as $\mu\to\infty$ and the series is dominated by $A$, so $r(\mu)\downarrow0$.
+
+\emph{Step 2: the kernel.} For $\mu>0$ and $\psi\in\R$ let $G_\mu(t)=e^{-(t-\mu)^2/(2\sigma\mu)}$ and $k(t)=G_\mu(t)\big(1+\cos(\gamma_0t+\psi)\big)\ge0$. Since $\sum_w|\frac14-w^2|^{-1}\int(e^{t/2}+e^{-t/2})G_\mu<\infty$, we may integrate $J_\Xi$ termwise, and \eqref{eq:gauss} with $v=\sigma\mu$ gives
+\[
+\int J_\Xi k\dd t=\sqrt{2\pi\sigma\mu}\Big(\sum_{w}\frac{e^{\mu E_0(w)}}{\frac14-w^2}+\Re\Big[e^{-i\psi}\sum_w\frac{e^{\mu E(w)}}{\frac14-w^2}\Big]\Big),\qquad E_0(w)=w+\tfrac\sigma2w^2,
+\]
+(we used $\cos(\gamma_0t+\psi)=\Re e^{-i(\gamma_0t+\psi)}$ and that $J_\Xi$ is real). Here $\Re E_0(w)=\delta+\frac\sigma2(\delta^2-u^2)\le\frac12+\frac\sigma8-98\sigma<-0.015$ as $|u|\ge14$. Writing the second sum as $e^{\mu M^*}(S(\mu)+R(\mu))$ with $|R(\mu)|\le r(\mu)$ and choosing $\psi$ with $e^{-i\psi}S(\mu)=|S(\mu)|$, we get
+\[
+\int J_\Xi k\ge\sqrt{2\pi\sigma\mu}\,e^{\mu M^*}\big(|S(\mu)|-r(\mu)-Ae^{-\mu(M^*+0.015)}\big).
+\]
+On the other hand $\int C'e^{\eps t}k\le2C'\sqrt{2\pi\sigma\mu}\,e^{\mu(\eps+\sigma\eps^2/2)}$ by \eqref{eq:gauss}.
+
+\emph{Step 3: localisation.} Let $f=C'e^{\eps t}-J_\Xi$, so $f\ge0$ on $I_m=[T_m,\alpha T_m]$ (Step 0) and $|f(t)|\le(A+C')(e^{t/2}+e^{-t/2})$ on $\R$. Suppose
+\begin{equation}\label{eq:mu-range}
+\mu(1-\tfrac\sigma2-\tau)\ge T_m,\qquad\mu(1+\tfrac\sigma2+\tau)\le\alpha T_m .
+\end{equation}
+By \eqref{eq:gauss}, $e^{\pm t/2}G_\mu(t)=e^{\pm\mu/2+\sigma\mu/8}\exp\big(-(t-\mu(1\pm\frac\sigma2))^2/(2\sigma\mu)\big)$, and by \eqref{eq:mu-range} both centres $\mu(1\pm\frac\sigma2)$ have distance $\ge\tau\mu$ from $\R\setminus I_m$. With $\int_{|x|\ge y}e^{-x^2/(2v)}\dd x\le\sqrt{2\pi v}\,e^{-y^2/(2v)}$ and $k\le2G_\mu$,
+\[
+\int_{\R\setminus I_m}|f|k\le8(A+C')\sqrt{2\pi\sigma\mu}\;e^{\mu(\frac12+\frac\sigma8-\frac{\tau^2}{2\sigma})}\le8(A+C')\sqrt{2\pi\sigma\mu}\;e^{-0.0055\mu},
+\]
+since $\frac12+\frac\sigma8-\frac{\tau^2}{2\sigma}=0.500658\ldots-0.506255=-0.00559\ldots$.
+
+\emph{Step 4: contradiction.} From $0\le\int_{I_m}fk\le\int_\R fk+\int_{\R\setminus I_m}|f|k$ and Steps 2--3, after division by $\sqrt{2\pi\sigma\mu}\,e^{\mu M^*}$ (recall $M^*>0$):
+\[
+|S(\mu)|\le2C'e^{-\mu(M^*-\eps-\sigma\eps^2/2)}+r(\mu)+Ae^{-\mu(M^*+0.015)}+8(A+C')e^{-\mu(M^*+0.0055)}=:\varpi(\mu),
+\]
+for every $\mu$ satisfying \eqref{eq:mu-range}. Here $M^*-\eps-\sigma\eps^2/2>0$, so $\varpi(\mu)\to0$ as $\mu\to\infty$. Condition \eqref{eq:mu-range} describes the interval $[T_m/0.92436,\ \alpha T_m/1.07564]$ (we used $1\mp(\frac\sigma2+\tau)=0.924368\ldots,1.075631\ldots$), whose length is $\ge T_m(1.17/1.07564-1/0.92436)\ge0.0058\,T_m\to\infty$. By \cref{lem:dirichlet}, for $m$ large it contains $\mu\ge T_m$ with $|S(\mu)|\ge\sqrt{Q/2}$, while $\varpi(\mu)<\sqrt{Q/2}$ once $T_m$ is large. This contradiction proves the first assertion.
+
+\emph{Converse.} Under RH every $\gamma$ is real, so $J_\Xi(t)\le\sum_\gamma(\frac14+\gamma^2)^{-1}=\sum_\rho\frac1{\rho(1-\rho)}=2+\gamma_E-\ln4\pi=0.04619\ldots$ for all $t$. In \eqref{eq:transfer} the first term is increasing in $t$, hence for $t\le t_*$ at most $\cosh(\frac{t_*}2)\frac{\ln(T'/2\pi)+2}{\pi T'}\le\frac{t_*/2+2\ln t_*+0.17}{\pi t_*^2}$, using $T'=t_*^2e^{t_*/2}$, $\cosh(\frac{t_*}2)\le e^{t_*/2}$ and $2-\ln2\pi\le0.17$. For the second term, $t\le t_*\le2\ln T'\le2\ln(2\pi\lambda^2)$, and $V(\lambda)-\frac{\lambda^2}2\ge1.65\lambda^2-17\ln\lambda^2-31.8\ge\ln\big((2\ln(2\pi\lambda^2)+1)(2\pi\lambda^2)^2/10\big)$ for $\lambda^2\ge100$ (both sides at $\lambda^2=100$: $54.9$ and $13.2$; the left side grows faster), so it is $\le e^{-\lambda^2/2}$. Finally $t_*\to\infty$ as $\lambda\to\infty$, since $T'\ge c-0.45$.
+\end{proof}
+
+\begin{remark}\label{rem:window}
+(a) The method is the Gaussian-kernel form of the Landau--Ingham argument, as in Knapowski--Tur\'an \cite{KnapowskiTuran1962} and Pintz \cite{Pintz1980}; no power-sum theorem is needed, because the finitely many dominant zeros are handled by \cref{lem:dirichlet} together with the free phase $\psi$. The classical Landau lemma requires $f\ge0$ for \emph{all} large $t$; here positivity on the windows $[T_m,\alpha T_m]$ suffices.
+(b) The restriction on $\alpha$ comes from the kernel. The non-oscillating part must not dominate, i.e.\ $\frac12+\frac\sigma8-98\sigma<0$ (using only that $\zeta$ has no zeros with $|\Im\rho|<14$), which requires $\sigma>0.00511$; Step 3 then requires $\tau^2>2\sigma(\frac12+\frac\sigma8)$, and \eqref{eq:mu-range} requires $\alpha>(1+\frac\sigma2+\tau)/(1-\frac\sigma2-\tau)$, so this kernel needs $\alpha$ somewhat above $1.16$. We take $\sigma=\frac1{190}$, $\tau=0.073$ and $\alpha\ge1.17$, with some margin, and do not optimise; we do not claim the result for $1<\alpha<1.16$.
+(c) With the weaker condition $T'(\lambda)\ge te^{t/2}$ instead of $t^2e^{t/2}$, the tail term in \eqref{eq:transfer} is only bounded (by about $\frac1{4\pi}$ for large $t$), and the converse holds with $\eta(\lambda)$ replaced by $0.53+e^{-\lambda^2/2}$; this suffices for the first assertion (Step 0) but not for an $o(1)$ statement.
+\end{remark}
+
+\subsection{The Weil minimiser}\label{sec:bridge}
+Let $QW_\lambda$ be the Weil quadratic form restricted to $L^2[-L/2,L/2]$, i.e.\ to functions supported in the multiplicative window $[\lambda^{-1},\lambda]$, and $\mu(\lambda)$ the infimum of its spectrum.
+
+\begin{proposition}[{\cite[(3.27), Cor.~3.8]{CCM25}}]\label{prop:CCMmono}
+$\lambda\mapsto\mu(\lambda)$ is non-increasing, and if $\mu(\lambda_m)\ge-\delta_m$ with $\delta_m\to0$ along a sequence $\lambda_m\to\infty$, then RH holds.
+\end{proposition}
+\begin{proof}
+For $\lambda'<\lambda$, $L^2[-L'/2,L'/2]\subset L^2[-L/2,L/2]$ and $QW_{\lambda'}$ is a restriction of $QW_\lambda$. Hence for fixed $\lambda_0<\lambda_m$, $\mu(\lambda_0)\ge\mu(\lambda_m)\ge-\delta_m\to0$, so $QW_\lambda\ge0$ for every $\lambda$, which is Weil's criterion \cite{Weil1952}.
+\end{proof}
+
+\begin{theorem}[A quantitative Hurwitz criterion]\label{thm:bridge}
+Let $\lambda_m\to\infty$. Assume that for each $m$ the bottom of the spectrum of $QW_{\lambda_m}$ is a simple isolated eigenvalue with an even eigenvector $\xi_m$, $\|\xi_m\|_{L^2}=1$, and that for some $\eta>0$ and scalars $a_m\to a\in\C\setminus\{0\}$,
+\[
+\|\xi_m-a_m\kev_{\lambda_m}\|_{L^2(-L_m/2,L_m/2)}=o\big(\lambda_m^{-1/2-\eta}\big).
+\]
+Then the Riemann hypothesis holds.
+\end{theorem}
+\begin{proof}
+Put $\widehat\xi_m(z)=\int_{-L_m/2}^{L_m/2}\xi_m(t)e^{izt}\dd t$. By Cauchy--Schwarz, for $|\Im z|\le y$,
+\[
+|\widehat\xi_m(z)-a_mF_{\lambda_m}(z)|\le\|\xi_m-a_m\kev_{\lambda_m}\|\Big(\int_{-L_m/2}^{L_m/2}e^{2y|t|}\dd t\Big)^{1/2}\le\|\xi_m-a_m\kev_{\lambda_m}\|\,\frac{\lambda_m^{y}}{\sqrt y}.
+\]
+With $y=\frac12+\eta$ the right-hand side tends to $0$; hence $\widehat\xi_m\to\frac{2a}{\sqrt3}\Xi$ uniformly on compact subsets of $\{|\Im z|<\frac12+\eta\}$ by \cref{thm:A}. By the theorem of Connes and van Suijlekom \cite[Thm.~1.2]{CvS25}, applied to the full (untruncated) Weil form $QW_{\lambda_m}$ on $L^2[-L_m/2,L_m/2]$, which under our assumptions is bounded below with a simple isolated lowest eigenvalue and even eigenfunction $\xi_m$, $\widehat\xi_m$ has only real zeros. By Hurwitz's theorem, $\Xi\not\equiv0$ has no non-real zeros in $|\Im z|<\frac12+\eta$, i.e.\ RH holds.
+\end{proof}
+
+\begin{remark}
+(a) \Cref{thm:bridge} is a sufficient condition for RH; it is the Hurwitz mechanism described in \cite[\S\S7--8]{CCM25}, made quantitative by the Cauchy--Schwarz step. (b) \emph{Normalisation.} Since $\|\xi_m\|=1$ and $\|\xi_m-a_m\kev_{\lambda_m}\|\to0$, the hypothesis forces $\|\kev_{\lambda_m}\|\to1/|a|$; thus it is a statement about the \emph{direction} of $\kev_{\lambda_m}$, and the scalars $a_m$ only absorb its norm. The hypothesis is also stronger than necessary: all zeros of $\Xi$ lie in the open strip $|\Im z|<\frac12$, and \cref{thm:A} gives convergence on every compact set, so it suffices that $\widehat\xi_m-a_mF_{\lambda_m}\to0$ uniformly on compact subsets of $|\Im z|<\frac12$, which follows from the rate $o(\lambda_m^{-1/2})$ by the same Cauchy--Schwarz estimate with $y<\frac12$; then Hurwitz's theorem is applied on small discs around a hypothetical non-real zero inside the strip. (c) Simplicity and evenness of $\xi_\lambda$ are automatic under a quantitative closeness hypothesis: if $QW_\lambda[\tilde k]\le\eta'<\mu_2$ for the normalised $\tilde k$, then $\mu_1$ is simple and, since $\sin^2\theta\le(\eta'-\mu_1)/(\mu_2-\mu_1)<1$, $\langle\tilde k,\xi_\lambda\rangle\ne0$, which forces $\xi_\lambda$ to be even. (d) Numerically (finite sections, interval arithmetic, \cref{app:certificates}) the truncated Weil form is positive definite for $\lambda^2=5,7,10,13,20$, with $\mu_2/\mu_1\ge5.5\cdot10^5\dots2.8\cdot10^8$ and $\sin^2\angle(k_\lambda,\xi_\lambda)\le10^{-8}$ at $\lambda^2=13$; this says nothing about the full form, whose truncated lowest eigenvalue still decreases with the truncation size.
+\end{remark}

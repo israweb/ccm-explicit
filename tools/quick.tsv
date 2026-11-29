@@ -1,0 +1,25 @@
+# id	claim	est_s	mode	stored/expected	command
+trace1	Sec.6 trace functional vs zeta zeros (operator trace check)	15	exact	trace1_run.log	python3 trace1.py
+fin13	App.A Prop. finite sections, control lam^2=13 (N=60, 51/51)	10	exact	recheck_13.log	NSUB=1 BRIEF=1 python3 cert2_recheck.py 13
+finrig	App.A Prop. finite sections, lam^2=3..16: real, positive, simple	60	nsubrig	nsub_rig.log	NSUB=1 BRIEF=1 python3 cert2_v6.py 3 4 5 6 7 8 9 10 11 12 13 14 15 16
+weil5	App.A Prop. truncated Weil form lam^2=5 (N=16..60, prec 700)	10	exact	cert_w_log_5.log	python3 cert_w_run.py 5 700 16,24,40,60
+chi_num	Thm chi: eigenvalue expansion numerics	20	exact	chi_num.log	python3 chi_num.py
+pg3const	Partner compact zone constants (pg3)	15	exact	pg3_const.log	python3 pg3_const.py
+pg3gap	Partner spectral gap (pg3)	10	exact	pg3_gap.log	python3 pg3_gap.py
+pt1G	Partner mid zone, G constants (pt1)	25	exact	pt1_G.log	python3 pt1_G.py
+pt1K	Partner K constant (pt1)	2	exact	pt1_Kconst.log	python3 pt1_Kconst.py
+rouCartan	Rouche: Cartan constant (Lemma Z)	5	exact	rou_cartan.log	python3 rou_cartan.py
+trReal7	Trace: real zero of the partner operator, d=7	15	exact	tr_realzero7.log	python3 tr_realzero7.py
+l4cert	Lambda^4 constants A_n (interval, Thm B)	5	subset	l4_cert.log	python3 l4_cert.py 240 100
+l4ver	Lambda^4 certificate check (i),(ii), n=0	5	subset	l4_verify.log	python3 l4_verify.py 0 40 120 240
+dhcount	Sec.8 Davenport-Heilbronn variant: 63 real zeros, 95 critical-line zeros	6	contains	edge 163.36281798666926 X 160.09556162693588 F zeros 63 DH line zeros 95	python3 dh_count.py
+covsum	Cover zone summary table (from stored cov_run pickles)	2	golden	cov_summary.golden	python3 cov_summary.py
+r12sum	R1/R2 summary table (from stored r12_run pickles)	2	golden	r12_summary.golden	python3 r12_summary.py
+pt2sum	Partner (pt2) summary table	2	golden	pt2_summary.golden	python3 pt2_summary.py
+remK	Thm 3.7 remainder constants K(c), K_R(c) (ball arithmetic)	5	exact	rev_KB_arb.log	python3 rev_KB_arb.py
+trEstar	Thm 7.15 E* <= 0.031280 and Tab. 5 constants A=B (ball arithmetic)	2	subset	tr_cert.log	python3 tr_cert.py 0.03128
+trEF	Rem 6.7 single-operator constant E_F <= 0.0163 (ball arithmetic)	5	contains	E_F: certified sup_(t in [0,60]) <= 0.016250||<= [0.013915389 +/- 2.57e-10]	python3 tr_cert_F.py
+partV	Thm 7.8 / Rem 7.9 partner vertical margin closed forms (from stored box logs)	2	exact	rev_partner_V.log	python3 rev_partner_V.py
+hlam	h_lambda(lambda)>0 for lambda^2>=23.88 (Sec. 2.5, positivity of h_lambda at the edge)	5	exact	hlam_sign.log	python3 hlam_sign.py .
+pdGen	Prop 7.15 (P_d) for every prime d=3 mod 4: d-shifts of the d=3,7 partner assembly, tail c>=1e12, zero-free discs, threshold 10(ln d+20)^2 (ball arithmetic)	300	exact	pd_general.log	python3 pd_general.py
+trK_tail	Thm 7.17 (thm:K) for all t>=60: displacement <= exp(-2e12) from closed-form delta, delta_chi; E* bound for all t (ball arithmetic)	1	exact	trK_tail.log	python3 trK_tail.py

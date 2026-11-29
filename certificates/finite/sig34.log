@@ -1,0 +1,3 @@
+   prolate eigenvectors enclosed rigorously: ||error||_2 <= 3.9e-130 (psi_0), 2.8e-125 (psi_4); eigenvalue isolation by Sturm count: ok
+   rigorous coefficient error bound B = 2.4e-123; max radius of normalized coefficient balls = 8.7e-123
+   SIGNATURE of the Hermite-Loewner matrix 479x479 (approximate LDL^T on midpoints): negative pivots 2, positive 477; smallest |pivot| 3.15e-44  (23s)

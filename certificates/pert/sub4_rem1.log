@@ -1,0 +1,21 @@
+lam2=13 c=81.681  h(0)=2.12696e-60  h(lam)=1.24262e-29  e^-c=3.359e-36 e^-2c=1.128e-71  init 0s
+   h(lam)/e^-c = 3.69934e+6   h(0)/e^-2c = 1.88508e+11
+   z=   0.000 |R_G|=6.51839e-33  |R_G/Phi|=1.156e-32  h0-term=1.12e-60  |jump|=1.16248e-32  smooth/jump=(-0.43927 + 0.0j)  crude bound h(lam)lam^-1.5/3=6.05e-31
+   z=  14.135 |R_G|=6.55871e-33  |R_G/Phi|=2.159e-23  h0-term=3.96e-62  |jump|=1.18578e-32  smooth/jump=(-0.44734 - 0.022328j)  crude bound h(lam)lam^-1.5/3=6.05e-31
+   z=  50.000 |R_G|=7.05583e-33  |R_G/Phi|=3.828e-20  h0-term=1.12e-62  |jump|=1.58995e-32  smooth/jump=(-0.5587 - 0.046832j)  crude bound h(lam)lam^-1.5/3=6.05e-31
+   z= 100.000 |R_G|=9.25824e-33  |R_G/Phi|=9.822e-10  h0-term=5.601e-63  |jump|=5.95242e-32  smooth/jump=(-1.1152 + 0.10455j)  crude bound h(lam)lam^-1.5/3=6.05e-31
+   z= 200.000 |R_G|=3.03724e-31  |R_G/Phi|=0.4048  h0-term=2.8e-63  |jump|=3.15776e-32  smooth/jump=(-2.2991 + 9.5302j)  crude bound h(lam)lam^-1.5/3=6.05e-31
+lam2=20 c=125.664  h(0)=9.64716e-98  h(lam)=2.95737e-48  e^-c=2.660e-55 e^-2c=7.078e-110  init 0s
+   h(lam)/e^-c = 1.11163e+7   h(0)/e^-2c = 1.36304e+12
+   z=   0.000 |R_G|=8.67674e-52  |R_G/Phi|=1.529e-51  h0-term=4.562e-98  |jump|=1.30246e-51  smooth/jump=(-0.33382 + 0.0j)  crude bound h(lam)lam^-1.5/3=1.042e-49
+   z=  14.135 |R_G|=8.69871e-52  |R_G/Phi|=3.179e-42  h0-term=1.613e-99  |jump|=1.31338e-51  smooth/jump=(-0.33773 - 0.0072499j)  crude bound h(lam)lam^-1.5/3=1.042e-49
+   z=  50.000 |R_G|=8.95902e-52  |R_G/Phi|=1.98e-38  h0-term=4.562e-100  |jump|=1.46085e-51  smooth/jump=(-0.38707 - 0.02053j)  crude bound h(lam)lam^-1.5/3=1.042e-49
+   z= 100.000 |R_G|=9.91524e-52  |R_G/Phi|=4.24e-26  h0-term=2.281e-100  |jump|=2.58263e-51  smooth/jump=(-0.61655 + 0.018921j)  crude bound h(lam)lam^-1.5/3=1.042e-49
+   z= 200.000 |R_G|=1.69117e-51  |R_G/Phi|=6.081e-7  h0-term=1.14e-100  |jump|=4.74572e-51  smooth/jump=(-0.66601 + 0.12426j)  crude bound h(lam)lam^-1.5/3=1.042e-49
+lam2=30 c=188.496  h(0)=1.63038e-151  h(lam)=4.26352e-75  e^-c=1.372e-82 e^-2c=1.883e-164  init 0s
+   h(lam)/e^-c = 3.10706e+7   h(0)/e^-2c = 8.65865e+12
+   z=   0.000 |R_G|=1.52956e-79  |R_G/Phi|=2.685e-79  h0-term=6.966e-152  |jump|=9.23751e-79  smooth/jump=(-1.1656 + 0.0j)  crude bound h(lam)lam^-1.5/3=1.109e-76
+   z=  14.135 |R_G|=1.5575e-79  |R_G/Phi|=6.067e-70  h0-term=2.463e-153  |jump|=9.2718e-79  smooth/jump=(-1.1653 + 0.029956j)  crude bound h(lam)lam^-1.5/3=1.109e-76
+   z=  50.000 |R_G|=1.85531e-79  |R_G/Phi|=9.59e-66  h0-term=6.966e-154  |jump|=9.69443e-79  smooth/jump=(-1.1617 + 0.10229j)  crude bound h(lam)lam^-1.5/3=1.109e-76
+   z= 100.000 |R_G|=2.6602e-79  |R_G/Phi|=3.738e-52  h0-term=3.483e-154  |jump|=1.1562e-78  smooth/jump=(-1.1477 + 0.17646j)  crude bound h(lam)lam^-1.5/3=1.109e-76
+   z= 200.000 |R_G|=5.33601e-79  |R_G/Phi|=1.354e-27  h0-term=1.742e-154  |jump|=6.764e-78  smooth/jump=(-1.0769 - 0.017526j)  crude bound h(lam)lam^-1.5/3=1.109e-76

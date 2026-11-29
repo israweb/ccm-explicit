@@ -1,0 +1,126 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!60!black]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+
+\setlist{leftmargin=2.2em}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\allowdisplaybreaks
+\emergencystretch=3em
+\raggedbottom
+
+% ---------------------------------------------------------------- theorems
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\arabic{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\crefname{mainthm}{Theorem}{Theorems}
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{definition}{Definition}{Definitions}
+\crefname{hypothesis}{Hypothesis}{Hypotheses}
+\crefname{remark}{Remark}{Remarks}
+\crefname{example}{Example}{Examples}
+\crefname{appendix}{Appendix}{Appendices}
+\crefname{table}{Table}{Tables}
+
+\numberwithin{equation}{section}
+
+% ---------------------------------------------------------------- macros
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\Pcal}{\mathcal{P}}
+\newcommand{\Wcal}{\mathcal{W}}
+\newcommand{\Rcal}{\mathcal{R}}
+\newcommand{\Kcal}{\mathcal{K}}
+\newcommand{\Pro}{\mathsf{P}}
+\newcommand{\Hh}{\widehat{H}}
+\newcommand{\Wt}{\widetilde{W}}
+\newcommand{\Lcal}{\mathcal{L}}
+\newcommand{\Zset}{\mathcal{Z}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+\newcommand{\pred}{\mathrm{pred}}
+\newcommand{\ZI}{Z_{\mathrm{I}}}
+\newcommand{\ZII}{Z_{\mathrm{II}}}
+\newcommand{\ZIII}{Z_{\mathrm{III}}}
+\newcommand{\Res}{\operatorname*{Res}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\kev}{\vartheta}% even part of k_lambda on the circle (renamed from kappa to avoid a clash with the constant kappa_d)
+
+\begin{document}
+
+\title[Explicit zero localisation for the CCM kernel]{Explicit zero localisation for the Fourier transform\\ of the Connes--Consani--Moscovici kernel}
+
+\author{David Segal}
+\address{Independent researcher}
+\email{dsfdoar@gmail.com}
+
+\subjclass[2020]{Primary 11M26; Secondary 42C10, 33E10, 47A55, 39A06, 65G20}
+\keywords{Riemann zeta function, prolate spheroidal functions, Slepian eigenvalues, explicit Rouch\'e theorem, rank-one perturbations, explicit formula, interval arithmetic}
+
+\begin{abstract}
+Connes, Consani and Moscovici introduced a kernel $k_\lambda$ built from two prolate spheroidal functions, as an explicit approximation to the minimiser of the Weil quadratic form, and proved that $F_\lambda=\widehat{k_\lambda}$ converges to the Riemann function $\Xi$ on closed substrips of $|\Im z|<\frac12$. We make this convergence explicit and uniform in windows of width $\asymp\lambda^2$. With $c=2\pi\lambda^2$ we prove an exact decomposition $F_\lambda=W\Xi+R$, where $R$ minus an explicit pole part is at most $75\,c^{11/4}e^{-c}$ on $\{|\Re z|\le c,|\Im z|\le1\}$ for $c\ge40$, and we give certified lower bounds for the weight $W$, based on a three-term recurrence for Mellin transforms of prolate functions and a quantitative discrete Levinson lemma. Of independent interest are explicit non-asymptotic bounds $1-\lambda_n(c)\le A_nc^{n+1/2}e^{-2c}$ $(n=0,1,4)$ for the Slepian eigenvalues.
+As a consequence we prove an explicit Rouch\'e theorem: for every $\lambda^2\ge45.6$, $F_\lambda$ and $\Xi$ have the same number of zeros in a rectangle of width $\asymp\lambda^2$, and each zero of $F_\lambda$ there lies within an explicit distance $\delta(\lambda)$ of a zero of $\Xi$ (e.g.\ $\delta\le2.1\cdot10^{-14}$ for $\lambda^2\ge1000$). These zeros form the non-zero spectrum of a non-self-adjoint rank-one perturbation of $-i\,\mathrm d/\mathrm dt$ on a circle. Through this dictionary we translate the explicit formula into explicit trace identities, including a partner operator for odd quadratic characters with its own Rouch\'e theorem, proved for every prime $d\equiv3\pmod4$, and, for $d=7$ and all $x$, a two-sided comparison with certified constants between a one-sided bound for a twisted prime sum and one for a difference of two operator traces. All constants are certified in ball arithmetic; code and certificates are public. Nothing in this paper proves or assumes the Riemann hypothesis.
+\end{abstract}
+
+\maketitle
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\input{sections/s01_intro}
+\input{sections/s02_setup}
+\input{sections/s03_remainder}
+\input{sections/s04_weight}
+\input{sections/s05_rouche}
+\input{sections/s06_trace}
+\input{sections/s07_partner}
+\input{sections/s08_dh}
+\input{sections/s09_alpoge}
+\input{sections/s10_open}
+
+\appendix
+\input{sections/appA_certificates}
+\input{sections/appB_tables}
+\input{sections/appC_proofs}
+
+\section*{Data and code availability}
+All scripts used for the computer-assisted parts of this paper (ball-arithmetic certificates, branch-and-bound runs, Rouch\'e assemblies, trace computations), together with their log files and the lists of zeros used in the floating-point checks, will be deposited in a public repository at \url{https://github.com/[repository]} and archived on Zenodo under the DOI \href{https://doi.org/10.5281/zenodo.XXXXXXX}{10.5281/zenodo.XXXXXXX}. \Cref{app:certificates} lists the certified statements and the corresponding computations.
+
+\section*{Acknowledgements and use of AI tools}
+This work was carried out with substantial assistance of AI systems: Anthropic Claude models and Google Gemini were used for exploring approaches, deriving and checking calculations, writing and running the computer code (including the interval-arithmetic certificates), searching the literature, and drafting and editing the text. All results, proofs, computations and references have been reviewed by the human author, who takes full responsibility for the content of this paper, including any errors. The AI systems are not authors of this work.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

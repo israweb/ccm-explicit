@@ -1,0 +1,15 @@
+fail 1 40 0.5            ^^^^^^^^^^
+fail 1 40 0.8            ^^^^^^^^^^
+fail 1 40 1.0            ^^^^^^^^^^
+  c0=50, ell=0.8: Ceta=27.12 Ceps=1.682e+04 tail_eta*c0^p=5.87e-02 tail_E*c0^p=4.13e+00
+  gap_up=beta-(2n+1) >= 0.2653
+  ==> for c>=c0: |chi_n/c - X7(nu)| <= 63447 * c^-8   [Ceta=27.18, eps2/gap=6.342e+04, X7 tail=0]
+  c0=60, ell=0.8: Ceta=26.82 Ceps=1.682e+04 tail_eta*c0^p=3.12e-05 tail_E*c0^p=2.50e-03
+  gap_up=beta-(2n+1) >= 0.7327
+  ==> for c>=c0: |chi_n/c - X7(nu)| <= 22977 * c^-8   [Ceta=26.82, eps2/gap=2.295e+04, X7 tail=0]
+  c0=60, ell=1.0: Ceta=26.82 Ceps=1.682e+04 tail_eta*c0^p=3.12e-05 tail_E*c0^p=2.50e-03
+  gap_up=beta-(2n+1) >= 0.2429
+  ==> for c>=c0: |chi_n/c - X7(nu)| <= 69248 * c^-8   [Ceta=26.82, eps2/gap=6.922e+04, X7 tail=0]
+  c0=70, ell=0.9: Ceta=26.61 Ceps=1.681e+04 tail_eta*c0^p=1.18e-08 tail_E*c0^p=1.06e-06
+  gap_up=beta-(2n+1) >= 0.8807
+  ==> for c>=c0: |chi_n/c - X7(nu)| <= 19119 * c^-8   [Ceta=26.61, eps2/gap=1.909e+04, X7 tail=0]

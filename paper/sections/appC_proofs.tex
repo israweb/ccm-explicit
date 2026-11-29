@@ -1,0 +1,756 @@
+% =====================================================================
+\section{Complete proofs for Sections~\ref*{sec:setup}--\ref*{sec:weight} and \ref*{sec:partner}}\label{app:proofs}
+% =====================================================================
+\sloppy\hbadness=10000 % paths in \texttt{} make some lines loose; this is accepted here
+
+This appendix contains the proofs of \cref{thm:G3,thm:DII,thm:G22,lem:OX,thm:Mb} and of their partner analogues \cref{thm:G3d,thm:DIId,thm:Rd}, together with the certification of the constants of \cref{thm:T,thm:K}; the last three subsections give the analytic part of \cref{thm:Lambda} (\cref{app:proofs-slepian}), the asymptotic regime $c\ge10^{12}$ of \cref{prop:C-forms} (\cref{app:proofs-tail}) and the proof of \cref{thm:A} (\cref{app:proofs-conv}). Every computer-assisted step is reduced to an explicit finite list of inequalities; for each list we name the script that verifies it and the log file that records the run, as paths in the code repository (\texttt{src/\dots}, \texttt{certificates/\dots}). Unless stated otherwise the verification uses ball arithmetic (python-flint~0.9.0, Arb) with at least $200$ bits; ``floating point'' is never used for a certified inequality. Standard facts used without proof are: the maximum principle, Cauchy's estimates, Rouch\'e's theorem, Stirling's formula with Olver's remainder bound \cite[Ch.~8]{Olver1974}, and the facts listed at the beginning of \cref{sec:rouche}.
+
+\subsection{A tool: Fourier sampling with an aliasing bound}\label{app:dft}
+Most suprema below are suprema of a function holomorphic on a polydisc. They are certified by the following elementary lemma.
+
+\begin{lemma}\label{lem:C-dft}
+Let $f(p,\eta)=\sum_{j,k\ge0}a_{jk}p^j\eta^k$ be holomorphic on a neighbourhood of $\{|p|\le R_1,|\eta|\le R_2\}$ with $|f|\le B$ on the torus $|p|=R_1$, $|\eta|=R_2$. Let $0<\rho_i<R_i$, $q_i=\rho_i/R_i$, and let $c_{jk}$ $(0\le j<N_1,\ 0\le k<N_2)$ be the discrete Fourier coefficients of the samples $f(\rho_1e^{2\pi i\alpha/N_1},\rho_2e^{2\pi i\beta/N_2})$. Then $c_{jk}=\sum_{\alpha,\beta\ge0}a_{j+\alpha N_1,k+\beta N_2}\rho_1^{j+\alpha N_1}\rho_2^{k+\beta N_2}$, and with
+\[
+T=B\,\frac{q_1^{N_1}+q_2^{N_2}-q_1^{N_1}q_2^{N_2}}{(1-q_1)(1-q_2)}
+\]
+one has $\sum_{(j,k)}\big||a_{jk}|\rho_1^j\rho_2^k-|c_{jk}|\big|\le T$ (sum over the window) and $\sum_{j\ge N_1\text{ or }k\ge N_2}|a_{jk}|\rho_1^j\rho_2^k\le T$. Consequently, if $a_{jk}=0$ for $j<m$, then for $|p|\le\rho_1$, $|\eta|\le\rho_2$
+\[
+|f(p,\eta)|\le\Big(\frac{|p|}{\rho_1}\Big)^m\Big(\sum_{j\ge m,k}|c_{jk}|+2T\Big).
+\]
+\end{lemma}
+\begin{proof}
+Cauchy's estimate gives $|a_{jk}|\le BR_1^{-j}R_2^{-k}$, hence $|a_{jk}|\rho_1^j\rho_2^k\le Bq_1^jq_2^k$; the aliasing identity is the orthogonality of characters on the finite torus. Summing $Bq_1^jq_2^k$ over all $(j,k)$ outside the window, and over the aliased terms inside, gives $T$. The last inequality is the Schwarz lemma for $f/p^m$ on the torus $|p|=\rho_1$ together with the maximum principle.
+\end{proof}
+In the applications $B$ is obtained by covering the torus $(R_1,R_2)$ by adaptively refined ball cells; all polynomials are evaluated in centred form, and a cell is refined until its ball bound is finite and below a prescribed threshold. A ball containing $0$ in a denominator or in the argument of a logarithm makes the bound infinite; thus non-vanishing of denominators is checked automatically. The variant ``maximum over the grid plus a Lipschitz correction'' uses $\sup|g|\le\max_{\text{grid}}|g|+\frac\pi{N_1}\sup|\partial_\theta g|+\frac\pi{N_2}\sup|\partial_\phi g|$, the derivatives being bounded by the weighted coefficient sums $\sum j|c_{jk}|+2T_1$, $\sum k|c_{jk}|+2T_2$ ($T_i$ the same tails with weights $j$, $k$).
+
+% ---------------------------------------------------------------------
+\subsection{The compact zone: proof of \texorpdfstring{\cref{thm:G3}}{the compact-zone theorem}}\label{app:proofs-G3}
+Notation: $A=A_\eps=A_0+\eps B$ on $(-\lambda,\lambda)$ with $A_0=-\partial_x^2+4\pi^2x^2$, $Bu=(x^2u')'$, $p(x)=1-\eps x^2$; $\|\cdot\|$ and $\langle\cdot,\cdot\rangle$ refer to $L^2(-\lambda,\lambda)$, $q[u]=\langle Au,u\rangle$; $A\psi_m=E_m\psi_m$, $\|\psi_m\|=1$, $\langle\psi_n,\varphi_n\rangle>0$; $E^0_n=2\pi(2n+1)$; $\Delta_n=\min_{m\ne n,\ m\ \mathrm{even}}|E_m-E_n^0|$; $g(s)=\frac12s(s-1)\pi^{-s/2}\Gamma(\frac s2)$. For $f\in C^2[-\lambda,\lambda]$ integration by parts gives $\langle(A-E)f,\psi_m\rangle=(E_m-E)\langle f,\psi_m\rangle$ (the boundary terms contain $p(\pm\lambda)=0$).
+
+\begin{lemma}[Exact extraction of the dipole]\label{lem:C-dipole}
+Let $e(x)=(1-2\pi x^2)e^{-\pi x^2}$ and $E(s)=\int_0^\infty e(x)x^{s-1}\dd x=\frac12\pi^{-s/2}\Gamma(\frac s2)(1-s)$, so that $e(0)=1$, $E(1)=0$ and $E(s)/g(s)=-1/s$. For even $u\in C^2[-\lambda,\lambda]$ put
+\[
+\mathfrak M(u)(s)=\int_0^1\big(u-u(0)e\big)x^{s-1}\dd x+\int_1^\lambda u\,x^{s-1}\dd x-u(0)\int_1^\infty e\,x^{s-1}\dd x .
+\]
+Then $\mathfrak M(u)$ is holomorphic in $\Re s>-2$, equals $\int_0^\lambda ux^{s-1}\dd x-u(0)E(s)$ for $\Re s>0$, and
+\[
+W(z)=P_{\mathrm{dip}}(z)+\tfrac12\Big[\frac{\mathfrak M(h_\lambda)(s)}{g(s)}+\frac{\mathfrak M(h_\lambda)(1-s)}{g(1-s)}\Big].
+\]
+\end{lemma}
+\begin{proof}
+$u-u(0)e=O(x^2)$ at $0$ since both are even, which gives holomorphy in $\Re s>-2$. Hence $M_h=h(0)E+\mathfrak M(h)$ is the meromorphic continuation of $M_h$; insert it into \eqref{eq:W-R} and use $\frac12h(0)[-\frac1s-\frac1{1-s}]=-\frac{h(0)}{2s(1-s)}=P_{\mathrm{dip}}$.
+\end{proof}
+
+\begin{lemma}[Mellin functional in the graph norm]\label{lem:C-mellin}
+Let $u$ be real, even, $u\in C^2[-\lambda,\lambda]$, $\eps\le\frac12$, and $\|u\|\le a$, $\|Au\|\le b$, $q[u]\le q$. Then for all $s$ with $-\frac12\le\Re s\le\frac32$, whatever $\Im s$,
+\[
+|\mathfrak M(u)(s)|\le N(a,b,q):=\tfrac23U_2+U_0(2\pi+e_t)+\frac{b+2\pi a}{8\pi^2},
+\]
+where $U_1=\sqrt{q/(2(1-\eps))}$, $U_2=\big[b/\sqrt2+\min(4\pi^2a,b+2\pi a)/\sqrt2+2\eps U_1\big]/(1-\eps)$, $U_0=a/\sqrt2+\sqrt{q/(6(1-\eps))}$ and $e_t=\int_1^\infty|e|x^{1/2}\dd x\le0.063392$.
+\end{lemma}
+\begin{proof}
+Norms over $(0,\lambda)$ are those over $(-\lambda,\lambda)$ divided by $\sqrt2$. (1) With $V=4\pi^2x^2$, integration by parts gives $\langle Au,Vu\rangle=\int pV|u'|^2-4\pi^2\int(1-3\eps x^2)u^2+\|Vu\|^2$, hence $\|Vu\|^2\le\|Au\|\|Vu\|+4\pi^2\|u\|^2$ and $\|Vu\|\le b+2\pi a$. (2) On $[1,\lambda]$, by Cauchy--Schwarz, $\int_1^\lambda|u|x^{\sigma-1}\le\|Vu\|_{(1,\lambda)}(\int_1^\infty x^{2\sigma-6})^{1/2}/(4\pi^2)\le\|Vu\|/(8\pi^2)$ for $\sigma\le\frac32$. (3) On $[0,1]$: $u'(0)=0$ gives $|u(x)-u(0)|\le\frac23x^{3/2}\|u''\|_{(0,1)}$, and $\int_0^1x^{\sigma+1/2}\le1$; moreover $0\le1-e(x)\le3\pi x^2$, $\int_0^13\pi x^{\sigma+1}\le2\pi$, and the tail of $e$ contributes $\le e_t$. (4) From $pu''=Vu-p'u'-Au$, $p\ge1-\eps$, $|p'|\le2\eps$ on $[0,1]$ and $\|\sqrt pu'\|^2\le q$ one gets $\|u''\|_{(0,1)}\le U_2$, and $u(0)=\int_0^1u-\int_0^1(1-t)u'(t)\dd t$ gives $|u(0)|\le U_0$. The constant $e_t$ is certified in \texttt{certificates/g3/g3\_const.log}.
+\end{proof}
+
+\begin{lemma}[Second-order quasimodes]\label{lem:C-quasi}
+For $n\in\{0,4\}$ let $E^1_n=\langle B\varphi_n,\varphi_n\rangle$, $\varphi^1_n=-\sum_{m\ne n}\frac{\langle B\varphi_n,\varphi_m\rangle}{E^0_m-E^0_n}\varphi_m$ and $\Psi_n=\varphi_n+\eps\varphi^1_n$. Then, identically on $\R$, $(A_\eps-E^0_n-\eps E^1_n)\Psi_n=\eps^2r_n$ with $r_n=(B-E^1_n)\varphi^1_n$, and
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+& $E^1_n$ & $\|r_n\|_{L^2(\R)}$ & $\|\varphi^1_n\|^2$ & $J^\infty_n=\int_\R\Psi_n$\\
+\midrule
+$n=0$ & $-\frac34$ & $\frac{\sqrt{1239}}{32\pi}$ & $\frac3{512\pi^2}$ & $2^{1/4}(1-\frac{3\eps}{64\pi})$\\
+$n=4$ & $-\frac{43}4$ & $\frac{\sqrt{639219}}{32\pi}$ & $\frac{213}{512\pi^2}$ & $\frac{2^{3/4}\sqrt3}4(1-\frac{27\eps}{64\pi})$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Moreover $B$ commutes with the Fourier transform $\mathcal F$ on Schwartz functions; consequently $\langle B\varphi_n,\varphi_m\rangle=0$ unless $m-n\in\{0,\pm4\}$, $\varphi^1_n\in\ker(\mathcal F-1)$ for $n\equiv0\pmod 4$, and $\Psi_n(0)=J^\infty_n$.
+\end{lemma}
+\begin{proof}
+All quantities are finite linear combinations of Hermite functions; the identities are verified in exact symbolic arithmetic (\texttt{src/g3/g3\_quasi.py}, \texttt{certificates/g3/g3\_quasi.log}). With $\mathcal Ff(y)=\int f(x)e^{2\pi ixy}\dd x$ one has $\mathcal F\partial_x=-2\pi iy\mathcal F$ and $\mathcal Fx=\frac1{2\pi i}\partial_y\mathcal F$, whence $\mathcal FB\mathcal F^{-1}=y\partial_y^2y=\partial_yy^2\partial_y=B$. Since $\mathcal F\varphi_m=i^m\varphi_m$, $\langle B\varphi_n,\varphi_m\rangle=0$ unless $i^m=i^n$, and the explicit computation shows that only $m=n\pm4$ occur. For $f\in\ker(\mathcal F-1)$, $f(0)=(\mathcal Ff)(0)=\int f$.
+\end{proof}
+
+\begin{lemma}[Spectral bounds]\label{lem:C-spec}
+Let $f_n=\Psi_n|_{[-\lambda,\lambda]}$, $c_n=\langle f_n,\psi_n\rangle$, $u_n=f_n-c_n\psi_n$, $\rho_n=\|r_n\|$, $\Delta_n'=\Delta_n-\eps|E^1_n|$, $N_n=(1+\eps^2\|\varphi^1_n\|^2)^{1/2}$ and $\tau_n=\int_{|x|>\lambda}\Psi_n^2$. Then $\|u_n\|\le\eps^2\rho_n/\Delta_n'$, $\|Au_n\|\le(1+E^0_n/\Delta'_n)\eps^2\rho_n$, $q[u_n]\le\|Au_n\|\|u_n\|$, $\|f_n\|\le N_n$, $\|Af_n\|\le E^0_nN_n+\eps^2\rho_n$, and $c_n>0$ with $c_n^2=N_n^2-\tau_n-\|u_n\|^2$.
+\end{lemma}
+\begin{proof}
+With $E=E^0_n+\eps E^1_n$ one has $(E_m-E)\langle f_n,\psi_m\rangle=\eps^2\langle r_n,\psi_m\rangle$ and $|E_m-E|\ge\Delta'_n$ for $m\ne n$; Parseval gives the first two bounds (using $E_m>0$, $E^1_n<0$), and $Af_n=Ef_n+\eps^2r_n$ the others. Positivity: $c_n=\langle\varphi_n,\psi_n\rangle+\eps\langle\varphi^1_n,\psi_n\rangle$ and $\langle\varphi_n,\psi_n\rangle\ge(1-\tau_n-\rho_n^2/\Delta_n^2)^{1/2}>\eps\|\varphi^1_n\|$ by \cref{lem:quasimode}.
+\end{proof}
+
+\begin{lemma}[Main term]\label{lem:C-main}
+Let $h^m=(J^\infty_0\Psi_4-J^\infty_4\Psi_0)/(N_0N_4)$. Then $h^m(0)=0$, $\int_0^\infty h^m=0$, $M^\infty(h^m)(s):=\int_0^\infty h^mx^{s-1}\dd x=\frac12\pi^{-s/2}\Gamma(\frac s2)P(s)$ with a polynomial $P$, $P(0)=P(1)=0$, and
+\[
+\tfrac12\Big[\frac{M^\infty(h^m)(s)}{g(s)}+\frac{M^\infty(h^m)(1-s)}{g(1-s)}\Big]=\Omega(z,\eps)
+\]
+with $\Omega$ as in \eqref{eq:Omega}.
+\end{lemma}
+\begin{proof}
+$h^m(0)=0$ by $\Psi_n(0)=J^\infty_n$ (\cref{lem:C-quasi}), and $\int h^m=(J^\infty_0J^\infty_4-J^\infty_4J^\infty_0)/(N_0N_4)=0$. Since $h^m$ is a polynomial times $e^{-\pi x^2}$, $\int_0^\infty x^{2k}e^{-\pi x^2}x^{s-1}=\frac12\pi^{-s/2-k}\Gamma(\frac s2+k)$ gives the form of $M^\infty$, with $P(0)=h^m(0)=0$ (the residue at $s=0$) and $P(1)=M^\infty(h^m)(1)/(\frac12\pi^{-1/2}\Gamma(\frac12))=2\int_0^\infty h^m=0$. Thus $M^\infty(h^m)/g=P(s)/(s(s-1))$ is a polynomial, and the symmetrisation is computed exactly (\texttt{certificates/g3/g3\_quasi.log}). Its first-order term $\frac{z^2}{16}-\frac{45}{64}$ agrees with an independent perturbative computation (\texttt{src/pert/pert3.py}).
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:G3}]
+\emph{Step 1.} From $\psi_n=(f_n-u_n)/c_n$ and $I_n=(J_n-U_n)/c_n$, where $J_n=\int_{-\lambda}^\lambda\Psi_n$ and $U_n=\int_{-\lambda}^\lambda u_n$,
+\[
+h_\lambda=\frac{J_0f_4-J_4f_0}{c_0c_4}+\rho_h,\qquad \rho_h=\frac{-J_0u_4-U_0f_4+U_0u_4+J_4u_0+U_4f_0-U_4u_0}{c_0c_4}.
+\]
+\emph{Step 2.} With $t_n=J^\infty_n-J_n$ and $\mathfrak M^\infty(v)=\int_0^\infty vx^{s-1}-v(0)E$, \cref{lem:C-main} gives $\mathfrak M^\infty(h^m)=M^\infty(h^m)$ and
+\[
+\mathfrak M\Big(\frac{J_0f_4-J_4f_0}{c_0c_4}\Big)=(1+\kappa)M^\infty(h^m)+T(s),\qquad 1+\kappa=\frac{N_0N_4}{c_0c_4},
+\]
+where $T(s)$ is an explicit combination of $t_n$, $\tau_n$ and $\int_\lambda^\infty\Psi_nx^{s-1}$ (Gaussian tails).
+\emph{Step 3.} By \cref{lem:C-dipole}, $W=P_{\mathrm{dip}}+\Omega+\Rcal$ with
+\[
+\Rcal=\tfrac12\sum_{s'\in\{s,1-s\}}\frac{\mathfrak M(\rho_h)(s')+T(s')}{g(s')}+\kappa\,\Omega .
+\]
+The function $(\mathfrak M(\rho_h)+T)/g=(M_h-h(0)E-(1+\kappa)M^\infty(h^m))/g$ is holomorphic on $-\frac12\le\Re s\le\frac32$: its numerator vanishes at $s=1$ because $M_h(1)=E(1)=M^\infty(h^m)(1)=0$. In particular $W-P_{\mathrm{dip}}$ is entire.
+\emph{Step 4.} By \cref{lem:C-mellin} with the data of \cref{lem:C-spec}, and $|U_n|,\int|v|\le((\|v\|^2+q[v])/2)^{1/2}$ (from $\int_\R(1+4\pi^2x^2)^{-1}=\frac12$),
+\[
+\begin{aligned}K_{\mathrm{tot}}&:=\sup_{-\frac12\le\Re s\le\frac32}|\mathfrak M(\rho_h)+T|\\&\le\frac{|J_0|N(u_4)+|U_0|(N(f_4)+N(u_4))+|J_4|N(u_0)+|U_4|(N(f_0)+N(u_0))}{c_0c_4}+\sup|T|,\end{aligned}
+\]
+where $N(v)$ denotes $N(a,b,q)$ evaluated with the bounds of \cref{lem:C-spec} for $v$.
+\emph{Step 5.} Let $\mathrm{Rect}(R_0)=\{-\frac12\le\Re s\le\frac32,|\Im s|\le R_0\}$ and $\Gamma_g(R_0)=\max\big(\sup_{\partial\mathrm{Rect}(R_0)}|g|^{-1},\sup_{|s-1|=\frac12}|g|^{-1}\big)$. Since $(\mathfrak M(\rho_h)+T)/g$ is holomorphic on $\mathrm{Rect}(R_0)$, the maximum principle (on the rectangle, and on the disc $|s-1|\le\frac12$ around the pole of $1/g$) gives
+\[
+|\Rcal(z)|\le K_{\mathrm{tot}}\Gamma_g(R_0)+\kappa\sup_{\ZI(R_0)}|\Omega|=:C_\Rcal(R_0)\eps^2 .
+\]
+\emph{Constants.} $\Gamma_g(5)\le5.44182$ (attained on the circle), $\Gamma_g(10)\le51.1577$ (\texttt{certificates/g3/g3\_const.log}). For $\lambda^2\ge1000$ ($\eps\le10^{-3}$, $\Delta_n\ge4\pi$ by \cref{lem:gap}(i)) all bounds are non-decreasing in $\eps$, and at $\eps=10^{-3}$ one gets $K_{\mathrm{tot}}\le140.99\eps^2$, $\kappa\le0.201\eps^4$, Gaussian tails $\le10^{-1300}$, hence $C_\Rcal(5)\le767.3$, $C_\Rcal(10)\le7213$ (\texttt{src/g3/g3\_const.py}, \texttt{certificates/g3/g3\_const.log}). For $13\le\lambda^2\le1000$ the range is cut into $437$ cells; on each cell $\eps$ is taken at the upper end, $\lambda$ at the lower end, and $\Delta_n$ is the certified lower bound of \cref{lem:gap}(ii) on the cell (Sturm enclosures of $\chi_0,\chi_2,\chi_4,\chi_6$ at $438$ nodes and the monotonicity $\partial_c\chi_m=2c\langle\psi_m,y^2\psi_m\rangle\ge0$; \texttt{src/gapc/gapc\_cert.py}, \texttt{certificates/gapc/gapc\_res\_1.02.json}); this gives $K_{\mathrm{tot}}\le93.0\eps^2$, $\kappa\le0.067\eps^4$ and the table of \cref{thm:G3} (\texttt{src/j0/j0\_g3.py}, \texttt{certificates/j0/j0\_g3.log}).
+\end{proof}
+
+\begin{lemma}[Second-order remainder of $\ln\Omega$]\label{lem:C-G2}
+Let $G(z,\nu)=\ln\Omega(z,2\pi\nu)-\ln\frac2{\sqrt3}-\frac{S(\nu z/2)}{2\nu}-S_1(\nu z/2)$. Then $G$ is holomorphic on $\{|z|\le\frac32\rho_z\}\times\{|\nu|\le2\rho_\nu\}$, $\rho_z=\sqrt{R_0^2+1}$, $\rho_\nu=\frac1{26\pi}$, $G=-\frac{45}{32}\nu+\nu^2G_2(z,\nu)$, and $\sup|G_2|\le2.2032$, $8.5091$, $98.480$ for $R_0=2,5,10$ (all $\lambda^2\ge13$).
+\end{lemma}
+\begin{proof}
+$S(x)=2\sum_{k\ge0}\frac{\binom{2k}k}{4^k(2k+1)(2k+2)}x^{2k+2}$ (from $S'=2\arcsin$); $G(z,0)=0$ and $\partial_\nu G(z,0)=-\frac{45}{32}$ (the $z^2$ terms cancel exactly). \Cref{lem:C-dft} in the variables $(z,\nu)$ with a $64\times40$ grid gives the bounds (\texttt{src/g3/g3\_dft.py}, \texttt{certificates/g3/g3\_dft.log}); the DFT reproduces the exact coefficients $a_{00}=-\frac{3645}{2048}$ and $a_{20}=-\frac5{128}$.
+\end{proof}
+
+% ---------------------------------------------------------------------
+\subsection{The middle zone: proof of \texorpdfstring{\cref{thm:DII}}{the middle-zone theorem}}\label{app:proofs-DII}
+Throughout, a ray is $s_k=s_0+2k$ with $s_0=a+i\sigma$, $a\in[-\frac12,\frac32]$ (all $z$ with $|\Im z|\le1$ are covered by $s$ or $1-\bar s$), and $p_k=s_k/c$, $\eta_k=1/s_k$. The standing assumptions are those of \cref{thm:chi}: $X_4\in[8.8,9]$, $X_0\in[0.95,1]$, $|\delta X_4|\le9.08\cdot10^6c^{-8}$ for $c\ge150$ (this is the origin of the threshold $\lambda^2\ge23.88$) and $|\delta X_0|\le667c^{-8}$ for $c\ge40$.
+
+\begin{lemma}[Defect of $Y_7$]\label{lem:C-defect}
+Let $\widetilde P(\eta)=\eta^2P_4(1/\eta)=4-4\eta+3\eta^2$, $\widetilde P_\pm(\eta)=\eta^2P_4(1/\eta\pm2)$ ($\widetilde P_+=4+12\eta+11\eta^2$, $\widetilde P_-=4-20\eta+27\eta^2$) and $\rho_\pm=Y_7(s\pm2)/Y_7(s)$. Then $\rho_\pm=\frac{\widetilde P_\pm}{\widetilde P}\exp\big(\sum_{a=1}^7p^a\Delta^\pm_a(\eta)\big)$ with explicit functions $\Delta_a^\pm$ holomorphic for $|\eta|<0.385$ (the distance to the nearest zero of $\widetilde P_-$; for $n=0$ the factor $\widetilde P_\pm/\widetilde P$ is absent and $\Delta_a^\pm$ are polynomials), and the defect of $Y_7^{(n)}$ for the recurrence with $X=X_7^{(n)}$ is
+\[
+\theta_7(p,\eta)=\frac{\rho_+-(1-\eta)\rho_-+p(1-\eta)-\eta X_7(p\eta)}{(1-\eta)\rho_-},
+\]
+an entire function of $p$, holomorphic for $|\eta|<0.385$, with $\theta_7=O(p^8)$; moreover its coefficient of $p^8\eta^0$ vanishes. For the true recurrence $\theta=\theta_7-\delta X\,\eta/((1-\eta)\rho_-)$. For $|p|\le\rho$, $|\eta|\le\frac16$:
+\[
+|\theta|\le\min\Big(M_*|p|^8,\ |p|^8\big(M_{80}+M_{81}|\eta|+M_9|p|\big)+K_2\Big)+G_n|\delta X||\eta|,
+\]
+with ($\rho=\frac12$) $M_*\le0.2910$, $M_{81}\le1.735$, $M_9\le0.2362$, $G_4\le3.599$ for $n=4$; $M_*\le0.01080$, $M_{81}\le0.0555$, $M_9\le0.00753$, $G_0\le1.476$ for $n=0$; $M_{80}<10^{-43}$, $K_2<10^{-15}$ (aliasing floor); for $\rho=0.6$: $M_*\le0.3209$ ($n=4$), $0.01151$ ($n=0$).
+\end{lemma}
+\begin{proof}
+The representation is exact algebra on the formulas of \S\ref{sec:weight} (\texttt{src/g2/g2\_common.py}). Holomorphy: the polynomial part of $\nu^a[L_a(s\pm2)-L_a(s)]$ consists of monomials $\nu^as^{b'}=p^a\eta^{a-b'}$ with $b'\le a$, the proper rational part is $p^a\eta^a\cdot(\text{holomorphic in }\eta)$, and $\eta R_c=\eta s(\rho_+-\rho_-)+\eta\rho_-+p(1-\eta)-\eta X_7$ uses $\eta s=1$. Order $8$: the coefficients of $\nu^0,\dots,\nu^7$ of the residual vanish identically (\texttt{certificates/mid/mid\_formal.log}). The vanishing of $[p^8\eta^0]$: at $\eta=0$, $\ln\rho_\pm=\pm T(p)$ with $T$ the Taylor polynomial of degree $7$ of $-\arsinh(p/2)$, so $\theta_7(p,0)=e^{2T}-1+pe^T$, and $e^T$ differs from the exact root $\sqrt{1+p^2/4}-p/2$ by $O(p^9)$ since $\arsinh$ is odd. The constants follow from \cref{lem:C-dft} applied to $\theta_7/p^8$ on the torus $(\rho,\frac16)$ with $(R_p,R_\eta)=(\frac34,\frac15)$, $B\le99.94$ ($n=4$), $B\le0.5453$ ($n=0$), grid $96\times224$, $T\le2.6\cdot10^{-14}$ (\texttt{src/g2/g2\_Mstar.py}, \texttt{certificates/g2/g2\_Mstar.log}) and $128\times224$ for $\rho=0.6$, with the split constants (\texttt{src/r12/r12\_const.py}, \texttt{certificates/r12/r12\_const\_M.log}). $G_n$ is the supremum of $|1/((1-\eta)\rho_-)|$ on the same torus.
+\end{proof}
+
+\begin{lemma}[Middle-zone profile]\label{lem:C-P}
+Let $\mu_k$ be as in \S\ref{sec:levinson} with $Y=Y_7^{(n)}$, and $r(p,\eta)=\ln\mu-[(2n+1)\eta-p]$ evaluated at $s_{k+1}$. The Taylor coefficients $a_{00},a_{10},a_{20},a_{01}$ of $r$ vanish, and for $|p|\le\rho$, $|\eta|\le\frac16$
+\[
+|r|\le A'|p|^3+B'|\eta|^2+C'|p||\eta|,
+\]
+with $(A',B',C')=(0.04288,8.029,1.373)$ $(n=4,\rho=\frac12)$, $(0.04344,9.678,1.578)$ $(n=4,\rho=0.6)$, $(0.04288,0.7773,0.8486)$ $(n=0,\rho=\frac12)$, $(0.04344,0.9455,0.9340)$ $(n=0,\rho=0.6)$, each enlarged by the aliasing floor $K_0\le1.5\cdot10^{-16}$ as $A'=A+K_0\rho^{-3}$, $B'=B+36K_0$, $C'=C+6K_0/\rho$. Consequently, if $s_1,\dots,s_N$ lie in the polydisc $(\rho,\frac16)$, $\sigma\in[\sigma_a,\sigma_b]$ $(\sigma_a\ge6)$, $c\in[c_a,c_b]$, $\nu_{\mathrm{lo}}=1/c_b$, $\nu_{\mathrm{hi}}=1/c_a$, $h=\frac{2n+1}2$, $\hat p=\max_k|p_k|$, $\gamma=1-A'\hat p^2$, $R(t)=\sqrt{(2t+\frac32)^2+\sigma_b^2}$ and $F(t)=h\ln R(t)-\gamma\nu_{\mathrm{lo}}t^2$, then for $0\le k\le j\le N$
+\[
+\Pi(k,j)=\prod_{k\le i<j}m_i\le e^Ke^{F(j)-F(k)},\]
+\[K=\frac{2n+1}{2\sigma_a}+B'\Big(\frac\pi{4\sigma_a}+\frac1{4\sigma_a^2}\Big)+h\ln\frac{\sigma_b}{\sigma_a}+\sum_{i<N}d_i+(\kappa\nu)^+N,
+\]
+where $m_i=|\mu_i|(1+d_i)$ and $\kappa\nu=\nu_{\mathrm{hi}}(A'\hat p^2\sigma_b+C')-\frac12\gamma\nu_{\mathrm{lo}}$.
+\end{lemma}
+\begin{proof}
+$a_{00}=a_{10}=0$ by definition of $r$; at $\eta=0$, $\ln\mu(p,0)$ is the Taylor series of $-2\arsinh(p/2)$ truncated (odd), so $a_{20}=0$; at $p=0$, $\ln\mu=-\ln(1-\eta)+\ln(\widetilde P_+/\widetilde P_-)=(2n+1)\eta+O(\eta^2)$, so $a_{01}=0$. Every other monomial $p^j\eta^k$ lies in one of the classes $\{j\ge3,k=0\}$, $\{k\ge2\}$, $\{j,k\ge1\}$ and is bounded on the polydisc by the corresponding class monomial; \cref{lem:C-dft} ($160\times224$ grid) gives $A,B,C$ (\texttt{src/r12/r12\_const.py}, \texttt{certificates/r12/r12\_const\_P.log}); the DFT reproduces $a_{30}=\frac1{24}$, $a_{11}=\frac12$, $a_{02}=\frac{2n+1}2$, $a_{21}=-\frac{2n+5}8$. For the products sum $\ln m_i\le-\Re p+(2n+1)\Re\eta+A'|p|^3+B'|\eta|^2+C'\nu+\ln(1+d_i)$ over $i=k+1,\dots,j$, using $|p\eta|=\nu$, $A'|p|^3\le A'\hat p^2(\Re p+\sigma\nu)$, $\sum\Re p_i\ge\nu[(j^2-k^2)+\frac12(j-k)]$, unimodality of $x\mapsto x/(x^2+\sigma^2)$ (so $(2n+1)\sum\Re\eta_i\le h\ln(|s_j|/|s_{k+1}|)+\frac{2n+1}{2\sigma}$), $|s_{k+1}|\ge\frac{\sigma_a}{\sigma_b}R(k)$, $|s_j|\le R(j)$, and $\sum|\eta_i|^2\le\frac\pi{4\sigma}+\frac1{4\sigma^2}$.
+\end{proof}
+
+\begin{lemma}[Outer profile]\label{lem:C-O}
+For $\Re w\ge0$, $|\Im w|\le\frac12$ one has $\Re(\bar w/q)\le\Re\arsinh w$. Let $\Omega(\beta)=\{-0.01\le\Re w\le1.2,|\Im w|\le\beta\}$ and let $K_1=\sup|w^3A_1'''|$, $K_2=\sup|w^2A_2'|$, $K_3=\sup|w^3A_3'|$, $\kappa_0=\inf\Re q^{-1}$, $\kappa_1=\sup\Re q^{-1}$ over $\Omega(\beta)$ (certified on $0.01\times0.01$ ball cells; e.g.\ $\beta=0.5$, $n=4$: $6.368$, $6.785$, $63.33$, $0.6120$, $1.1565$; \texttt{src/cov/cov\_outer\_consts.py}, \texttt{certificates/cov/cov\_outer\_consts\_0.5.log}, \texttt{\_0.35.log}). Then for a point $s=x+i\sigma$ of an outer chain with $x\ge\frac32$, $|s|\ge40$, $\Re w\le1.2$, $\Im w\le\beta$, and $\vartheta=X c/|s|^2$, the profile factor of $Y=Y^{(3)}_n$ satisfies $\ln m\le\ell(s)$,
+\[
+\ell(s)=\mp\kappa_{0/1}\frac xc(1-\vartheta)+\frac{\kappa_1\nu}2+\frac1{2|s|^2(1-1/|s|)}+\frac{1.3\,\nu^2}{3(1-\beta^2)^{3/2}}+\frac{\frac83K_1+16K_3}{(|s|-2)^3}+\frac{8K_2}{(|s|-2)^2}+\frac{\theta}{1-\theta},
+\]
+with $\kappa_0$ and the sign $-$ if $\vartheta\le1$, $\kappa_1$ and $+$ (factor $\vartheta-1$) if $\vartheta>1$, and $\theta=16M_{\mathrm{out}}/|s|^4$. For $\Re w\ge t\ge1+\nu$ monotone majorants give $m\le\bar m<\frac12$.
+\end{lemma}
+\begin{proof}
+$g(\alpha)=\Re(\bar w/q)-\Re\arsinh w$ at $w=\alpha+i\beta'$ vanishes at $\alpha=0$ and $g'(\alpha)=-|w|^2\Re q^{-3}\le0$ because $|\arg q^{-3}|\le\frac\pi4$. With $\ln\mu=\ln\frac s{s-1}+\Delta_2[c\Phi+A_1+\nu A_2+\nu^2A_3]$, $\Delta_2f=f(w+\nu)-f(w-\nu)$, one has $c\Delta_2\Phi=2\Phi'(w)+O^*(\frac{\nu^2}3\sup|w/q^3|)$, $\Delta_2A_1=2\nu A_1'+O^*(\frac{\nu^3}3\sup|A_1'''|)$, $|\Delta_2A_j|\le2\nu\sup|A_j'|$; $2\nu A_1'=\frac\nu{2q}+\frac{X/q-1}s-\frac{\nu w}{q^2}$, the term $1/s$ cancels against $-\ln(1-1/s)$, $\Re(w/q^2)\ge0$, and $\Re\frac X{qs}\le\vartheta\Re\arsinh w$ by the first inequality. The tail majorants use $|\zeta|\le(t+\sqrt{1+t^2-\xi^2})^{-1}$, $|A_1'|\le\frac{1+X}{4\sqrt{t^2+3/4}}+\frac1{4t}+\frac{\sqrt{t^2+1/4}}{2(t^2+3/4)}$ and \cref{lem:C-A23}.
+\end{proof}
+
+\begin{lemma}[Matching]\label{lem:C-J}
+With $F_n$ and $\mathcal S$ as in \S\ref{sec:weight}, for $20\le|s|\le0.6c$
+\[
+|F_n|\le\varphi_n(|s|):=\sum_{(a,b)\in\mathcal S}A_{ab}\Big(\frac{|s|}c\Big)^a|s|^{-b}+B_J\frac{X^{96}+Y^{32}}{(1-X)(1-Y)},\qquad X=\frac{|s|}{0.95c},\ Y=\frac5{|s|},
+\]
+where $A_{ab}=|a^{(n)}_{ab}|$ (exact) for $a\le12$, $b\le8$, and $A_{ab}=(\hat c_{ab}+T)/(0.6^a0.05^b)$ otherwise (DFT on the torus $(0.6,\frac1{20})$, $T\le4.5\cdot10^{-15}$), $B_J=9984$ $(n=4)$, $1405$ $(n=0)$. Moreover the spread of $D_n$ between $s=40$ and a point $s$ of $\ZII$ with $|s|\ge40$ is
+\[
+|D_n(s)-\Gamma_n|\le\delta_J(n):=\max_{40\le r\le|s|_{\max}}\Big[\int_{40}^{r}\varphi_n+r\Big(\frac\pi2+\arcsin\frac1{2r}\Big)\varphi_n(r)\Big]+2|\delta X|(\ln c+7),
+\]
+which requires $|s|_{\max}\le0.6c$, i.e.\ $\lambda^2\ge44.39$ on $\ZII(8)$.
+\end{lemma}
+\begin{proof}
+The Taylor series of $F_n$ is the formal composition of the exact rational data ($\kappa_a$, $P_n$, $N_a$, and the rational functions $A_j'(u;X)$ of \cref{lem:C-A23}) and is computed in exact arithmetic (\texttt{src/j0/j0\_symb.py}, \texttt{certificates/j0/j0\_symb.log}); the remaining coefficients and the Cauchy tail are certified by \cref{lem:C-dft} (\texttt{src/g2/g2\_junction.py}, \texttt{certificates/g2/g2\_junction.log}; \texttt{src/r12/r12\_const.py}, \texttt{certificates/r12/r12\_const\_J.log}). For the spread, integrate $F_n=\partial_sD_n$ along the arc $|s|=r$ from the real axis and along the radius from $40$ to $r$; the correction $2|\delta X|(\ln c+7)$ accounts for the replacement of $X_7$ by the exact $X_n$, using $|\partial_X\ln Y^{(3)}|\le\ln c+7$. Values: $\delta_J(4)\le2.66\cdot10^{-4}$ at $\lambda^2=44.39$, decreasing to $3.3\cdot10^{-5}$; $\delta_J(0)\le1.63\cdot10^{-4}$ (\texttt{src/j0/j0\_kd.py}, \texttt{certificates/j0/j0\_kd.log}).
+\end{proof}
+
+\begin{proposition}[Forms (a) and (b)]\label{prop:C-forms}
+Let $n\in\{0,4\}$, $R_0=8$ for $n=4$, $R_0=6$ for $n=0$, and let $\lambda^2\ge23.88$ ($n=4$), $\lambda^2\ge13$ ($n=0$). For every $s=\frac12+iz$ with $|\Im z|\le1$, $R_0\le|\Re z|\le\min(10\sqrt c,0.999c)$ at least one of
+\begin{gather*}
+\text{(a)}\ \big|\ln\Wt_n(s)-\ln\Kcal_n-\ln Y_7^{(n)}(s)\big|\le E_n(\lambda),\\
+\text{(b)}\ \big|\ln\Wt_n(s)-\ln K_n-\ln Y^{(3)}_n(s)\big|\le E_n(\lambda)\quad(|s|\ge40)
+\end{gather*}
+holds, and at $s=1$ form (a) holds with $E^{(1)}_n(\lambda)$; the values of $E_n$, $E_n^{(1)}$ are those of \cref{tab:En}. The logarithms are the branches continuous along the rays and real for real $s$.
+\end{proposition}
+\begin{proof}
+\emph{Chain for form (a).} On a ray from $s_0$ choose $N$ with $|s_N|\ge40$, $|p_{N+1}|\le0.6$ (candidates $|s_N|\in\{40,50,60,80,1.5\sqrt{Xc},2\sqrt{Xc},3\sqrt{Xc}\}\cup\{f\cdot2\sqrt{2c\ln c}:f=0.6,0.8,1,1.2,1.5\}$; the best admissible one is used). On $[0,N]$ apply \cref{lem:Rstar} to $y=\Wt_n$, $Y=Y_7^{(n)}$, with $d_j=|\theta|/(1-|\theta|)$ from \cref{lem:C-defect} at $s_{j+1}$ (by \eqref{eq:defect}) and $m_j$ from \cref{lem:C-P}. By unimodality of $F$ (with $T$ the integer where $F'$ changes sign, located by bisection and checked in ball arithmetic),
+\[
+S_{\mathrm{mid}}\le e^K\Big[Z_*\sum_{j<N}d_je^{F(j)}+\sum_{j<N}d_j(j-T)^++U_N\big(e^{F(N)}Z_*+(N-T)^+\big)\Big],\qquad Z_*=\sum_{0\le k\le T}e^{-F(k)},
+\]
+and $L_{\mathrm{mid}}\le S_{\mathrm{mid}}/(1-2S_{\mathrm{mid}})$. \emph{Matching at $s_N$.} With $u^{\mathrm{out}}_N$ the Riccati variable of $Y^{(3)}_n$ at $s_N$, $1+u_N=(1+u^{\mathrm{out}}_N)e^{D_n(s_{N+1})-D_n(s_N)}$ and $|D_n(s_{N+1})-D_n(s_N)|\le2\sup\varphi_n+|\delta X|(|\partial_X\ln Y^{(3)}(s_N)|+|\partial_X\ln Y^{(3)}(s_{N+1})|)$ (\cref{lem:C-J}), with $\partial_X\ln Y^{(3)}$ given by an explicit factorised formula. \emph{Outer chain from $s_N$ to $\infty$.} \Cref{lem:Rstar} with $Y=Y^{(3)}_n$ (exact $X$), $d_j$ from \cref{thm:G22} and $m_j\le e^{\ell(s_{j+1})}$ from \cref{lem:C-O}; let $T_+=\sum_i\ell(s_{i+1})^+$ (the sum stops at the first negative $\ell$, after which $\ell$ stays negative since it decreases in $x$ for $\vartheta\le1$). Then $\Pi^{\mathrm{out}}(k,j)\le e^{T_+}$ and, up to the first index $J$ with $\Re w>1+\nu$,
+\[
+S_{\mathrm{out}}\le e^{T_+}\Big[D'\Big(\tfrac12\big(\tfrac1{2r_1^2}+\tfrac I2\big)+\tfrac{1+0.5/r_1}{2r_1^3}\Big)+(J-k_s)U_*\Big],\qquad D'=\frac{16M_{\mathrm{out}}}{1-16M_{\mathrm{out}}/r_1^4},
+\]
+$I=\min(\pi/(4\sigma^3),1/(3z_1^3))$, $z_1=\Re s_{k_s+1}$, $r_1=|s_{k_s+1}|$; beyond $J$ the recursion is bounded by the fixed point $U_*=2\bar d/((1-\bar m)+\sqrt{(1-\bar m)^2-4\bar m\bar d})$ of $U=(\bar d+\bar mU)/(1-\bar mU)$. The passage to the limit at $\infty$ is legitimate because $A_2,A_3\to0$ as $w\to\infty$ (\cref{lem:C-A23}), so that \cref{lem:watson} applies to $Y^{(3)}_n$ with the constant $K_n$ and $u_N\to0$. \emph{Normalisation.} $\Gamma_n=D_n(40)$ at the real point $40$ with the exact $X_n$; the spread $|D_n(s_N)-\Gamma_n|$ is bounded as in \cref{lem:C-J} (arc plus radius). Altogether, form (a) holds with $E=L_{\mathrm{mid}}+L_{\mathrm{out}}+|D_n(s_N)-\Gamma_n|$, and form (b) (for $|s_0|\ge40$) with $E=L_{\mathrm{out}}$ for the outer chain started at $s_0$. \emph{Real ray} $s=1+2k$: $u_0=X_nY_7(1)/Y_7(3)-1$ exactly; two forward steps (Remark in \S\ref{sec:levinson}); for $2\le k<K_f$ the forward bound $|u_k|\le|u_2|+\sum_{2\le i<K_f}d_i$ holds as long as $\mu_{\mathrm{lo}}(s)(1-d)(1-\bar u)\ge1$, which is checked at the last point since the left side decreases for $s\ge7$; then \cref{lem:Rstar} on $[K_f,N]$ with $F(t)=h\ln(1+2t)-\gamma\nu t^2$.
+
+\emph{Covering.} All quantities are evaluated in ball arithmetic on boxes in $(c,\sigma)$ with $\Re s_0\in[-\frac12,\frac32]$ as one ball; sums over $j$ are bounded blockwise (block length $\times$ supremum on a ball containing the block, block length $\max(1,\min(0.01j,0.03\sqrt c))$). Three regimes are used.
+(i) $23.88\le\lambda^2\le100$ ($n=4$) and $13\le\lambda^2\le100$ ($n=0$): step-by-step \cref{lem:R} with the same $d_k,m_k$ (\texttt{src/r12/r12\_run.py}, \texttt{certificates/r12/r12\_run\_n4\_23.88\_100.log}, \texttt{r12\_run\_n0\_13\_100.log}; summary \texttt{certificates/r12/r12\_summary.golden}); for $n=0$ the complex rays are also closed by the closed-form chains (\texttt{certificates/cov/cov\_run\_n0\_B.log}).
+(ii) $100\le\lambda^2\le1.609\cdot10^{11}$: closed-form chains on $122$ boxes in $c$ (ratio $1.05$ to $2$) and geometric boxes in $\sigma$ (\texttt{src/cov/cov\_run.py}, \texttt{certificates/cov/cov\_run\_n4\_A.log}, \texttt{cov\_run\_n0\_A.log}; summary \texttt{certificates/cov/cov\_summary.golden}); no box fails.
+(iii) $c\ge C_2=10^{12}$: \cref{lem:C-tail} in \cref{app:proofs-tail}, which bounds every term by an explicit function of $c$, proves that each of these functions is non-increasing on $[C_2,\infty)$, and certifies the values at $c=C_2$ (\texttt{src/cov/cov\_tail.py}, \texttt{certificates/cov/cov\_tail.log}).
+\end{proof}
+
+\begin{lemma}[Extraction of $s(s-1)$ and comparison with $\pi\lambda^2S+S_1$]\label{lem:C-Lambda}
+Let $Y_n=Y^{(n)}_7$, $H(s)=Y_0(1)Y_4(s)-Y_4(1)Y_0(s)$, $e^G=\frac{H(s)+H(1-s)}{s(s-1)}$, $\pred_0=\pi\lambda^2S(x)+S_1(x)$, $\widetilde p=\nu z$, $\widetilde\eta=1/z$. Then $H(1-s)=H(s)$, and $f(\widetilde p,\widetilde\eta)=\frac18e^Ge^{-\frac c2S_{\le8}(x)-S_1(x)}-1$ (with $S_{\le8}$ the Taylor polynomial of $S$ of degree $8$) is holomorphic on $\{|\widetilde p|<2,|\widetilde\eta|<\sqrt2\}$ with $f(0,\widetilde\eta)\equiv0$, and
+\[
+G-\pred_0=\ln8+\mathrm{Log}(1+f)-\tfrac c2S_{>8}(x).
+\]
+On $\ZII(R_0)$, $R_0\in\{6,8\}$, $\eps_\Lambda(c):=\sup|G-\pred_0-\ln8|\le-\ln(1-\sup|f|)+\frac c2\sup|S_{>8}|$, which is non-increasing in $c$, and $\eps_\Lambda\le5.53\cdot10^{-3}$ $(c\ge150)$, $\le5.81\cdot10^{-4}$ $(\lambda^2\ge100)$, $\le4.2\cdot10^{-5}$ $(\lambda^2\ge1000)$.
+\end{lemma}
+\begin{proof}
+$Y_n(1-s)=Y_n(s)$ (\S\ref{sec:weight}) gives $H(1-s)=H(s)$. The polynomial part of $L_a$, written in $z$, has degree $\le a+1$, and its coefficient of $z^{a+1}$ is $0$ for even $a$ and $C_k/4^{k+1}$ for $a=2k+1$, $C_k=\binom{2k}k/(4^k(2k+1)(2k+2))$; this is exactly $\frac c2S_{\le8}(x)$ because $\Phi(ix)=\frac12S(x)$; the proper rational part is $O(1/z)$ (\texttt{src/j0/j0\_lam.py}, exact checks in \texttt{certificates/j0/j0\_lam.log}). The bound for $\sup|f|$ is \cref{lem:C-dft} on the torus $(0.9,\frac16)$, grid $200\times144$, $B\le9.99\cdot10^4$ on $(1.1,0.22)$, $T\le1.83\cdot10^{-11}$ (\texttt{certificates/j0/j0\_lam\_dft.log}, \texttt{j0\_lam\_eval.log}); monotonicity in $c$ holds because $\max|\widetilde p|=\sqrt{100/c+\nu^2}$ decreases and $\max|\widetilde\eta|=1/R_0$ is fixed.
+\end{proof}
+
+\begin{lemma}[Normalisation at $z=R_0$]\label{lem:C-K}
+Let $\mathfrak N(\lambda)=|\ln W(R_0)-\ln\frac2{\sqrt3}-\pred_0(R_0)|$. By \cref{thm:G3} at the real point $z=R_0$ (where $g(s)=g(1-s)$),
+\[
+\mathfrak N\le\big|\ln\Omega(R_0,\eps)-\ln\tfrac2{\sqrt3}-\pred_0(R_0)\big|-\ln\Big(1-\frac{K_{\mathrm{tot}}/|g(\frac12+iR_0)|+\kappa|\Omega(R_0)|+|P_{\mathrm{dip}}(R_0)|}{|\Omega(R_0)|}\Big),
+\]
+with $1/|g(\frac12+iR_0)|\le4.28924,\ 12.5143,\ 40.8028$ for $R_0=6,8,10$. The resulting values of $\mathfrak N$ ($R_0=8$) are those of \cref{tab:B}; for $\lambda^2\ge1000$, $\mathfrak N\le0.2238\eps+1526\eps^2$.
+\end{lemma}
+\begin{proof}
+At a real point the two terms of $W-P_{\mathrm{dip}}-\Omega$ in Step 3 of the proof of \cref{thm:G3} have equal modulus factors $1/|g|$, so the pointwise bound $|\Rcal(R_0)|\le K_{\mathrm{tot}}/|g(\frac12+iR_0)|+\kappa|\Omega|$ holds; then $|\ln W-\ln\Omega|\le-\ln(1-|W-\Omega|/|\Omega|)$. The first term is evaluated on $c$-cells in ball arithmetic for $13\le\lambda^2\le1000$, and by \cref{lem:C-G2} for $\lambda^2\ge1000$ (\texttt{src/j0/j0\_kd.py}, \texttt{certificates/j0/j0\_kd.log}, \texttt{j0\_kd.json}).
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:DII}]
+Let $\widehat W(z)=2\Kcal_0\Kcal_4[H(s)+H(1-s)]/(s(s-1))=2\Kcal_0\Kcal_4e^{G}$. Since $I_n=2\Wt_n(1)$, \eqref{eq:W-tilde} gives $W(z)=2[\Wt_0(1)(\Wt_4(s)+\Wt_4(1-s))-\Wt_4(1)(\Wt_0(s)+\Wt_0(1-s))]/(s(s-1))$. Write each of the six values as $\Kcal_nY_n(\cdot)e^{\delta}$ with $|\delta|\le E_n$ or $E^{(1)}_n$ (form (a)); at points served by form (b) add $\delta_J(n)$ (\cref{lem:C-J}) to pass from $K_nY^{(3)}_n$ to $\Kcal_nY_n$. With $\Ecal'=E_0+E_4+E_0^{(1)}+E_4^{(1)}+\delta_J(0)+\delta_J(4)$ and
+\[
+g_\Lambda=\sup\Big|\frac{Y_4(1)Y_0(s)}{Y_0(1)Y_4(s)}\Big|\le\frac{3e^{\sup|\delta(1)-\delta(s)|}}{4R_0^2-2},\qquad \kappa=\frac{1+g_\Lambda}{1-g_\Lambda}
+\]
+(using $|P_4(s)|=|2-4z^2|\ge4R_0^2-2$ and $H(1-s)=H(s)$), one obtains $|W/\widehat W-1|\le\kappa(e^{\Ecal'}-1)$, i.e.\ $|\ln W-\ln\widehat W|\le\eta_W:=-\ln(1-\kappa(e^{\Ecal'}-1))$. By \cref{lem:C-Lambda}, $\ln\widehat W=\ln(16\Kcal_0\Kcal_4)+\pred_0+O^*(\eps_\Lambda)$. Subtracting the same identity at $z=R_0$ and using \cref{lem:C-K} eliminates $\ln(16\Kcal_0\Kcal_4)$:
+\[
+\Big|\ln W(z)-\ln\tfrac2{\sqrt3}-\pred_0(z)\Big|\le B(\lambda):=\mathfrak N(\lambda)+2\eps_\Lambda(c)+2\eta_W .
+\]
+The numerical values are in \cref{tab:B}; the last two columns of \cref{thm:DII} use the row $[1040,1.6\cdot10^{11})$ of \cref{tab:En} up to $\lambda^2=10^{12}/2\pi$ and the asymptotic regime (iii) of \cref{prop:C-forms} beyond. The condition $\lambda^2\ge44.4$ comes from \cref{lem:C-J} ($|s|\le0.6c$) and from the positivity of the argument of the logarithm in \cref{lem:C-K}. The lower bound for $|W|$ follows by exponentiating.
+\end{proof}
+
+% ---------------------------------------------------------------------
+\subsection{The outer zone: proofs of \texorpdfstring{\cref{thm:G22,lem:OX,thm:Mb}}{the outer-zone results}}\label{app:proofs-outer}
+
+\begin{lemma}[The amplitudes $A_2$, $A_3$]\label{lem:C-A23}
+In the variable $u=w+\sqrt{1+w^2}$,
+\[
+A_2=\mathrm{Rat}_2(u)+\frac{X^2+5}{32}\ln\frac{u-1}{u+1},\]
+\begin{multline*}
+\mathrm{Rat}_2=\frac{N_2(u,X)}{96(u^2-1)(u^2+1)^3},\qquad N_2=2(3X^2+7)u^7+24Xu^6+6(X^2+25)u^5\\
+-48Xu^4-6(X^2+21)u^3-72Xu^2-2(3X^2-29)u,
+\end{multline*}
+and $A_3=\mathrm{Rat}_3(u)+\frac{3X(X^2+7)}{256}\ln\frac{u-1}{u+1}$ with $A_3'=u^3P_{14}(u,X)/(3(u^2-1)^3(u^2+1)^8)$, $P_{14}\in\mathbb Q[u,X]$ of degree $14$ in $u$ (listed in \texttt{certificates/g2/g2\_amp.log}). As $w\to\infty$, $A_2=-\frac1{12w}+O(w^{-2})$ and $A_3=\frac{X^2-21}{128w^4}+O(w^{-5})$. For $|w|\ge1$, $|\Im w|\le\frac12$, $\Re w\ge0$: $|A_2|\le K_2/|w|$, $|A_3|\le K_3/|w|^4$ with $(K_2,K_3)=(1.572,13.1)$ for $X\in[8.8,9]$, $(0.441,3.43)$ for $X\in[0.95,1]$ and $(0.5625,4.14)$ for $X\in[2.95,3]$.
+\end{lemma}
+\begin{proof}
+By \cref{prop:wkb}, $A_j'$ is rational in $u$. The decay: the ratio $\rho(s)=y(s+2)/y(s)$ of any solution of \eqref{eq:rec} satisfies $c(s+2)\rho(s+2)\rho(s)+((s+2)(s+1)-\chi)\rho(s)-c(s+1)=0$, which has a unique formal solution $\rho=\frac cs\mathcal R(\eta)$, $\eta=1/s$, $\mathcal R\in\mathbb Q[c^2,\chi][[\eta]]$, $\mathcal R(0)=1$, in which each monomial $c^{2i}\chi^l\eta^k$ has $2i+2l\le k$. In the variables $t=1/w$, $\nu$ (so $\eta=\nu t/2$, $c/s=t/2$, $\chi=X/\nu$) the coefficient of $\nu^e$ in $\ln\rho$ is a power series in $t$ of order $\ge e$. The WKB solution lies in $\mathbb Q[X]((t))[[\nu]]$, has the same leading term $r_+\sim t/2$ and is uniquely determined, so it coincides with the transported large-$s$ solution; by induction on $j$, $A_j'=O(t^j)$. The explicit formulas are verified symbolically ($\frac{\mathrm d}{\mathrm dw}A_j=A_j'$ identically; \texttt{src/g2/g2\_amp.py}, \texttt{certificates/g2/g2\_amp.log}). The image of $\{|w|\ge1,|\Im w|\le\frac12,\Re w\ge0\}$ under $\zeta=1/u$ lies in $|\zeta|\le0.436$; $wA_2$ and $A_3/\zeta^4$ are holomorphic in $|\zeta|<1$, and their suprema on $|\zeta|=0.45$ ($512$ ball cells, $X$ a real ball) are $1.572$ and $99.23$ for $n=4$ (\texttt{src/g2/g2\_ampbound.py}, \texttt{certificates/g2/g2\_ampbound.log}; for $X\approx3$: \texttt{certificates/pt2/pt2\_const\_O.log}); finally $|w\zeta|=|1-\zeta^2|/2\le0.602$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:G22}]
+Let $\zeta=1/u$ and $\vartheta=2/s=\nu/w$ (so the shifts $w\pm\nu$ are $w(1\pm\vartheta)$). Put $e_\pm=1\pm\vartheta$, $Q_\pm=(1-\zeta^2)^2e_\pm^2+4\zeta^2$, $d_\pm=(1-\zeta^2)e_\pm+\sqrt{Q_\pm}$, $\zeta_\pm=2\zeta/d_\pm$ (the images of the shifted points) and $\ell_\pm=\ln(d_\pm/2)$. Then, exactly, $\theta^{(3)}=\Theta(\zeta,\vartheta,X)$ with
+\[
+\Theta=\frac{\zeta^2e^{R_+-R_-}+(1-\zeta^2)h_0e^{-R_-}-\frac12\vartheta X\zeta e^{-R_-}-h_0}{h_0},\qquad h_0=1-\tfrac\vartheta2,
+\]
+\begin{multline*}
+R_\pm=-\frac{e_\pm\ell_\pm}\vartheta+\frac{(d_\pm-2)(d_\pm-2\zeta^2)}{2\vartheta d_\pm(1-\zeta^2)}+\Delta^\pm A_1\\+\vartheta\Big[\frac{B_2(\zeta_\pm)}{e_\pm}-B_2(\zeta)\Big]+\vartheta w\lambda_2\Delta^\pm\widetilde L_2\\+\vartheta^2\Big[\frac{B_3(\zeta_\pm)}{e_\pm^2}-B_3(\zeta)\Big]+\vartheta^2w^2\lambda_3\Delta^\pm\widetilde L_3,
+\end{multline*}
+where $\lambda_2=\frac{X^2+5}{32}$, $\lambda_3=\frac{3X(X^2+7)}{256}$, $\widetilde L_j=\ln\frac{1-\zeta}{1+\zeta}+\sum_{i<j-1}\frac{2\zeta^{2i+1}}{2i+1}=O(\zeta^{2j-1})$, $B_j=w^{j-1}(A_j-\lambda_j\widetilde L_j)$ are rational functions of $\zeta$ (denominators $96(1+\zeta^2)^3$, $1536(1+\zeta^2)^6$), $\Delta^\pm$ denotes the increment from $\zeta$ to $\zeta_\pm$, and $\Delta^\pm A_1$ is expressed through $\ln e_\pm$, $\ln\frac{1+\zeta}{1+\zeta_\pm}$, $\ln\frac{1+\zeta_\pm^2}{1+\zeta^2}$ and $\ell_\pm$ via $\frac{u_\pm-1}{u-1}=e_\pm\frac{1+\zeta}{1+\zeta_\pm}$, $\frac{u_\pm+1}{u+1}=\frac{1+\zeta_\pm}{1+\zeta}\frac{d_\pm}2$ (\texttt{src/g2/g2\_outer.py}; agreement with the direct definition \eqref{eq:defect} to $10$--$16$ digits at control points). Thus $c$ enters only through $(\zeta,\vartheta,X)$.
+\emph{Covering.} The physical set $\mathsf P=\{\zeta(w):|\Im w|\le\frac12,\Re w\ge-\frac1{250}\}$ (since $\Re s\ge-\frac12$, $c\ge62.5$) with $|\vartheta|\le\frac1{20}$ is covered, in $\Im\zeta\le0$, by the discs $|\zeta-z_k|\le r_k$, $(z_k,r_k)=(0.10,0.13)$, $(0.33,0.17)$, $(0.58,0.32)$, $(0.86,0.36)$, $(0.82-0.33i,0.22)$, and in $\Im\zeta\ge0$ by their conjugates ($\Theta(\bar\zeta,\bar\vartheta,X)=\overline{\Theta(\zeta,\vartheta,X)}$); for $|w|\le40$ this is checked on a grid of $490\,705$ points with a margin of $1.5$ times the half-diagonal times $|\mathrm d\zeta/\mathrm dw|=|\zeta/q|$, and for $|w|\ge40$, $|\zeta|\le\frac1{79}$ lies in the first disc.
+\emph{Holomorphy.} On each closed polydisc $\{|\zeta-z_k|\le R_k\}\times\{|\vartheta|\le\frac14\}$, $R_k=0.18,0.22,0.38,0.42,0.27$, it is verified on adaptive ball cells ($1.1\cdot10^7$ cells in total) that $Q_\pm\notin(-\infty,0]$, $d_\pm\ne0$, all arguments of logarithms have positive real part, and $1+\zeta^2$, $1+\zeta_\pm^2\ne0$; the singularities at $\zeta=0$, $\zeta=1$, $\vartheta=0$ are removable. $\Theta$ is entire in $X$.
+\emph{Order four.} The coefficients of $\nu^0,\dots,\nu^3$ vanish by construction of $A_1,A_2,A_3$, and $\nu=\vartheta w$; so $\Theta=O(\vartheta^4)$.
+\emph{Bound.} \Cref{lem:C-dft} in three variables ($\zeta$ on $|\zeta-z_k|=r_k$, $\vartheta$ on $|\vartheta|=\frac1{20}$, $X$ on $|X-8.9|=0.1$ resp.\ $|X-0.975|=0.025$; large radii $(R_k,\frac14,\frac12)$) gives $\sup|\Theta/\vartheta^4|\le0.6845$, $4.706$, $39.65$, $25.78$, $168.23$ $(n=4)$ and $0.1531$, $0.3782$, $1.987$, $0.5516$, $7.593$ $(n=0)$ on the five discs (\texttt{src/g2/g2\_outer\_bound.py}; logs \texttt{certificates/g2/g2\_outer\_bound\_n4.log}, \texttt{\_n4b.log}, \texttt{\_n4c.log}, \texttt{\_n0.log}, \texttt{\_n0b.log}). Since $|\vartheta|^4=(2/|s|)^4$, this is the claim. The grid maxima ($167.2$ and $7.440$) show that the bounds are nearly sharp.
+\end{proof}
+
+\begin{proof}[Proof of \cref{lem:OX}]
+The outer chain of \cref{prop:C-forms} (\cref{lem:Rstar}, \cref{lem:C-O}, \cref{thm:G22}, fixed-point tail) is run on boxes in $(c,x)$ instead of $(c,\sigma)$, $x=\Im w=\sigma/(2c)$: along a ray $s_0+2k$ all points have $\Im w=x$ exactly, so the condition $\Im w\le\beta=\frac12$ of \cref{lem:C-O} is $x\le\frac12$. For $100\le\lambda^2\le10^{12}/2\pi$, $122$ boxes in $c$ pass without failure, with $E^{\mathrm{out}}_4\le0.01165$ (worst at $\lambda^2=100$) and $E^{\mathrm{out}}_0\le5.14\cdot10^{-4}$ (\texttt{src/rou/rou\_outer.py}, \texttt{src/rou/rou\_lib.py}, \texttt{certificates/rou/rou\_outer\_A.log}). For $c\ge10^{12}$ and $\sigma\ge10\sqrt c$: $\vartheta=Xc/|s|^2\le0.09$, $\ell(s_1)\le0.291\nu$ and $\ell<0$ from the second point on, so $T_+\le0.291\nu$; $\sum_j\Pi d_j\le16M_{\mathrm{out}}(\frac1{4\sigma^2}+\frac\pi{16\sigma^3}+\frac1{\sigma^3})$, $(J-k_s)U_*\le4.0001M_{\mathrm{out}}c^{-3}$, $\bar m<0.19$, whence $L_{\mathrm{out}}\le0.0400M_{\mathrm{out}}/c$; each inequality decreases in $c$ and is verified at $c=10^{12}$ (\texttt{certificates/rou/rou\_outer\_T.log}).
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:Mb}]
+Let $z=t+iy$, $s_1=s=\frac12-y+it$, $s_2=1-\bar s=\frac12+y+it$ (both in the upper half plane, real parts in $[-\frac12,\frac32]$). Write $\Wt_n(1)=\Kcal_nY^{(n)}_7(1)e^{\theta^{(1)}_n}$ (form (a) at $s=1$, $|\theta^{(1)}_n|\le E_n^{(1)}$), $\Wt_n(s_j)=K_nY^{(3)}_n(s_j)e^{\theta_n(s_j)}$ (\cref{lem:OX}, $|\theta_n|\le E_n^{\mathrm{out}}$), $K_n=\Kcal_ne^{-\Gamma_n}$, and $\Wt_n(1-s)=\overline{\Wt_n(s_2)}$. Then \eqref{eq:W-tilde} gives the exact identity
+\begin{multline}\label{eq:C-Mb}
+W(z)=2\Kcal_0\Kcal_4Y_7^{(0)}(1)e^{-\Gamma_4}\frac{Y^{(3)}_4(s)}{s(s-1)}\Big\{e^{\theta_0^{(1)}+\theta_4(s)}-r(s)e^{\theta_4^{(1)}+\theta_0(s)}\\
++\varrho\big[\overline{e^{\theta_0^{(1)}+\theta_4(s_2)}}-\overline{r(s_2)}\,\overline{e^{\theta^{(1)}_4+\theta_0(s_2)}}\big]\Big\},
+\end{multline}
+with $\varrho=\overline{Y^{(3)}_4(s_2)}/Y^{(3)}_4(s_1)$ and $r(s)=\frac{Y^{(4)}_7(1)}{Y_7^{(0)}(1)}e^{\Gamma_4-\Gamma_0}\frac{Y_0^{(3)}(s)}{Y_4^{(3)}(s)}$. Hence
+\begin{gather*}
+|W(z)|\ge|2\Kcal_0\Kcal_4||Y_7^{(0)}(1)|e^{-\Re\Gamma_4}\frac{|Y^{(3)}_4(s)|}{|s(s-1)|}\,\mathcal M,\\ \mathcal M=|1+\varrho|-(e^{\alpha}-1)(1+|\varrho|)-e^{\beta}\big(|r(s_1)|+|\varrho||r(s_2)|\big),
+\end{gather*}
+$\alpha=E^{(1)}_0+E^{\mathrm{out}}_4$, $\beta=E^{(1)}_4+E^{\mathrm{out}}_0$. By the proof of \cref{thm:DII}, $|\ln(16\Kcal_0\Kcal_4)-\ln\frac2{\sqrt3}|\le\mathfrak N+\eps_\Lambda+\eta_W\le B(\lambda)$, so $|2\Kcal_0\Kcal_4|\ge\frac18\cdot\frac2{\sqrt3}e^{-B(\lambda)}$. All quantities of order $c$ and $\ln c$ in $\ln|Y^{(3)}_4(s)|-\Re\Gamma_4-\ln|s(s-1)|$ are cancelled analytically, so that the remainder is a function of $(x,\nu,\nu/x,y)$ evaluated without loss: (1) $c\Re\Phi(w_1)\ge\pi\lambda^2S(x)-\frac{a_1^2\nu}8\sup|q^{-1}|$, from $\Phi(ix)=\frac12S(x)$, $\Re\Phi'(ix)=0$, $\Phi''=-q^{-1}$; (2) $\frac{X-1}4(\ln|w_1|-\ln w_{40})-\ln|s(s-1)|=\frac{X-9}4\ln|s|-\frac{X-1}4\ln40-\ln|1-\frac1s|$ and $\frac{X-9}4\ln|s|\ge-\frac{11}4\nu\ln\frac1\nu$; (3) $\nu A_2$ and $\nu^2A_3$ through $1/s=\nu/(2w)$ and $L=\ln\frac w{1+q}$ (exact numerators in \texttt{certificates/rou/rou\_A2.pkl}, \texttt{rou\_A3.pkl}); (4) $c\Phi(w_{40})=-200\nu\pm\frac{160000}{11}\nu^3$; (5) the phase: $c[\Phi(w_2)-\Phi(w_1)]=-y\,\overline{\arsinh}(\text{segment})$, $c\Im\Phi(w_1)+c\Im\Phi(w_2)\in-\frac12\arcsin x\pm\frac34\nu\sup|q^{-1}|$ and $\sum_j\arg w_j=\pi-\sum_j\arctan\frac{a_j\nu}{2x}$, so that $\varrho=e^{\widetilde D}e^{i(9-X_4)\pi/4}$ with $\widetilde D$ small. On the $(c,x)$-boxes of \cref{lem:OX} this gives $\ln|W|\ge\ln\frac2{\sqrt3}-\ln8-B(\lambda)+\pi\lambda^2S(x)+\mathrm{Res}_W$ with $\mathrm{Res}_W\ge2.0443$ (worst box $\lambda^2=100$, $x=0.195$, where $|1+\varrho|\ge1.971$, $\mathcal M\ge1.944$, $|r|\le1.3\cdot10^{-5}$; $\mathrm{Res}_W\ge2.0731$ for $c\ge10^{12}$; \texttt{src/rou/rou\_outer.py}, \texttt{certificates/rou/rou\_outer\_A.log}, \texttt{rou\_outer\_T.log}). Since $\ln8-2.0443\le0.0351$, the lemma follows. (A numerical check of \eqref{eq:C-Mb} against $W$ computed from the modes at $\lambda^2=13$ is in \texttt{src/rou/rou\_test\_mult.py}.)
+\end{proof}
+
+% ---------------------------------------------------------------------
+\subsection{The partner: proofs of \texorpdfstring{\cref{thm:G3d,thm:DIId,thm:Rd}}{the partner results}}\label{app:proofs-partner}
+Notation: $\Wcal=\sqrt d\,W^{(d)}=\frac12[\Wt_1(s)+\Wt_1(1-s)]$, $\gamma_1(s)=\pi^{-(s+1)/2}\Gamma(\frac{s+1}2)$, $\Wt_1=M_1/\gamma_1$, $W_0=2^{1/4}\sqrt\pi$, $\Delta_1=\min_{m\ \mathrm{odd},\,m\ne1}|E_m-E_1^0|$, $E^0_1=6\pi$.
+
+\begin{lemma}[Eigenvalue $\chi_1$]\label{lem:C-chi1}
+$|\chi_1(c)/c-X_7^{(1)}(1/c)|\le2.30\cdot10^4c^{-8}$ $(c\ge60)$, $9083c^{-8}$ $(c\ge100)$, $5650c^{-8}$ $(c\ge300)$, where $X_7^{(1)}=3-\sum_{a\le7}\kappa_a^{(1)}\nu^a$, $\kappa^{(1)}_a=\frac74,\frac{15}{16},\frac{105}{64},\frac{4245}{1024},\frac{53655}{4096},\frac{1594245}{32768},\frac{26929245}{131072}$. In particular $X_1\in[2.95,3]$ for $c\ge62.5$.
+\end{lemma}
+\begin{proof}
+As \cref{thm:chi}, in the odd sector: a Rayleigh--Schr\"odinger quasimode of order $3$, the Kato--Temple inequality and the IMS gap to $X_3$ (\texttt{src/chi/chi\_bound.py}, \texttt{src/pt1/pt1\_chi.py}, \texttt{certificates/pt1/pt1\_chi.log}). The coefficients $\kappa_a^{(1)}$ are those of the formal solution of the odd recurrence (\cref{lem:gauge}) and agree with the Rayleigh--Schr\"odinger series (\texttt{certificates/pt1/pt1\_chi2.log}).
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:G3d}]
+\emph{Mellin functional.} For real \emph{odd} $u\in C^2[-\lambda,\lambda]$ with $\|u\|\le a$, $\|Au\|\le b$, $q[u]\le q$, $\eps\le\frac12$ and $-\frac12\le\Re s\le\frac32$:
+\[
+\Big|\int_0^\lambda ux^{s-1}\dd x\Big|\le N_1(a,b,q):=2U_1+\sqrt3\,U_2+\frac{b+2\pi a}{8\pi^2},
+\]
+with $U_1,U_2$ as in \cref{lem:C-mellin}. No subtraction is needed since $u(0)=0$ and the first pole is at $s=-1$: on $[1,\lambda]$ as before; on $[0,1]$, $u(x)=u'(0)x+\int_0^x(x-t)u''$, $|\int_0^x(x-t)u''|\le\|u''\|_{(0,1)}x^{3/2}/\sqrt3$, $\int_0^1x^\sigma\le2$, and $u'(0)=\int_0^1u'-\int_0^1(1-t)u''$.
+\emph{Quasimode.} $\langle B\varphi_1,\varphi_m\rangle=-\frac74,\frac{\sqrt{30}}2$ for $m=1,5$ and $0$ otherwise; $\Psi_1=\varphi_1+\eps\varphi^1$ with $\varphi^1=-\frac{2^{1/4}}{32\sqrt\pi}x(16\pi^2x^4-40\pi x^2+15)e^{-\pi x^2}$, $E^1_1=-\frac74$, $(A_\eps-E^0_1-\eps E^1_1)\Psi_1=\eps^2r$ identically, $\|r\|_{L^2(\R)}=\frac{5\sqrt{471}}{32\pi}$, $\|\varphi^1\|^2=\frac{15}{512\pi^2}$ (\texttt{src/pg3/pg3\_quasi.py}, \texttt{certificates/pg3/pg3\_quasi.log}).
+\emph{Main term.} $\int_0^\infty x^{2k+1}e^{-\pi x^2}x^{s-1}\dd x=\frac12\pi^{-k}(\frac{s+1}2)_k\gamma_1(s)$, so $\int_0^\infty\Psi_1x^{s-1}=\gamma_1(s)Q(s)$ with a polynomial $Q$, and $\frac1{2N_1}[Q(s)+Q(1-s)]=\Omega_1(z,\eps)$, $N_1=(1+\frac{15\eps^2}{512\pi^2})^{1/2}$.
+\emph{Gap.} $\Delta_1=2\pi(X_3-3)\ge23.757$ on $[13,20)$, $23.934$ on $[20,30)$, $24.049$ on $[30,100)$, $24.206$ on $[100,1000]$, by Sturm enclosures of $\chi_3$ for the odd Legendre--Jacobi matrix at $221$ nodes and monotonicity in $c$ (\texttt{src/pg3/pg3\_gap.py}, \texttt{certificates/pg3/pg3\_gap.log}, \texttt{pg3\_gap.json}); for $\lambda^2\ge1000$, $\Delta_1\ge8\pi-178.4\eps^{1/2}\ge19.49$ (odd analogue of \cref{lem:gap}(i)).
+\emph{Remainder.} As in \cref{lem:C-spec}, with $f=\Psi_1|_{[-\lambda,\lambda]}$, $c_1=\langle f,\psi_1\rangle>0$, $u=f-c_1\psi_1$: $\|u\|\le a:=\eps^2\|r\|/\Delta_1$, $\|Au\|\le b:=(1+E^0_1/\Delta_1)\eps^2\|r\|$, $q[u]\le ab$. Then
+\[
+\Wcal=(1+\kappa)\Omega_1-\frac12\sum_{s'\in\{s,1-s\}}\frac{T(s')+\int_0^\lambda ux^{s'-1}}{c_1\gamma_1(s')},\qquad 1+\kappa=\frac{N_1}{c_1},\quad T(s)=\int_\lambda^\infty\Psi_1x^{s-1},
+\]
+and, since $1/\gamma_1$ is entire, the maximum principle on $\mathrm{Rect}(R_0)$ gives $|\Rcal_1|\le\kappa\sup|\Omega_1|+\frac{N_1(a,ab,b)+t_l}{c_1}\Gamma_1(R_0)$ with $\Gamma_1(R_0)=\sup_{\partial\mathrm{Rect}(R_0)}|\gamma_1|^{-1}\le7.726,22.78,81.29$ $(R_0=2,4,6)$ and $t_l=\int_\lambda^\infty|\Psi_1|x^{1/2}\le2.9\cdot10^{-17}$. On $220$ cells of $[13,1000]$ (with $\eps$ at the upper end and the certified $\Delta_1$) and for $\lambda^2\ge1000$ this gives $C^{(1)}_\Rcal(2,4,6)\le44.82,132.2,471.6$ (\texttt{src/pg3/pg3\_const.py}, \texttt{certificates/pg3/pg3\_const.log}, \texttt{pg3\_const.json}).
+\emph{Logarithmic form.} On $\ZI$, $\Re z^2\ge-1$, so $|\Omega_1|\ge m_1:=\frac{W_0}{N_1}(1-\frac{5\eps}{32\pi})$; if $C^{(1)}_\Rcal\eps^2<m_1$ then $\ln\Wcal=\ln\Omega_1+\mathrm{Log}(1+\Rcal_1/\Omega_1)$, and $\ln\Omega_1-\ln W_0-\pi\lambda^2S-S_1^{(d)}=-\frac{3\nu}{16}+\nu^2G_2^{(1)}$ with $\sup|G^{(1)}_2|\le0.70422,3.85624,14.4734$ ($R_0=2,4,6$; \cref{lem:C-dft} on a $64\times40$ grid, \texttt{src/pg3/pg3\_dft.py}, \texttt{certificates/pg3/pg3\_dft.log}). Hence $C_{\mathrm{fin}}=\frac{\sup|G_2^{(1)}|}{4\pi^2}+\frac{C^{(1)}_\Rcal}{m_1-C^{(1)}_\Rcal\eps^2}$, and the thresholds of \cref{thm:G3d} are those where $C^{(1)}_\Rcal(6)\eps^2<m_1$ (\texttt{src/pg3/pg3\_final.py}, \texttt{certificates/pg3/pg3\_final.log}).
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:DIId}]
+By \cref{lem:gauge}, $\Wt^e_1=\Wt_1g_K$ solves \eqref{eq:rec} with $X=X_1$, and the profile factors $\mu_k$, the defects $\theta$ and the Riccati variables $u_k$ of an odd approximant $Y_o$ and of $Y_e=Y_og_K$ coincide identically. Hence \cref{prop:C-forms} applies verbatim with $X_0=3$, $h=\frac32$, the following inputs replacing those for $n=0,4$:
+\emph{inner approximant} $Y^{(1)}_7=\exp\sum_{a\le7}\nu^aL_a$, $L_a$ polynomials of degree $\le a+1$ in $s$, divisible by $s(s-1)$ (so $Y^{(1)}_7(1-s)=Y^{(1)}_7(s)$), e.g.\ $L_1=-\frac{s(s-1)}8$, $L_2=-\frac7{64}s(s-1)$ (\texttt{src/pt1/pt1\_mid.py}, \texttt{certificates/pt1/pt1\_mid.pkl}); \emph{defect} $M^{(1)}_*\le0.02923$ $(\rho=\frac12)$, $0.030696$ $(\rho=0.6)$, $G_1\le1.849$, $1.9668$ (\texttt{src/pt1/pt1\_Mstar.py}, \texttt{certificates/pt1/pt1\_Mstar.log}, \texttt{pt1\_G.log}, \texttt{certificates/pt2/pt2\_const\_M.log}); \emph{profile} $(A,B,C)=(0.04288,2.5549,0.9797)$ $(\rho=\frac12)$, $(0.04344,2.9004,1.0949)$ $(\rho=0.6)$, $K_0\le8\cdot10^{-17}$ (\texttt{certificates/pt2/pt2\_const\_P.log}); \emph{outer constants} of \cref{lem:C-O} for $X\in[2.95,3]$ (\texttt{certificates/pt2/pt2\_outer\_consts\_0.35.log}, \texttt{\_0.5.log}); \emph{outer defect} $M^{(1)}_{\mathrm{out}}\le18.39$: the proof of \cref{thm:G22} with $X\in[2.95,3]$ gives $0.17453$, $0.72094$, $4.5818$, $1.7554$, $18.389$ on the five discs (\texttt{src/pt1/pt1\_outer.py}, \texttt{certificates/pt1/pt1\_outer\_a.log}, \texttt{pt1\_outer\_b.log}; assembly \texttt{src/pt2/pt2\_mout.py}, \texttt{certificates/pt2/pt2\_mout.log}); \emph{eigenvalue} \cref{lem:C-chi1}.
+\emph{Matching with a Stirling remainder.} The outer approximant is $Y^{(3)}(s;X_1)/g_K(s)$. Since $\Gamma(s/2)$ has a pole at $s=-20$, $\ln g_K$ cannot be expanded on the torus $|\eta|=\frac1{20}$; write $\ln g_K=\ln\hat g+G$ with $\ln\hat g=\frac12\ln\frac s2+\frac s2\ln(1+\eta)-\frac{s+1}2\ln(1+2\eta)+\frac12-\frac12\ln\pi+\sum_{k=1}^3\frac{B_{2k}}{2k(2k-1)}(z_1^{1-2k}-z_2^{1-2k})$, $z_1=\frac{s+1}2$, $z_2=\frac s2+1$ (Stirling for $\ln\Gamma(z_1)-\ln\Gamma(z_2)+\ln\frac s2$). Olver's bound with $N=4$, $\sec^8(\frac12\mathrm{ph}\,z)\le16$ for $\Re z\ge\frac14$, gives $|G(s)|\le e_G(|s|):=\frac{32}{1680}(\frac{|s|-2}2)^{-7}$ for $|s|>2$, $\Re s\ge-\frac12$; $e_G(40)\le2.1\cdot10^{-11}$. The matching jump is enlarged by $2e_G$, the spread by $e_G(|s_N|)+e_G(40)$, and $F_1=\partial_s(\ln Y^{(3)}-\ln\hat g-\ln Y_7^{(1)})$ satisfies $F_1(0,0)=\partial_pF_1(0,0)=\partial_\eta F_1(0,0)=0$ (the $[p\eta^0]$ terms are $-\frac p4$ for both approximants, and $[p^0\eta]$ is $\frac\eta2$ from $\frac{X-1}{4s}$ at $X=3$ and from $\frac12\ln\frac s2$) (\texttt{src/pt2/pt2\_core.py}, \texttt{certificates/pt2/pt2\_const\_J.log}, \texttt{pt2\_const\_G.log}).
+\emph{Covering.} Run B ($12.2987\le\lambda^2\le100$, $71$ boxes), runs A1 ($100\le\lambda^2\le10^5$, $96$ boxes) and A2 ($10^5\le\lambda^2\le1.6\cdot10^{11}$, $27$ boxes), without failures or gaps (\texttt{src/pt2/pt2\_run.py}, \texttt{certificates/pt2/pt2\_run\_B.log}, \texttt{pt2\_run\_A1.log}, \texttt{pt2\_run\_A2.log}; summary \texttt{certificates/pt2/pt2\_summary.golden}); for $c\ge10^{12}$ the asymptotic lemma (\cref{rem:C-tail1}) with $h=\frac32$, $K_E=5650$ and the Stirling terms gives $E_1\le6.90\cdot10^{-7}$ (\texttt{src/pt2/pt2\_tail.py}, \texttt{certificates/pt2/pt2\_tail.log}). No real ray is needed, because $\Wcal$ has no pole part. The values of $E_1$ are those of \cref{tab:E1}. Since $Y_7^{(1)}(1-s)=Y_7^{(1)}(s)$ and $s$, $1-\bar s$ lie in the same $\sigma$-box, in form (a) $\Wcal(z)=\frac12\Kcal_1Y^{(1)}_7(s)(e^{\delta_1}+e^{\delta_2})$ with $|\delta_i|\le E_1$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:Rd}]
+\emph{(i) No zeros of $\Wcal$ in $\Pi$.} On $\ZI(6)$ by \cref{lem:H}; on $\ZII(6)$ by \cref{thm:DIId} ($|\Wcal|\ge(2-e^{E_1})|\Kcal_1Y_7^{(1)}|>0$ in form (a); in form (b) by the multiplier bound of (iii)); on the outer part by the multiplier bound of (iii).
+\emph{(ii) Pinning of $\Kcal_1$.} At the real point $z=6$, $\Omega_1(6)>W_0/N_1$, hence $|\Wcal(6)|\ge W_0/N_1-C^{(1)}_\Rcal(6)\eps^2$; since $|\frac12+6i|<40$, form (a) applies there and
+\[
+\ln|\Kcal_1|\ge\ln\Big(\frac{W_0}{N_1}-C^{(1)}_\Rcal(6)\eps^2\Big)-E_1(\lambda)-\ln\big|Y^{(1)}_7(\tfrac12+6i)\big| ,
+\]
+which gives $\ln|\Kcal_1|\ge0.617,\ 0.7126,\ 0.7445$ at $\lambda^2=50,100,1040$ (limit $\ln W_0=0.74565$; \texttt{src/sew/sew\_partner.py}, \texttt{certificates/sew/sew\_passemble.log}).
+\emph{(iii) Outer zone.} With one mode, $\Wcal=\frac12\Wt_1(s_1)[e^{\theta_1}+\varrho e^{\bar\theta_2}]$, $\varrho=\overline{A(s_2)}/A(s_1)$, $A=Y^{(3)}(\cdot;X_1)/g_K$, and the combination $\frac{X-1}4-\frac12=\frac{X-3}4$ shows $\arg\varrho\approx-(X_1-3)\frac\pi4\approx0$. The $n=1$ outer chain ($M^{(1)}_{\mathrm{out}}=18.39$, $\beta=\frac12$) gives $E^{\mathrm{out}}_1\le5.86\cdot10^{-3}$ for $\lambda^2\ge1040$ and $\le7.4\cdot10^{-13}$ for $c\ge10^{12}$ ($99$ boxes; \texttt{src/rou/rou\_partner.py}, \texttt{certificates/rou/rou\_partner\_A.log}, \texttt{rou\_partner\_T.log}), and on $[20,1040]$ ($69$ boxes; \texttt{certificates/rou/rou\_partner\_sew.log}); the multiplier lemma reads $\ln|\Wcal(z)|\ge\ln|\Kcal_1|-\ln2+\pi\lambda^2S(x)+\mathrm{Res}_{W1}$ with $\mathrm{Res}_{W1}\ge0.5421$ ($\lambda^2=20$), $\ge0.597$ ($\lambda^2\ge50$), $\ge0.6800$ ($\lambda^2\ge1040$), for $x\ge x_b(c)$. For $\lambda^2\lesssim120$ the first admissible point of the chain lies above the matching point; the gap $6\le|t|\le2cx_{\mathrm{first}}$ is covered by \cref{thm:DIId}(a), which applies there since $2cx_{\mathrm{first}}\le46\le10\sqrt c$.
+\emph{(iv) Assembly.} On each $\lambda^2$-box (ratio $1.05$ on $[20,1040]$, as in \cref{sec:rouche} beyond) the margin $\ln|d^{-1/2}\Wcal\Xi_\chi|-\ln|R^{(d)}|$ is bounded below on the four sides of $\partial\Pi'$: $|R^{(d)}|$ by \cref{thm:Bd} ($c\ge20$); $|\Xi_\chi|=|g_\chi||L|$ with $|L(\frac32+it,\chi)|\ge\zeta(3)/\zeta(\frac32)$ on the horizontal sides and \cref{lem:Z} with $q=d$ on the vertical sides; $|\Wcal|$ by (i)--(iii). On the horizontal line $\Re s=\frac32$ the powers of $d$ cancel exactly ($-\frac12+\frac54-\frac34=0$). The certified margins on all boxes of $[20,1040]$ are at least $112$, $80$, $36$ in $\ZI,\ZII,\ZIII$ and $-\ln\eps\ge28$; the vertical margin $V(\lambda,d)$ is the binding one, and the first box from which on all margins are positive is $\lambda_0^2(d)$ (\texttt{src/sew/sew\_partner.py} (\texttt{asm}), \texttt{certificates/sew/sew\_passemble.log} for $20\le\lambda^2\le1040$; \texttt{src/rou/rou\_passemble.py}, \texttt{certificates/rou/rou\_passemble.log} for $\lambda^2\ge1040$). The closed form of $V(\lambda,d)$ in terms of the box floor is read off these logs by \texttt{rev\_partner\_V.py} (log \texttt{rev\_partner\_V.log}).
+\emph{(v) Counting and proximity.} $F^{(d)}_\lambda$ and $W^{(d)}\Xi_\chi$ are entire and $W^{(d)}$ has no zeros in $\Pi$, so Rouch\'e gives (2). For (3), an eigenvalue $z_e$ with $|R^{(d)}(z_e)|\ge|W^{(d)}\Xi_\chi(z_e)|$ gives $|L(s^*,\chi)|\le\eps_\Pi$, and \cref{lem:Delta} is applied to $f=L(s,\chi)$ (entire), $b=2+it_e$, $m\ge0.6580$ (Euler product), for all $t_e\in[0,c]$ (zeros of $\Xi_\chi$ may lie at $|t|<6$), with the best $(r_1,\rho_2)$ on dyadic $t_e$-ranges. For the tail family ($c\ge10^{12}$) the stored run covers $t_e\le10^{13}$, hence $c\le10^{13}$ (the bound for $\eps_\Pi$ at $c=10^{12}$ is valid for all $c\ge10^{12}$ by Step~3 of \cref{app:proofs-Pd}); for $c>10^{13}$, (3) holds with the closed form $\delta_\chi(\lambda,d)$ of \cref{prop:Pd}, which is admissible there for all six $d$ (Step~5 of \cref{app:proofs-Pd}; $\lambda^2\ge10^{13}/2\pi>\lambda_1(d)^2$) and gives $\ln\delta_\chi\le-4.7\cdot10^{9}$ for $c\ge10^{13}$ (\texttt{certificates/pd/pd\_general.log}; the bound is attained with a margin of only $0.17\%$ at $d=10^6+3$, where the value is $-4.7079\cdot10^9$, and with a larger margin for the other five $d$).
+\end{proof}
+
+% ---------------------------------------------------------------------
+\subsection{The partner for every \texorpdfstring{$d$}{d}: proof of \texorpdfstring{\cref{prop:Pd}}{the general-d proposition}}\label{app:proofs-Pd}
+Let $d\equiv3\pmod4$ be prime, $\ell=\ln d$, $c=2\pi\lambda^2$, $\lambda^2\ge1040$. By \emph{the assembly} we mean the box-wise lower bounds of part (iv) of the proof of \cref{thm:Rd} for $\lambda^2\ge1040$ (function \texttt{margins} of \texttt{src/rou/rou\_passemble.py}): on $99$ contiguous boxes covering $[1040,10^{12}/2\pi]$, of ratio $\lambda^2_{\mathrm{hi}}/\lambda^2_{\mathrm{lo}}\le2$, and for the tail family, built from inputs valid for all $c\ge10^{12}$ and evaluated at $c=10^{12}$, it gives lower bounds for the Rouch\'e margins on the pieces of $\partial\Pi'$ (horizontal sides in $\ZI,\ZII,\ZIII$, vertical sides $V$) and for $-\ln\eps_\Pi$, $\eps_\Pi=\sup_{z\in\Pi'}|R^{(d)}(z)|/(|W^{(d)}(z)||g_\chi(s^*)|)$. The script \texttt{src/pd/pd\_general.py} recomputes these bounds in ball arithmetic for $d=3,7$ (log \texttt{certificates/pd/pd\_general.log}); nothing is computed for other $d$.
+
+\emph{Step 1: how $d$ enters.} Since $|g_{\chi_d}(\sigma+it)|=(d/7)^{(\sigma+1)/2}|g_{\chi_7}(\sigma+it)|$, $|W^{(d)}|=d^{-1/2}|\Wcal|$ with $\Wcal$ independent of $d$, $|R^{(d)}|\le10.4\,d^{3/4}c^{5/4}e^{-c}$ (\cref{thm:Bd}, used with the constant $10.4$), $|L(\frac32+it,\chi)|\ge\zeta(3)/\zeta(\frac32)$ for every $\chi$, and $\ln|L(\sigma+iT',\chi_d)|\ge\ell_d(T)$ on the vertical sides (\cref{lem:Z}), every bound of the assembly for $d\ge7$ equals the corresponding bound for $d=7$ plus $(-\frac12-\frac34+\frac{\sigma+1}2)\ln\frac d7$, with $\sigma=\frac32$ on the horizontal sides and the worst case $\sigma=\frac12$ on the vertical sides and for $\eps_\Pi$ (as $d\ge7$, the factor $(d/7)^{(\sigma+1)/2}$ is increasing in $\sigma\in[\frac12,\frac32]$), plus $\ell_d-\ell_7$ on the vertical sides. In the proof of \cref{lem:Z}, $\ln\bar M_q$ is the maximum of three majorants which contain $q$ to the powers $0$, $1$ and $\frac12-\sigma_{\min}>2.6$; hence $\ln\bar M_d\le\ln\bar M_7+(\frac12-\sigma_{\min})\ln\frac d7$ and $\ell_d(T)\ge\ell_7(T)-B\ln\frac d7$ with $B=H(\frac12-\sigma_{\min})\le14.98459$. Consequently, for $d\ge7$ and every box: the horizontal margins are those for $d=7$; $-\ln\eps_\Pi(\lambda,d)\ge-\ln\eps_\Pi(\lambda,7)-\frac12\ln\frac d7$; $V(\lambda,d)\ge V(\lambda,7)-15.48459\ln\frac d7$. The zero-freeness of $\Wcal$ in $\Pi$ does not involve $d$. (The script compares these identities with direct runs of the assembly for $d=10^6+3$ and $d=10^{20}$ on all boxes; in the direct runs the compact-zone horizontal margin is lower by up to $4.2$, an overestimate of $|(d/\pi)^{it/2}|=1$ by ball arithmetic on $t$-cells, so we use the $d=7$ value, as the exact identity above allows.)
+
+\emph{Step 2: certified values for $d=3,7$.} On all boxes and for the tail family at $c=10^{12}$, with $\lambda_\flat^2$ the left end point of the box,
+\begin{gather*}
+V(\lambda,7)\ge2\lambda_\flat^2-17.46,\qquad V(\lambda,3)\ge2\lambda_\flat^2-4.34,\\
+-\ln\eps_\Pi(\lambda,7)\ge2\lambda_\flat^2+146.02,\qquad -\ln\eps_\Pi(\lambda,3)\ge2\lambda_\flat^2+146.44,
+\end{gather*}
+and all horizontal margins exceed $2229$. Since the box ratio is at most $2$, $2\lambda_\flat^2\ge\lambda^2$ on $[1040,10^{12}/2\pi]$. In the vertical bound and in $\eps_\Pi$ the lower bound for $\ln|g_\chi(\sigma+it)|$ is used at $\sigma=\frac12$ for every $d$, including $d=3$: its $\sigma$-derivative is $\frac12\ln\frac{dt}{2\pi}+O(t^{-2})>0$ for $t\ge6$, so $\sigma=\frac12$ is the minimum on $[\frac12,\frac32]$. (Read for $d=3<7$, Step~1 also gives $V(\lambda,3)\ge V(\lambda,7)$ and $-\ln\eps_\Pi(\lambda,3)\ge-\ln\eps_\Pi(\lambda,7)$, since the $d$-powers have non-positive exponent at $\sigma\le\frac32$ and $\ln\bar M_3\le\ln\bar M_7$; the direct values above are consistent with this and are the ones used.)
+
+\emph{Step 3: $c\ge10^{12}$.} The inputs of the tail family are uniform in $c\ge10^{12}$: $\mathrm{Res}_{W1}$ and $E^{\mathrm{out}}_1$ are computed with $\nu\in[0,10^{-12}]$ and $\nu/x\in[0,\min(x_b/25,1/(10^{12}x_a))]$ (on $\ZIII$, $x\ge5/\sqrt c$, so $\nu/x\le x/25$), $E_1\le6.9\cdot10^{-7}$, and the lower bound for $\ln|\Kcal_1|$ of part (ii) of the proof of \cref{thm:Rd} at $\lambda^2=1.5915\cdot10^{11}$ holds for all larger $\lambda$ (there $\eps$ and $\nu$ enter only through upper bounds, and $E_1$ is non-increasing). With these inputs every bound of the assembly (on each piece of $\partial\Pi'$, and each part of the bound for $-\ln\eps_\Pi$) is an explicit function of $c$ of one of the forms $\frac c2\varphi(x_b)+G(2cx_a)-\frac54\ln c\,[+\ell_d(c)]$ (rows $[x_a,x_b]$ of $\ZIII$, $[+\ell_d]$ on the vertical sides), $c-\frac{10\pi}4\sqrt c-\frac54\ln c+w(c)$ ($\ZII$), $c-\frac54\ln c$ ($\ZI$), up to $c$-independent terms; here $\varphi(x)=2(x\arcsin x+\sqrt{1-x^2})-\pi x$ is decreasing with $\varphi(\frac12)=\sqrt3-\frac\pi3>0.6848$ (the rows of $\ZIII$ satisfy $x_b\le\frac12$, i.e.\ $t\le c$), $G$ (the bound of $\ln|g_\chi|+\frac{\pi t}4$) is increasing (for the first row $[0,x_b]$ it is evaluated at $t=10\sqrt c$, also increasing in $c$), and $w$ is non-decreasing since the crude bound $C_Y$ for $|\ln Y^{(1)}_7|$ used on $\ZII$ is a sum of terms $\nu^a|s|^j$ with $j\le a+1$ (checked) and $|s|^2\le\frac94+100c$, each non-increasing in $c$. Since $\ell_d(c)\ge\ell_d(10^{12})-B\ln\frac c{10^{12}}$ (\cref{lem:Z}: $A_q$ is non-increasing), each bound $m$ satisfies $m(c)-m(10^{12})\ge0.3424(c-10^{12})-(\frac54+B)\ln\frac c{10^{12}}\ge(c-10^{12})/2\pi$; the last inequality holds because $\ln\frac c{10^{12}}\le\frac{c-10^{12}}{10^{12}}$ and $(\frac54+B)\cdot10^{-12}<0.1832\le0.3424-\frac1{2\pi}$. With Step 2 (where $2\lambda_\flat^2=2\cdot10^{12}/2\pi$ for the tail) this gives, for all $\lambda^2\ge1040$,
+\[
+V(\lambda,7)\ge\lambda^2-17.46,\quad V(\lambda,3)\ge\lambda^2-4.34,\quad-\ln\eps_\Pi(\lambda,d)\ge\lambda^2+e_d,
+\]
+with $e_d$ as in \cref{prop:Pd} (Step 1 for $d\ge7$), and positive horizontal margins. (As a check the script evaluates the tail family for $d=7$ at $c=10^{14}$ and $10^{20}$.)
+
+\emph{Step 4: statements (1), (2).} For $d\ge7$, Steps 1 and 3 give $V(\lambda,d)\ge\lambda^2-17.46-15.485\ln\frac d7>0$, since $\lambda_1(d)^2=10(\ell+20)^2\ge4000+400\ell$; for $d=3$, $V(\lambda,3)\ge\lambda^2-4.34>0$. The horizontal margins are positive and $\Wcal$ has no zeros in $\Pi$, so (1) holds and Rouch\'e gives (2), as in part (v) of the proof of \cref{thm:Rd}.
+
+\emph{Step 5: statement (3).} Let $z_e=t_e+iy\in\Pi'$ with $|R^{(d)}(z_e)|\ge|W^{(d)}\Xi_\chi(z_e)|$; by the symmetries of $F^{(d)}_\lambda$, $W^{(d)}$, $\Xi_\chi$ we may take $t_e\ge0$, and $s^*=\frac12+|y|+it_e$ satisfies $|L(s^*,\chi_d)|\le\eps_\Pi\le e^{-\lambda^2-e_d}$ (Step 3). Apply \cref{lem:Delta} to $f=L(\cdot,\chi_d)$ with $b=2+it_e$, $r=|s^*-b|=2-\Re s^*\in[\frac12,\frac32]$, $r_1=2$, $\rho_2=3.5e$, so that $k=\frac{2+r}{2-r}\le7$ and $\rho_2/(r+r_1)\ge e$. Here $m=\zeta(4)/\zeta(2)=\pi^2/15$ by \ref{S-euler}, and $M=e^{\Lambda_d(\lambda)}$ bounds $|L|$ on $\bar D(b,\rho_2)$: there $\sigma\ge2-3.5e$, $|1\pm w|\le t_e+13\le c+14$, and the three majorants ($\zeta(\frac32)$ for $\sigma\ge\frac32$; \ref{S-rad} with $\eta'=\frac12$, at most $\zeta(\frac32)\max(1,\frac{d|1+w|}{2\pi})$, for $-\frac12\le\sigma\le\frac32$; \cref{lem:FE} with $|1-w|\ge\frac32$ and $|L(1-w)|\le\zeta(\frac32)$, at most $2e^{1/9}\zeta(\frac32)\max(1,\frac{d|1-w|}{2\pi})^{\beta_M}$, for $\sigma<-\frac12$, where $\frac12-\sigma\le\beta_M$) are all at most $e^{\Lambda_d}$. With $N:=\lambda^2+e_d-6\Lambda_d-7\mu$ and $N>0$ (Step 7) we get $\epsilon M^{k-1}/m^k\le e^{-N}<1$ (as $M\ge m$), the number $n$ of zeros of $f$ in $D(s^*,r_1)$ satisfies $1\le n\le\ln(M/m)\le\Lambda_d+\mu$, and \cref{lem:Delta} gives a zero $\rho$ of $L(\cdot,\chi_d)$ with $|\rho-s^*|\le2e^{-N/(\Lambda_d+\mu)}=\delta_\chi(\lambda,d)$. As $\delta_\chi<1$ and $\Re s^*\ge\frac12$, $\rho$ is not a trivial zero ($-1,-3,\dots$), so $\rho$ is a non-trivial zero and, after $z\mapsto-\bar z$ if $y>0$ (functional equation), $-i(\rho-\frac12)$ is a zero of $\Xi_\chi$ within $\delta_\chi$ of $z_e$. Monotonicity: with $u=\lambda^2$, $\partial_uN\ge1-6\beta_M/u\ge0.95$ and $\partial_u\Lambda_d\le\beta_M/u$, and $0<N\le u+e_d$ with $e_d\le146.44$; hence
+\[
+(\Lambda_d+\mu)^2\,\partial_u\frac N{\Lambda_d+\mu}=N'(\Lambda_d+\mu)-N\Lambda_d'\ge0.95(\Lambda_d+\mu)-\Big(1+\frac{147}u\Big)\beta_M\ge0.95\cdot66-1.15\,\beta_M>0
+\]
+($u\ge1040$, $\Lambda_d+\mu\ge66$), and $\delta_\chi$ is decreasing in $\lambda$.
+
+\emph{Step 6: zero-free discs at $s=0,1$.} Let $r_d=0.3/d$. For $|u-1|\le r_d$ Cauchy's estimate on $|w-u|=\frac12$ gives $|L'(u,\chi_d)|\le2M_d$ with $M_d=\zeta(\frac32)\max\big(1,\frac{d(2.5+r_d)}{2\pi}\big)^{(1+r_d)/2}$ (\ref{S-rad} with $\eta'=\frac12$ for $\frac12-r_d\le\sigma\le\frac32$, and $\zeta(\frac32)$ beyond). By the class number formula \cite[Ch.~6]{Davenport2000}, $L(1,\chi_d)=\pi h(-d)/\sqrt d\ge\pi/\sqrt d$ for $d>3$ and $L(1,\chi_3)=\pi/(3\sqrt3)$. For $d\ge7$, $2r_dM_d\sqrt d/\pi\le\frac{0.6\zeta(3/2)}\pi\big(\frac{2.5+0.3/7}{2\pi}\big)^{1/2}e^{0.15/e}\le0.3355<1$ (the base is $<1$, the exponent $\ge\frac12$, and $d^{0.15/d}\le e^{0.15/e}$); for $d=3$, $2r_3M_3\le0.589<0.6045\le L(1,\chi_3)$. Hence $|L(s,\chi_d)-L(1,\chi_d)|<L(1,\chi_d)$ on $|s-1|\le r_d$, so $L(s,\chi_d)\ne0$ there, and by the functional equation $\Lambda(s)=\Lambda(1-s)$ of $\Lambda(s)=(d/\pi)^{(s+1)/2}\Gamma(\frac{s+1}2)L(s,\chi_d)$ (root number $1$, as $\tau(\chi_d)=i\sqrt d$) also on $|s|\le r_d$. Thus every zero $\gamma$ of $\Xi_\chi$ satisfies $|\gamma\mp\frac i2|>r_d$. (The argument above is analytic for every $d$, including $d=3$; as an independent check only, the script also verifies $|L|>0$ on these discs for $d=3,7,11$ on a grid with a Lipschitz bound.)
+
+\emph{Step 7: the threshold.} Put $X=\ell+\ln\lambda^2\ge\ln(3\cdot1040)$; $L_d=\ln\frac{d(T'+1)}{2\pi}\le X+0.0002$ and $n^0=2Q_\chi(T'+1,d)+10L_d/\pi$ are as in the definition of (P$_d$). Since $\ln(d(T'+3))\le X+1.8389$ and $\ln\frac{d(c+14)}{2\pi}\le X+0.0023$, and each of the following quotients by $X$ decreases in $X$, one has $n^0\le6.8643X$, $8n^0+2\le55.163X$, $\Lambda_d+\mu\le8.2877X$ and $6\Lambda_d+7\mu\le49.778X$; also $e_d\ge-\frac12X$. Hence $N>0$ and
+\[
+\ln\big((8n^0+2)\delta_\chi\big)<\ln\frac{0.15}d\quad\text{whenever}\quad\lambda^2\ge8.29\,X\,(\ell+12.7+\ln X).\tag{$*$}
+\]
+Indeed $N\ge\lambda^2-50.28X$ and $\ln((8n^0+2)\delta_\chi)\le\ln(55.163X)+\ln2-N/(8.2877X)$, and $\ln55.163+\ln2-\ln0.15+50.28/8.2877\le12.67$. Then $\theta_\chi=4\delta_\chi L_d/\pi\le\frac25\delta_\chi n^0<\frac12$, so $n_{*,\chi}\le2n^0$ and $(4n_{*,\chi}+2)\delta_\chi<0.15/d$. It remains to show that $\lambda^2\ge10(\ell+20)^2$ implies $(*)$. Let $v=\ell+20\ge21.09$ and $u=10v^2$, so $X=v-17.697+2\ln v$ at $\lambda^2=u$. If $2\ln v\le17.697$ (i.e.\ $v\le e^{8.8485}$, so $v<6964$), then $X\le v$, $\ln X\le\ln v\le8.85$ and $8.29X(\ell+12.7+\ln X)\le8.29v(v+1.55)\le8.90v^2<u$. Otherwise $v>6963.9$, and since $\ln v/v$ decreases, $X\le v(1+2\ln v/v)\le1.0026v$, $\ell+12.7+\ln X\le v-7.3+\ln(1.0026v)\le v+\ln v\le1.0013v$, so the right-hand side of $(*)$ is at most $8.29\cdot1.0026\cdot1.0013\,v^2\le8.33v^2<u$. Finally $h(\lambda^2)=\lambda^2-8.29X(\ell+12.7+\ln X)$ has $h'=1-\frac{8.29}{\lambda^2}(\ell+13.7+\ln X)>0$ wherever $h\ge0$ (as $X\ge8$), so $h>0$ for all $\lambda^2\ge u$.
+
+\emph{Step 8: matching, (ii).} Fix $\delta^+\in(\delta_\chi,2\delta_\chi)$ and let $C$ be a connected component of $\Pi'\cap\bigcup_\rho\bar D(\gamma_\rho,\delta^+)$ (union over the zeros of $\Xi_\chi$). By Step 5 every point $z\in\Pi'$ with $\operatorname{dist}(z,\Zset(\Xi_\chi))>\delta_\chi$ satisfies $|R^{(d)}(z)|<|W^{(d)}\Xi_\chi(z)|$; the part of $\partial C$ in the interior of $\Pi'$ consists of points at distance $\ge\delta^+>\delta_\chi$ from every zero, so Step 5 applies there, and on $\partial C\cap\partial\Pi'$ the inequality is (1) (Step 4). This gives Rouch\'e's inequality on $\partial C$, and $W^{(d)}$ is zero-free in $\Pi$, so the counts in $C$ agree, and all eigenvalues in $\Pi'$ lie in the union of the discs. Let $k$ be the number of zeros of $\Xi_\chi$ (with multiplicity) whose discs $\bar D(\gamma_\rho,\delta^+)$ meet $C$; these discs form a connected chain covering $C$, so $\operatorname{diam}C\le2k\delta^+$, and the real parts $\Im\rho$ of their centres lie in an interval $[a,b]\subset[-T'-1,T'+1]$ with $b-a\le2k\delta^+$. With $M_\chi(T)=\frac T\pi\ln\frac{dT}{2\pi e}$, $M_\chi'\le L_d/\pi$ on $(0,T'+1]$, and the bound $|N(T,\chi)-M_\chi(T)|\le Q_\chi(T,d)$, which by \cite[Thm.~1.1]{BMOR2021} is valid for $T\ge9$ and all $d\ge3$ (then $T\ge\frac57$ and $\ln\frac{d(T+2)}{2\pi}>1.567$): if $[a,b]\cap(-10,10)=\emptyset$, then $k\le N(b',\chi)-N(a'-0,\chi)\le(b-a)L_d/\pi+2Q_\chi(T'+1,d)$ ($a'=\min(|a|,|b|)$, $b'=\max(|a|,|b|)$); otherwise $[a,b]\subset[-\tau,\tau]$ with $\tau=\min(10+b-a,T'+1)\ge10$ and $k\le N(\tau,\chi)\le\tau L_d/\pi+Q_\chi(T'+1,d)\le(10+2k\delta^+)L_d/\pi+Q_\chi(T'+1,d)$. In both cases $k(1-2\delta^+L_d/\pi)\le n^0$, and $2\delta^+L_d/\pi<\theta_\chi<1$, so $n_C\le k\le n_{*,\chi}$ and $\operatorname{diam}C\le2n_{*,\chi}\delta^+$. For $p\in\operatorname{conv}C$ and a zero $\gamma$ whose disc meets $C$, $|p-\gamma|\le\operatorname{diam}C+\delta^+\le(2n_{*,\chi}+1)\delta^+<(4n_{*,\chi}+2)\delta_\chi<0.15/d=r_d/2$, so by Step 6 $|p\mp\frac i2|>r_d/2$. This proves (ii) and the remaining claims of \cref{prop:Pd}.
+
+For $d=7$ and $\lambda_1(7)^2=1040$: \cref{thm:Rd} and \cref{lem:Mpartner} give (i) and (ii) with the box-wise $\delta_\chi$ for $\lambda^2\le10^{12}/2\pi$, where \cref{lem:Mpartner} bounds the counts by $2Q_\chi(T',7)/(1-2\delta_\chi\ln(7T'/2\pi)/\pi)\le n_{*,\chi}$ and places the components in $|\Re z|\ge4.4-2n_{*,\chi}\delta^+$; for $\lambda^2>10^{12}/2\pi$ Steps 4--8 apply. \qed
+
+% ---------------------------------------------------------------------
+\subsection{Certification of the constants of \texorpdfstring{\cref{thm:T,thm:K}}{the trace comparison theorems}}\label{app:proofs-trace}
+\paragraph{Displacement constants.} In \cref{lem:M} and its partner analogue, the Lipschitz constant of $f=\Phi_1\cos(tz)$ on the convex hull of a component $C$ containing a zero with $|\Re\gamma|=a$ is bounded as follows: on $\operatorname{conv}C$, $|\Im z|\le\frac12+\delta$ and $|\Re z|\ge a_C-\delta$ with $a_C\ge\max(a-2n_*\delta,a_1)$, so $|\frac14+z^2|\ge D_1:=(a_C-\delta)^2-\delta-\delta^2$ and
+\[
+\operatorname{Lip}_{\operatorname{conv}C}(f)\le\cosh\big(t(\tfrac12+\delta)\big)\frac1{D_1}\Big(t+\frac{2|z|_{\max}}{D_1}\Big),\qquad |z|_{\max}\le a_C+2n_*\delta+\delta+1 .
+\]
+Here $a_1=14.1347$ for $\zeta$ and $a_1=4.4$ for $L(s,\chi_7)$: the winding number of $L(s,\chi_7)$ along the boundary of $\{-0.1\le\sigma\le1.1,|t|\le4.4\}$ is certified to be $0$ (adaptive balls, $80$ bits), so $L(s,\chi_7)$ has no zeros there, in particular no real zeros. If $2n_*\bar\delta+\bar\delta<10^{-3}$ (checked), then for $a\ge4.4$ one has $D_1\ge a^2/1.0102$ and $2|z|_{\max}/D_1\le1$, so $\operatorname{Lip}\le1.0102\cosh(t(\frac12+\delta))(t+1)a^{-2}$. Summing over the zeros (both signs of $a$) with \cref{lem:M}(3) gives
+\[
+E_{\mathrm{disp}}\le\cosh\big(t(\tfrac12+\bar\delta)\big)(\mathcal At+\mathcal B),\qquad \mathcal A=\mathcal B=4\cdot1.0102\,\big(\delta_\zeta n_{*,\zeta}S_\zeta+\delta_\chi n_{*,\chi}S_\chi\big),
+\]
+where $S_\zeta=\sum_{\gamma>0}\gamma^{-2}\le0.072$ and $S_\chi=\sum_{\gamma>0}\gamma^{-2}\le0.415$ (over zeros of $\zeta$, resp.\ $L(s,\chi_7)$, with $\gamma=\Im\rho$) are certified by Stieltjes integration against $N\le M+Q$ (\cref{lem:T}) on $[a_1,10^5]$ plus the tail; thus \emph{no list of zeros is used}. With $\ln\delta_\zeta,\ln\delta_\chi$ from the certified Rouch\'e logs (\texttt{certificates/rou/rou\_assemble.log}, \texttt{rou\_passemble.log}; these values decrease from box to box) one gets the values of \cref{tab:TK}. (Scripts: \texttt{src/tr/tr\_cert.py}, \texttt{src/tr/tr\_cert2.py}; logs \texttt{certificates/tr/tr\_cert.log}, \texttt{tr\_cert2.log}.)
+
+\paragraph{The constant $E^*$.} Let $\lambda(t)^2=\max(1040,(t+\ln7+4)e^{t/2})$ and $\Ecal(t)=\cosh\frac t2[\mathcal T_\zeta+\mathcal T_\chi](2\pi\lambda(t)^2-0.45)+\cosh(t(\frac12+\bar\delta))(\mathcal At+\mathcal B)$. Since $\mathcal T$ decreases in $T$ and $\cosh$ increases in $t$, on $[t_0,t_1]$ we bound $\Ecal$ by $\cosh\frac{t_1}2\,\mathcal T(T(t_0))$ plus the displacement term with $\bar\delta$ the maximum over the boxes meeting $[\lambda(t_0)^2,\lambda(t_1)^2]$. Bisection of $[0,60]$ into $920$ leaves (length down to $2\cdot10^{-6}$) gives $\sup_{0\le t\le60}\Ecal(t)\le0.031280$, the maximal leaf being $[8.562,8.564]$, where the tail term is $0.031280$ and the displacement term $2\cdot10^{-7}$; the maximum of the displacement term over all leaves is $2.15\cdot10^{-7}$ (\texttt{certificates/tr/tr\_cert.log}). For $t\ge60$, with $y=t+\ln7+4$ and $\eta=0.45/(2\pi ye^{t/2})$,
+\[
+E_{\mathrm{tail}}(t)\le\frac{(1+e^{-t})g(t)}{1-\eta}+\frac{2te^{-t/2}}{(2\pi y(1-\eta))^2},\qquad g(t)=\frac{y+2\ln y-2}{4\pi^2y},
+\]
+both terms are decreasing ($g'\propto(4-2\ln y)/y^2<0$ for $y>e^2$), and the value at $t=60$ is $\le0.0277800045$; the condition $2Q_\zeta'(T)T+Q_\chi'(T)T\le1$ used to simplify \cref{lem:T} holds. \emph{Step T: the displacement term for all $t\ge60$.} Let $t\ge60$, $y=t+\ln7+4$, $\lambda^2=\lambda(t)^2=ye^{t/2}$, $u=\ln\lambda^2=\frac t2+\ln y\ge u_0:=34.188$ and $c=2\pi\lambda^2>10^{15}$, so $c>10^{13}$ and $\lambda^2>\lambda_1(7)^2$.
+(i) \emph{Proximity.} By \cref{thm:R}(3), $\ln\delta(\lambda)\le-0.215\,e^u/u$. By the end of the proof of \cref{thm:Rd} (part (v)) and \cref{prop:Pd}, $\delta_\chi(\lambda,7)$ is the closed form of \cref{prop:Pd}. Since $\ln\frac{7(c+14)}{2\pi}=\ln(7\lambda^2+\frac{49}\pi)\le u+\ln7+10^{-13}$, we have $\Lambda_7+\mu\le\beta_Mu+17.778\le8.54\,u$ and $N=\lambda^2+e_7-6\Lambda_7-7\mu\ge e^u-6\beta_Mu-107.1\ge(1-10^{-10})e^u$ (the differences are increasing in $u$ and non-negative at $u_0$), so $\ln\delta_\chi\le\ln2-(1-10^{-10})e^u/(8.54u)\le-0.1\,e^u/u$. Hence $\bar\delta=\max(\delta,\delta_\chi)\le\hat\delta:=\exp(-0.1e^u/u)$, and $\ln\hat\delta\le-2.06\cdot10^{12}$ at $t=60$, decreasing in $t$.
+(ii) \emph{Counting.} Let $L=\ln(7(c+3))\le u+3.79\le1.111u$; then $L\ge37.9$. For $L\ge37.9$ one has $Q_\zeta(T'+1)\le0.137L+0.443\ln L+9.4925\le L$ and $Q_\chi(T'+1,7)\le0.317L+2\ln(1+L)+6.9\le L$ (both differences are increasing in $L$); the quantities $\theta$ of \cref{lem:M}, \cref{lem:Mpartner} and (P$_d$) are all $\le4\hat\delta L/\pi<10^{-9}$. Hence $n_{*,\zeta}\le2.01L$ and, with either definition, $n_{*,\chi}\le(2+10/\pi)L/(1-10^{-9})\le5.2L$; in particular $2n_*(2\bar\delta)+2\bar\delta<10^{-3}$, so the Lipschitz bound above applies, also with any $\delta^+<2\delta$ in place of $\delta$ (with $a\ge14.13$ for $\zeta$ and $a\ge4.4$ for $L(s,\chi_7)$).
+(iii) \emph{Bound.} With $S_\zeta+S_\chi\le0.487$, $\mathcal A=\mathcal B\le4\cdot1.0102\cdot5.2\cdot0.487\,L\hat\delta\le10.3L\hat\delta$, and, as $\cosh x\le e^x$, $t\le2u$, $t+1\le u^2$,
+\[
+\ln\Big[\cosh\big(t(\tfrac12+\bar\delta)\big)(\mathcal At+\mathcal B)\Big]\le1.02u+3\ln u+\ln(10.3\cdot1.111)-0.1\frac{e^u}u=:-g(u).
+\]
+Here $g'(u)=0.1e^u(u-1)/u^2-1.02-3/u>0$ for $u\ge u_0$ and $g(u_0)\ge2\cdot10^{12}$. So the displacement term is at most $e^{-2\cdot10^{12}}$ for every $t\ge60$, and with the tail bound, $|E|\le0.0277800045+e^{-2\cdot10^{12}}<E^*$ for all $t\ge60$. All numerical inequalities of (i)--(iii), and direct evaluations of the unsimplified bound at $t=60,10^2,10^3,10^6,10^9,10^{12},10^{30}$, are checked in ball arithmetic (\texttt{src/trK/trK\_tail.py}, \texttt{certificates/trK/trK\_tail.log}). The same bound holds for $\mathcal D_7(t,\lambda_7(t))$ of \cref{prop:Td} with the data of \cref{prop:Pd} (for $t\ge60$, $\lambda_7(t)=\lambda(t)$), which proves (H$_\delta$) for $d=7$ with $T_7=60$. As an independent check on $[60,10^9]$, the box-wise values of the last row $\lambda^2\ge10^{12}/2\pi$ of the Rouch\'e tables ($\ln\delta_\zeta\le-1.46\cdot10^9$ by \cref{tab:delta}, $\ln\delta_\chi\le-1.4\cdot10^9$, $n_*\le10^{10}$) give $\le10^{-3.9\cdot10^8}$ there (\texttt{certificates/tr/tr\_cert2.log}).
+
+\paragraph{The single-operator constant.} The same procedure for \cref{rem:Fexpl}, with $\lambda_F(t)^2=\max(500,(t+4)e^{t/2})$, gives $\sup_{0\le t\le60}E_F\le0.016250$ (leaf $[8.789,8.848]$) and $E_F\le0.0139154$ for $t\ge60$; hence $E_F\le0.0163$ (\texttt{src/tr/tr\_cert\_F.py}, \texttt{certificates/tr/tr\_cert\_F.log}). For other $d$ only the tail part is certified: $\sup_{[0,60]}E_{\mathrm{tail}}\le0.031379$ ($d=3$), $0.031085$ ($d=23$), $0.029864$ ($d=10^6+3$) (\texttt{src/tr/tr\_cert\_d.py}, \texttt{certificates/tr/tr\_cert\_d.log}).
+
+% ---------------------------------------------------------------------
+\subsection{\texorpdfstring{The analytic Slepian bound: proof of \cref{thm:Lambda} for $c\ge100$}{The analytic Slepian bound for c>=100}}\label{app:proofs-slepian}
+In this subsection we use the normalised form of the time--band limiting problem: time interval $[-1,1]$, $\widehat f(\omega)=\int_{-1}^1f(t)e^{-i\omega t}\dd t$, band $|\omega|\le c$. The substitution $x=\lambda t$, $y=\lambda\omega/c$ conjugates $Q^*Q$ of \ref{F2} to the concentration operator $\mathcal B_cf=\one_{[-1,1]}\mathcal F^{-1}\one_{[-c,c]}\mathcal F f$ on $L^2(-1,1)$, so $\lambda_n(c)$ are the eigenvalues of $\mathcal B_c$, $\langle\mathcal B_cf,f\rangle=\frac1{2\pi}\int_{-c}^c|\widehat f|^2$, and $\mathcal B_c$ commutes with the parity $f(t)\mapsto f(-t)$, the eigenfunction of $\lambda_n$ having parity $(-1)^n$ \cite{SlepianPollak1961}. For $f$ of definite parity $|\widehat f|$ is even, and we put
+\[
+\mathrm{In}(f)=\frac1\pi\int_0^c|\widehat f|^2\dd\omega,\qquad \mathrm{Out}(f)=\frac1\pi\int_c^\infty|\widehat f|^2\dd\omega,\qquad \delta(f)=\frac{\mathrm{Out}(f)}{\mathrm{In}(f)+\mathrm{Out}(f)}\le\frac{\mathrm{Out}(f)}{\mathrm{In}(f)},
+\]
+so that $\|f\|^2=\mathrm{In}(f)+\mathrm{Out}(f)$ (Plancherel).
+
+\begin{lemma}[Min--max with parity]\label{lem:C-minmax}
+$D_0(c)\le\delta(f)$ for every $f\ne0$; $D_1(c)\le\delta(f)$ for every odd $f\ne0$; and $D_4(c)\le\max_{f\in V\setminus\{0\}}\delta(f)$ for every three-dimensional space $V$ of even functions in $L^2(-1,1)$.
+\end{lemma}
+\begin{proof}
+$\mathrm{In}(f)/\|f\|^2=\langle\mathcal B_cf,f\rangle/\|f\|^2$, and $\mathcal B_c$ is compact, self-adjoint and parity-preserving, with eigenvalues $\lambda_0>\lambda_2>\lambda_4>\cdots$ on even and $\lambda_1>\lambda_3>\cdots$ on odd functions. By the Courant--Fischer principle on the even subspace, $\lambda_4=\max_V\min_{f\in V\setminus0}\langle\mathcal B_cf,f\rangle/\|f\|^2$ over three-dimensional even $V$, so $1-\lambda_4\le\max_{f\in V\setminus0}\delta(f)$ for each such $V$; the cases $n=0$ (top eigenvalue) and $n=1$ (top odd eigenvalue) are the one-dimensional versions.
+\end{proof}
+
+\paragraph{Hyperbolic windows.} Let $\sigma(w)=\sinh w/w$ (entire, even, $\sigma(w)\le\cosh w$ for real $w$). For $\beta>0$ put $g_\beta(u)=\cosh(\beta u)/\cosh\beta$ on $[-1,1]$, so $g_\beta(\pm1)=1$, and
+\begin{gather*}
+G_\beta(\rho)=\int_{-1}^1g_\beta(u)\cosh(\rho u)\dd u=\frac{\sigma(\beta+\rho)+\sigma(\beta-\rho)}{\cosh\beta},\\
+H_\beta(\omega)=G_\beta\big(\rho(\omega)\big),\quad \rho(\omega)=\sqrt{c^2-\omega^2}.
+\end{gather*}
+$G_\beta$ is an even entire function of $\rho$, so $H_\beta$ is entire in $\omega$ (the branch of the root is irrelevant).
+
+\begin{lemma}[Generalised Sonine formula]\label{lem:C-sonine}
+Let $0<\beta_1<\dots<\beta_K$, $a\in\R^K\setminus\{0\}$, $H_a=\sum_ka_kH_{\beta_k}$ and $\varphi(\omega)\in\{1,\omega\}$. If $\varphi H_a\in L^2(\R)$, then $\varphi H_a=\widehat f$ for some $f\in L^2(-1,1)$, $f\ne0$, of the parity of $\varphi$, and the map $a\mapsto f$ is linear and injective.
+\end{lemma}
+\begin{proof}
+Write $\omega=x+iy$ and $\rho(\omega)=\xi+i\eta$. Then $\xi^2-\eta^2=c^2-x^2+y^2$ and $\xi\eta=-xy$. If $\xi^2>c^2+y^2$, then $\eta^2>x^2$, so $x\ne0$ is impossible ($|\xi|=|xy|/|\eta|<|y|$) and $x=0$ forces $\xi\eta=0$, $\eta\ne0$, $\xi=0$; both contradict $\xi^2>c^2+y^2$. Hence $|\Re\rho(\omega)|\le c+|\Im\omega|$ and, since $|\cosh(\rho u)|\le e^{|\Re\rho|}$, $|H_a(\omega)|\le2\sum|a_k|e^{c}e^{|\Im\omega|}$. Hence $|\varphi(\omega)H_a(\omega)|\le C(1+|\omega|)e^{|\omega|}\le C_\eps e^{(1+\eps)|\omega|}$ for every $\eps>0$, so $\varphi H_a$ is entire of exponential type $\le1+\eps$ for every $\eps>0$. By the Paley--Wiener theorem \cite[Thm.~19.3]{Rudin1987}, applied with $A=1+\eps$, $\varphi H_a=\widehat f$ with $f\in L^2$ supported in $[-1-\eps,1+\eps]$ for every $\eps>0$, hence in $[-1,1]$, and $f$ has the parity of $\varphi H_a$. If $f=0$, then for $\omega>c$, with $r=\sqrt{\omega^2-c^2}$ and $\rho=ir$, $H_a(\omega)=\int_{-1}^1g(u)\cos(ru)\dd u=0$ for all $r>0$, where $g=\sum a_kg_{\beta_k}$ is even and continuous; hence $g\equiv0$, and since the functions $\cosh(\beta_ku)$ are linearly independent, $a=0$.
+\end{proof}
+For $\beta\to0$ one recovers Sonine's formula for the Kaiser window, $\widehat w=2\sin r/r$.
+
+\begin{lemma}[Outside and inside the band]\label{lem:C-hyp}
+(i) For $\omega>c$ and $r=\sqrt{\omega^2-c^2}$,
+\begin{gather*}
+H_\beta(\omega)=\frac{2(\beta\tanh\beta\cos r+r\sin r)}{\beta^2+r^2}=2\Re\big[e^{ir}W_\beta(r)\big],\\
+W_\beta(r)=\frac{\beta\tanh\beta-ir}{\beta^2+r^2}=\frac1{\beta+ir}-\frac{\beta(1-\tanh\beta)}{\beta^2+r^2}.
+\end{gather*}
+(ii) For $0\le\rho\le c$ with $\beta+\rho\ge1$, $G_\beta(\rho)=\frac{e^\rho}{\beta+\rho}+e_\beta(\rho)$ with $|e_\beta(\rho)|\le4e^{\rho-2\beta}+2e^{-\rho}$.
+\end{lemma}
+\begin{proof}
+(i) One has
+\[
+\int_0^1\cosh(\beta u)\cos(ru)\dd u=\frac{\beta\sinh\beta\cos r+r\cosh\beta\sin r}{\beta^2+r^2},
+\]
+and $\Re[e^{ir}(\beta\tanh\beta-ir)]=\beta\tanh\beta\cos r+r\sin r$. (ii) With $q=e^{-2\beta}$, $\sigma(\beta+\rho)/\cosh\beta=e^\rho(1-e^{-2\beta-2\rho})/((1+q)(\beta+\rho))$, which differs from $e^\rho/(\beta+\rho)$ by $\frac{e^\rho}{\beta+\rho}\cdot\frac{q+e^{-2\beta-2\rho}}{1+q}\le2qe^\rho$. Moreover $0\le\sigma(\beta-\rho)/\cosh\beta\le\cosh(\beta-\rho)/\cosh\beta\le2e^{|\beta-\rho|-\beta}\le2e^{-\rho}+2e^{\rho-2\beta}$.
+\end{proof}
+
+\paragraph{Partial fractions.} Let $\beta_k=b_kc$ with $0<b_1<\dots<b_K$, $Q(\rho)=\prod_k(\rho+\beta_k)$, $B=\prod_k(1+b_k)$, so $Q(c)=c^KB$. The map $a\mapsto S_a(\rho):=\sum_ka_k/(\beta_k+\rho)=p(\rho)/Q(\rho)$ is a bijection of $\R^K$ onto the polynomials $p$ of degree $\le K-1$, with $a_k=p(-\beta_k)/\prod_{j\ne k}(\beta_j-\beta_k)$. We write $p(\rho)=P(c-\rho)$, $P(x)=\sum_{m=0}^d\alpha_mx^m$, $\gamma_m=c^m\alpha_m$, $|\gamma|$ the Euclidean norm. Since $p(-\beta_k)=\sum_m\gamma_m(1+b_k)^m$, Cauchy--Schwarz gives
+\begin{equation}\label{eq:C-Ca}
+|a_k|\le C_a|\gamma|c^{1-K},\qquad C_a=\max_k\frac{\big(\sum_{m\le d}(1+b_k)^{2m}\big)^{1/2}}{\prod_{j\ne k}|b_j-b_k|}.
+\end{equation}
+By \cref{lem:C-hyp}, using $1-\tanh\beta\le2e^{-2\beta}$, for $\omega>c$ and for $0\le\omega\le c$ (with $\rho=\rho(\omega)$, $\beta_1+\rho\ge1$) respectively,
+\begin{gather}
+H_a(\omega)=2\Re\Big[e^{ir}\big(S_a(ir)-T_a(r)\big)\Big],\qquad |T_a(r)|\le\frac{2\sum_k|a_k|\beta_ke^{-2\beta_k}}{\beta_1^2+r^2},\label{eq:C-Hout}\\
+H_a(\omega)=e^\rho\frac{P(c-\rho)}{Q(\rho)}+E_a(\rho),\qquad E_a=\sum_ka_ke_{\beta_k}.\label{eq:C-Hin}
+\end{gather}
+
+\paragraph{Trial spaces.} Let $\iota=1$ if $\varphi=\omega$ and $\iota=0$ if $\varphi=1$. We use
+\begin{center}\small
+\begin{tabular}{llllll}
+\toprule
+$n$ & $K$ & $(b_k)$ & $\varphi$ & $d=\deg P$ & trial space\\
+\midrule
+$0$ & $1$ & $\frac3{10}$ & $1$ & $0$ & $f$ with $\widehat f=H_{\beta_1}$\\
+$1$ & $2$ & $\frac3{20},\ \frac85$ & $\omega$ & $0$ & $\widehat f=\omega H_a$, $a=\frac{(1,-1)}{\beta_2-\beta_1}$, i.e.\ $S_a=\frac1{(\beta_1+\rho)(\beta_2+\rho)}$\\
+$4$ & $3$ & $\frac17,\ \frac65,\ \frac75$ & $1$ & $2$ & $V=\{f_a:\widehat{f_a}=H_a,\ a\in\R^3\}$, $\dim V=3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The $b_k$ are rounded minimisers of the limiting constants (\texttt{src/fl34/l4\_opt.py}; for $n=4$ the optimum $(0.144,1.301,1.302)$ is degenerate and two well-separated values are used). \emph{$L^2$-membership.} For $\varphi=1$, $\deg p\le K-1$ gives $|S_a(ir)|=O(r^{-1})$ and $|T_a|=O(r^{-2})$, so $|H_a|^2=O(r^{-2})$ while $\mathrm d\omega=\frac r\omega\mathrm dr\le\mathrm dr$. For $n=1$, $S_a=O(r^{-2})$, so $\omega^2|H_a|^2=O(r^{-2})$. The underlying window $g=(g_{\beta_1}-g_{\beta_2})/(\beta_2-\beta_1)$ vanishes at $u=\pm1$; this is the condition $g(\pm1)=0$ that makes $\omega H_a$ square integrable (with a window not vanishing at $\pm1$, e.g.\ $e^{-\beta}\cosh\beta u$ with $\sum a_k=0$, one has $\omega H_a\notin L^2$). By \cref{lem:C-sonine} each trial function is a non-zero element of $L^2(-1,1)$ of the right parity, and for $n=4$ the map $a\mapsto f_a$, equivalently $\alpha\mapsto f$, is a linear isomorphism of $\R^3$ onto $V$.
+
+\begin{lemma}[Out-of-band majorant]\label{lem:C-out}
+Let $c\ge100$, $f$ a trial function and $\hat O$ the $(d+1)\times(d+1)$ matrix
+\[
+\hat O_{ml}=\int_0^\infty\Re\big[(1-is)^m(1+is)^l\big]\frac{s(1+s^2)^{\iota-1/2}}{\prod_k(b_k^2+s^2)}\dd s ,
+\]
+which is positive definite with $\lambda_O:=\lambda_{\min}(\hat O)>0$. Then $\mathrm{Out}(f)\le(1+\sqrt{\eps_1})^2\,\mathrm{Out}_{\mathrm{main}}$ with
+\[
+\mathrm{Out}_{\mathrm{main}}=\frac4\pi c^{1-2K+2\iota}\gamma^{\!\top}\hat O\gamma,\qquad
+\eps_1=\begin{cases}2K^2C_a^2(b_K/b_1)^2e^{-4b_1c}/\lambda_O&(\varphi=1),\\ 4K^2C_a^2b_K^2\big(\frac1{2b_1^2}+\frac\pi{4b_1}\big)e^{-4b_1c}/\lambda_O&(\varphi=\omega).\end{cases}
+\]
+\end{lemma}
+\begin{proof}
+By \eqref{eq:C-Hout} and $|\Re w|\le|w|$, $|\varphi H_a|^2\le4\varphi^2[(1+\eta)|S_a(ir)|^2+(1+\eta^{-1})|T_a(r)|^2]$ for every $\eta>0$. In $\mathrm{Out}=\frac1\pi\int_c^\infty|\varphi H_a|^2\dd\omega$ substitute $\omega=\sqrt{c^2+r^2}$, $\mathrm d\omega=\frac r\omega\dd r$, and $r=cs$: $p(ics)=P(c-ics)=\sum_m\gamma_m(1-is)^m$, so $|p(ics)|^2=\sum_{m,l}\gamma_m\gamma_l\Re[(1-is)^m(1+is)^l]$; $|Q(ics)|^2=c^{2K}\prod_k(b_k^2+s^2)$; and $\varphi^2\frac r\omega\dd r=c\,s(1+s^2)^{-1/2}\dd s$ for $\varphi=1$, $c^3s(1+s^2)^{1/2}\dd s$ for $\varphi=\omega$. This gives $\frac4\pi\int\varphi^2|S_a(ir)|^2\dd\omega=\mathrm{Out}_{\mathrm{main}}$ \emph{exactly}; the integral converges because the integrand is $O(s^{2d+2\iota-2K})$ and $d\le K-1-\iota$. $\hat O$ is the Gram matrix of the functions $(1-is)^m$ in $L^2$ of a positive weight, hence positive definite, and $\mathrm{Out}_{\mathrm{main}}\ge\frac4\pi c^{1-2K+2\iota}\lambda_O|\gamma|^2$. For the remainder, \eqref{eq:C-Ca} gives $\sum_k|a_k|\beta_ke^{-2\beta_k}\le KC_ab_K|\gamma|c^{2-K}e^{-2b_1c}$, and
+\[
+\int_c^\infty\frac{\varphi^2\dd\omega}{(\beta_1^2+r^2)^2}=\int_0^\infty\frac{\varphi^2\,r\dd r}{\omega(\beta_1^2+r^2)^2}\le\begin{cases}\frac1{2c\beta_1^2}&(\varphi=1,\ \omega\ge c),\\ \frac c{2\beta_1^2}+\frac\pi{4\beta_1}&(\varphi=\omega,\ \omega\le c+r),\end{cases}
+\]
+so $\frac4\pi\int\varphi^2|T_a|^2\dd\omega\le\eps_1\mathrm{Out}_{\mathrm{main}}$ with $\eps_1$ as stated. Hence $\mathrm{Out}\le[(1+\eta)+(1+\eta^{-1})\eps_1]\mathrm{Out}_{\mathrm{main}}$, and $\eta=\sqrt{\eps_1}$ gives the claim.
+\end{proof}
+
+\begin{lemma}[In-band minorant]\label{lem:C-in}
+Let $c\ge c_0\ge100$ and put $\kappa_c=\sqrt{c/2}$, $\Phi_c=c$ if $\varphi=1$, and $\kappa_c=\sqrt2\,c^{3/2}$, $\Phi_c=c^3/3$ if $\varphi=\omega$. Let
+\[
+(M_c)_{ml}=\begin{cases}\dfrac{\Gamma(k+\frac12)}{2^{k+1/2}}-\dfrac1c\,\dfrac{\Gamma(k+\frac32)}{2^{k+3/2}}&(\varphi=1),\\[2ex]\dfrac{\Gamma(k+\frac32)}{2^{k+3/2}}-\dfrac3{2c}\,\dfrac{\Gamma(k+\frac52)}{2^{k+5/2}}&(\varphi=\omega),\end{cases}\qquad k=m+l,
+\]
+and $\lambda_M=\lambda_{\min}(M_{c_0})>0$. Then $\mathrm{In}(f)\ge(1-\tau-2\sqrt{\eps_2})\,\mathrm{In}_{\mathrm{main}}$, where $\mathrm{In}_{\mathrm{main}}=\frac{e^{2c}\kappa_c}{\pi c^{2K}B^2}\alpha^{\!\top}M_c\alpha$,
+\begin{gather*}
+\tau=\frac{(d+1)c^{2d+1}e^{-c}}{\lambda_M},\\
+\eps_2=\frac{36K^2C_a^2B^2c^{2+2d}(\Phi_c/\kappa_c)e^{-4b_1c}}{\lambda_M}=\begin{cases}36\sqrt2K^2C_a^2B^2c^{2d+5/2}e^{-4b_1c}/\lambda_M&(\varphi=1),\\ 6\sqrt2K^2C_a^2B^2c^{2d+7/2}e^{-4b_1c}/\lambda_M&(\varphi=\omega).\end{cases}
+\end{gather*}
+\end{lemma}
+\begin{proof}
+Substitute $x=c-\rho\in[0,c]$, $\omega=\sqrt{x(2c-x)}$, $\frac{\mathrm d\omega}{\mathrm dx}=\frac{c-x}\omega>0$, and keep only $x\le\frac c2$ (where $\rho\ge\frac c2\ge50$). There
+\[
+\frac{\mathrm d\omega}{\mathrm dx}\ge\frac{c-x}{\sqrt{2cx}}=\sqrt{\tfrac c2}\,x^{-1/2}\Big(1-\frac xc\Big),\qquad \omega^2\frac{\mathrm d\omega}{\mathrm dx}=\sqrt{2cx}\sqrt{1-\tfrac x{2c}}\,(c-x)\ge\sqrt2\,c^{3/2}x^{1/2}\Big(1-\frac{3x}{2c}\Big),
+\]
+by $\sqrt{1-y}\ge1-y$ and $(1-\frac y2)(1-y)\ge1-\frac{3y}2$. Thus $\varphi^2\frac{\mathrm d\omega}{\mathrm dx}\ge\kappa_cw(x)$ with $w(x)=x^{-1/2}(1-\frac xc)$, resp.\ $x^{1/2}(1-\frac{3x}{2c})$; note $0\le w(x)\le x^{\iota-1/2}$ on $[0,\frac c2]$ and $w(x)\le x^{\iota-1/2}$ for all $x>0$. By \eqref{eq:C-Hin} and $(A+E)^2\ge(1-\eta)A^2-\eta^{-1}E^2$,
+\[
+\mathrm{In}(f)\ge\frac{1-\eta}\pi\int_0^{c/2}e^{2\rho}\frac{P(x)^2}{Q(\rho)^2}\varphi^2\frac{\mathrm d\omega}{\mathrm dx}\dd x-\frac1{\pi\eta}\int_0^{c}E_a(\rho(\omega))^2\varphi^2\one_{\{\rho\ge c/2\}}\dd\omega .
+\]
+\emph{Main part.} Since $0<Q(\rho)\le Q(c)=c^KB$ and $e^{2\rho}=e^{2c}e^{-2x}$, the first integral is at least $\frac{e^{2c}\kappa_c}{c^{2K}B^2}\int_0^{c/2}P^2e^{-2x}w\dd x$, and
+\begin{gather*}
+\int_0^{c/2}P^2e^{-2x}w\dd x\ge\alpha^{\!\top}M_c\alpha-\alpha^{\!\top}T_c\alpha,\\
+(M_c)_{ml}=\int_0^\infty x^{m+l}e^{-2x}w(x)\dd x,\quad (T_c)_{ml}=\int_{c/2}^\infty x^{m+l+\iota-1/2}e^{-2x}\dd x,
+\end{gather*}
+which gives the Gamma-function formula for $M_c$. $T_c$ is positive semidefinite, and $\|T_c\|\le\operatorname{tr}T_c\le(d+1)c^{2d+1}e^{-c}$ by $\int_X^\infty x^ke^{-2x}\dd x\le X^ke^{-2X}/(2-k^+/X)$ with $X=\frac c2\ge50$, $k\le2d+\frac12$. Further $M_c=M_\infty-\frac1cM'$ with $M'$ a Gram matrix (of the monomials in $L^2(x^{\iota+1/2}e^{-2x}\dd x)$, times $1$ or $\frac32$), so $M_c\succeq M_{c_0}$ for $c\ge c_0$ and $\alpha^{\!\top}T_c\alpha\le\tau\,\alpha^{\!\top}M_c\alpha$. \emph{Remainder.} For $\rho\ge\frac c2$ we have $\beta_k+\rho\ge1$, $e^{-\rho}\le e^{\rho-c}$, and $2b_1\le1$, so by \cref{lem:C-hyp}(ii) and \eqref{eq:C-Ca}, $|E_a(\rho)|\le\sum_k|a_k|(4e^{\rho-2\beta_k}+2e^{\rho-c})\le6KC_a|\gamma|c^{1-K}e^{c-2b_1c}$. Hence the second integral is at most $\frac{36}{\pi\eta}K^2C_a^2|\gamma|^2c^{2-2K}e^{2c-4b_1c}\Phi_c$. Since $|\gamma_m|\le c^d|\alpha_m|$, $\mathrm{In}_{\mathrm{main}}\ge\frac{e^{2c}\kappa_c\lambda_M}{\pi c^{2K}B^2}c^{-2d}|\gamma|^2$, so this is at most $\eta^{-1}\eps_2\,\mathrm{In}_{\mathrm{main}}$. Altogether $\mathrm{In}\ge[(1-\eta)(1-\tau)-\eta^{-1}\eps_2]\mathrm{In}_{\mathrm{main}}$, and $\eta=\sqrt{\eps_2}$ gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:Lambda} for $c\ge c_0\ge100$]
+Let $\Pi_n=4\sqrt2$ for $n\in\{0,4\}$ and $\Pi_1=2\sqrt2$. By \cref{lem:C-out,lem:C-in},
+\[
+\delta(f)\le\frac{\mathrm{Out}}{\mathrm{In}}\le(1+\vartheta)\frac{\mathrm{Out}_{\mathrm{main}}}{\mathrm{In}_{\mathrm{main}}}=(1+\vartheta)\,\Pi_nB^2c^{\iota+1/2}e^{-2c}\,\frac{\gamma^{\!\top}\hat O\gamma}{\alpha^{\!\top}M_c\alpha},\qquad 1+\vartheta=\frac{(1+\sqrt{\eps_1})^2}{1-\tau-2\sqrt{\eps_2}},
+\]
+because $\frac{4c^{1+2\iota}}{\kappa_c}=4\sqrt2\,c^{1/2}$ for $\varphi=1$ and $2\sqrt2\,c^{3/2}$ for $\varphi=\omega$. Each of $\eps_1,\eps_2,\tau$ has the form $Cc^je^{-\kappa c}$ with $j/\kappa\le\frac{13/2}{4/7}<12$, so it decreases for $c\ge100$, and $\vartheta(c)\le\vartheta(c_0)$. For $n=0,1$ ($d=0$, $\gamma=\alpha$) the ratio is $\hat O_{00}/(M_c)_{00}\le\Lambda_n(c_0):=\hat O_{00}/(M_{c_0})_{00}$, and \cref{lem:C-minmax} gives $D_n\le A_n(c_0)c^{n+1/2}e^{-2c}$ with $n+\frac12=\iota+\frac12$ and
+\[
+A_n(c_0)=\Pi_nB_n^2\Lambda_n(c_0)\big(1+\vartheta_n(c_0)\big).
+\]
+For $n=4$ ($d=2$), $|\hat O_{ml}|\le(\hat O_{mm}\hat O_{ll})^{1/2}$ gives, for $c\ge c_0$,
+\[
+\gamma^{\!\top}\hat O\gamma\le\Big(\sum_mc^m|\alpha_m|\hat O_{mm}^{1/2}\Big)^2\le c^4\Big(\sum_mw_m|\alpha_m|\Big)^2,\qquad w_m=c_0^{m-2}\hat O_{mm}^{1/2},
+\]
+and by Cauchy--Schwarz in the inner product of $M_{c_0}$, $\sup_{\alpha\ne0}(\sum_mw_m|\alpha_m|)^2/\alpha^{\!\top}M_{c_0}\alpha=\max_{\epsilon\in\{1\}\times\{\pm1\}^2}(\epsilon\circ w)^{\!\top}M_{c_0}^{-1}(\epsilon\circ w)=:\Lambda_4(c_0)$. With $\alpha^{\!\top}M_c\alpha\ge\alpha^{\!\top}M_{c_0}\alpha$ this bounds $\delta(f)$ uniformly on $V\setminus\{0\}$, and \cref{lem:C-minmax} gives $D_4\le A_4(c_0)c^{9/2}e^{-2c}$ with $A_4(c_0)=\Pi_4B_4^2\Lambda_4(c_0)(1+\vartheta_4(c_0))$.
+\end{proof}
+
+\paragraph{The $c$-independent constants.} With $L(A)=\int_1^\infty\frac{\mathrm dt}{t^2-A}$ ($=\operatorname{artanh}\sqrt A/\sqrt A$ for $0<A<1$, $\arctan\sqrt{-A}/\sqrt{-A}$ for $A<0$) and $A_k=1-b_k^2$, the substitution $t=\sqrt{1+s^2}$ gives the closed forms
+\begin{gather*}
+n=0:\ \hat O_{00}=L(1-b_1^2)=1.964297347\ldots,\\
+n=1:\ \hat O_{00}=\frac{A_1L(A_1)-A_2L(A_2)}{A_1-A_2}=1.447896341\ldots,
+\end{gather*}
+and for $n=4$ the entries are integrals over $u=1/t\in[0,1]$ of explicit rational functions with positive denominators $\prod_k(1+(b_k^2-1)u^2)$, evaluated by rigorous quadrature (\texttt{acb.integral}) with radius $\le2\cdot10^{-10}$:
+\[
+\hat O=\begin{pmatrix}0.5548392872&0.5548392872&0.3896707015\\0.5548392872&0.7200078728&0.7200078728\\0.3896707015&0.7200078728&1.418835850\end{pmatrix}
+\]
+(the equalities $\hat O_{00}=\hat O_{01}$ and $\hat O_{11}=\hat O_{12}$ are identities). Positive definiteness of $\hat O$, $M_{c_0}$ and of $\hat O-t\,I$, $M_{c_0}-t\,I$ for the stated lower bounds $t$ of the smallest eigenvalues is certified by Sylvester's criterion in ball arithmetic. The certified values (\texttt{src/fl34/l4\_cert.py}, run as \texttt{python3 l4\_cert.py 240 100}; \texttt{certificates/fl34/l4\_cert.log}) are:
+\begin{center}\small
+\begin{tabular}{lllllllll}
+\toprule
+$n$ & $B_n$ & $C_a$ & $\lambda_O\ge$ & $\lambda_M(240)\ge$ & $\Lambda_n(240)$ & $A_n(240)$ & $\vartheta_n(100)$ & $A_n(100)$\\
+\midrule
+$0$ & $1.3$ & $1$ & $1.9623$ & $1.2508$ & $1.568917$ & $14.99898$ & $4.6\cdot10^{-23}$ & $15.02091$\\
+$1$ & $2.99$ & $0.689655$ & $1.4464$ & $0.31155$ & $4.642780$ & $117.39929$ & $1.3\cdot10^{-8}$ & $118.17849$\\
+$4$ & $6.0342857$ & $25.5867$ & $0.039410$ & $0.030140$ & $12.2985$ & $2533.2571$ & $0.0496$ & $2728.1092$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $c_0=240$ all $\vartheta_n\le3.5\cdot10^{-18}$ (for $n=4$: $\eps_1=7.9\cdot10^{-53}$, $\eps_2=3.0\cdot10^{-36}$, $\tau=4.7\cdot10^{-91}$). Rounding upwards gives the rows $[100,\infty)$ and $[240,\infty)$ of \cref{thm:Lambda}.
+
+\begin{remark}\label{rem:C-loss}
+(a) As $c_0\to\infty$ the Cauchy--Schwarz loss of the case $n=4$ disappears and $A_n\to A_n^\infty=\Pi_nB_n^2\hat O_{dd}(M_\infty^{-1})_{dd}$, i.e.\ $14.98335$, $116.84897$, $2487.2971$, against Fuchs' constants $7.0898$, $56.719$, $1209.99$. The ratios to Fuchs' constants, $2.11$, $2.06$, $2.06$, split as follows: a factor $2$ comes from $|2\Re(e^{ir}S)|^2\le4|S|^2$, which discards the oscillation of $\cos^2$, and the remaining $3$--$6\%$ from the trial family. The family itself is within $3$--$6\%$ of the certified grid values on $[40,240]$ (\texttt{src/fl34/l4\_verify.py}, \texttt{certificates/fl34/l4\_verify.log}, a high-precision check of every inequality of the chain at $c=40,120,240,300,500,1000$).
+(b) No power of $\ln c$ is lost: the window $\cosh(\beta u)$ with $\beta=bc$ has $|W_\beta(r)|\approx|\beta+ir|^{-1}$, flat up to $r\asymp c$, whereas the Kaiser window ($\beta\to0$) gives $\int\frac{\mathrm dr}{r\omega}\asymp\frac{\ln c}c$ (the factor $\kappa_K(c)$ of the remark after \cref{thm:Lambda}).
+\end{remark}
+
+% ---------------------------------------------------------------------
+\subsection{\texorpdfstring{The asymptotic regime $c\ge10^{12}$ of \cref{prop:C-forms}}{The asymptotic regime c>=1e12 of the middle-zone chains}}\label{app:proofs-tail}
+This subsection proves regime (iii) of \cref{prop:C-forms}, i.e.\ the last rows of \cref{tab:En}, for all $c\ge C_2:=10^{12}$ at once. Throughout $c\ge C_2$, $L=\ln c$, $\nu=1/c$, $R_J=2\sqrt{2cL}$, and the constants are those of \cref{lem:C-defect,lem:C-P} with $\rho=\frac12$ ($M_*$, $G_n$, $A'$, $B'$, $C'$), of \cref{lem:C-O} with $\beta=0.35$ ($\kappa_0$, $\kappa_1$, $K_1$, $K_2$, $K_3$; admissible for $\sigma\le10\sqrt c$, $c\ge204$), of \cref{thm:G22} ($M_{\mathrm{out}}=168.3$ for $n=4$, $7.60$ for $n=0$), and $|\delta X_n|\le K_Ec^{-8}$ with $K_E=2.08\cdot10^6$ ($n=4$), $667$ ($n=0$) (\cref{thm:chi}); $h=\frac{2n+1}2$, $p=8+h$, $X_0=2n+1$.
+
+\begin{lemma}[Asymptotic regime]\label{lem:C-tail}
+Let $c\ge C_2$, $n\in\{0,4\}$, $R_0\in\{6,8\}$. On every ray $s_k=a+i\sigma+2k$ with $a\in[-\frac12,\frac32]$, $R_0\le\sigma\le10\sqrt c$, form (a) of \cref{prop:C-forms} holds with
+\[
+E_4\le2.348\cdot10^{-3}\ (R_0=8),\qquad E_4\le1.939\cdot10^{-2}\ (R_0=6),\qquad E_0\le2.02\cdot10^{-8}\ (R_0=6),
+\]
+and at $s=1$ with $E^{(1)}_4\le6.904\cdot10^{-6}$, $E^{(1)}_0\le2.48\cdot10^{-8}$.
+\end{lemma}
+
+The proof runs the chains of \cref{prop:C-forms} with a $c$-dependent matching index, bounds every term by an explicit function of $c$ alone, and shows that each of these functions is non-increasing on $[C_2,\infty)$; the stated numbers are their values at $c=C_2$, certified in ball arithmetic (\texttt{src/cov/cov\_tail.py}, \texttt{certificates/cov/cov\_tail.log}).
+
+\paragraph{Step 0: geometry.} On a complex ray let $N=\lceil(\sqrt{R_J^2-\sigma^2}+\frac12)/2\rceil$; on the real ray $s_k=1+2k$ let $N=\lceil(R_J-1)/2\rceil$. Since $\sigma^2\le100c$ and $8L>100$, $R_J^2-\sigma^2\ge c(8L-100)>0$, and with $R(t)=\sqrt{(2t+\frac32)^2+\sigma^2}$:
+\begin{enumerate}[label=(G\arabic*)]
+\item\label{G1} $\Re s_N\ge\sqrt{R_J^2-\sigma^2}$, hence $|s_N|\ge R_J\ge40$, and $\Re s_{N+1}\ge z_{\min}:=R_J(1-\frac{12.5}L)^{1/2}$;
+\item\label{G2} $R(N+1)\le R_J+6\le R_b:=R_J+6.5$, $|s_j|\le R_b$ for $j\le N+1$, and $N\le N_b:=\frac{R_J}2+\frac54$;
+\item\label{G3} $\nu N^2\ge\frac{R_J^2-\sigma^2}{4c}=2L-\frac{\sigma^2}{4c}\ge2L-25$; on the real ray $\nu N^2\ge2L-\frac{R_J}{2c}$ and $1+2N\le R_J+4$;
+\item\label{G4} $|p_j|\le p_b:=R_b/c\le\frac12$ for $j\le N+1$; on complex rays $|\eta_j|\le1/\sigma\le1/R_0\le\frac16$, $R(j+1)\le R(j)+2\le(1+\frac2{R_0})R(j)$, and $\Im w=\sigma/(2c)\le5c^{-1/2}$.
+\end{enumerate}
+These follow from $2N\in[\sqrt{R_J^2-\sigma^2}+\frac12,\sqrt{R_J^2-\sigma^2}+\frac52]$ and $a\in[-\frac12,\frac32]$.
+
+\paragraph{Step 1: a monotonicity calculus.} Let $\mathfrak D$ be the set of positive non-increasing functions on $[C_2,\infty)$. It is closed under sums and products, and $g\circ f\in\mathfrak D$ if $f\in\mathfrak D$ and $g$ is positive and non-decreasing. We say that a positive function $f$ has \emph{type} $(a,b)$ if $f=c^aL^b\,D$ with $D\in\mathfrak D$; types add under products. Since $\frac{\mathrm d}{\mathrm dc}\ln(c^{-\alpha}L^\beta)=(\beta-\alpha L)/(cL)$,
+\begin{equation}\label{eq:C-type}
+\text{a finite sum of functions of types }(-\alpha_i,\beta_i)\text{ with }\alpha_i>0,\ \beta_i\le\alpha_i\ln C_2\ (=27.63\,\alpha_i)\text{ lies in }\mathfrak D .
+\end{equation}
+The basic quantities have the following types (each claim is elementary): $R_J$, $R_b=R_J(1+6.5/R_J)$, $N_b$: $(\frac12,\frac12)$; $R_J^{-1}$, $z_{\min}^{-1}$: $(-\frac12,-\frac12)$ (as $(1-12.5/L)^{-1/2}\in\mathfrak D$); $p_b$: $(-\frac12,\frac12)$; $p_b^2L$: $(-1,2)$, hence in $\mathfrak D$. The quantity $\gamma:=1-A'p_b^2\in(0,1]$ is non-decreasing, so $\gamma^{-k}\in\mathfrak D$ $(k>0)$, and
+\[
+c^{-2\gamma}=c^{-2}e^{2A'p_b^2L}\ \text{has type }(-2,0),\qquad c^{-2\gamma}e^{25\gamma}=e^{-\gamma(2L-25)}\ \text{has type }(-2,0)\ (\text{times }e^{25}).
+\]
+Further $\bar\theta:=M_*p_b^8+G_nK_Ec^{-8}/R_0$ and $\bar d:=\bar\theta/(1-\bar\theta)$ have type $(-4,4)$, and $(1-\bar\theta)^{-1}\in\mathfrak D$. Finally $\gamma R_J/(2c)$ is decreasing: with $g=R_J/c$, $g'=-\frac g{2c}(1-\frac1L)$ and $p_b=g+6.5/c$,
+\[
+\frac{\mathrm d}{\mathrm dc}\big((1-A'p_b^2)g\big)=\frac gc\Big[-\big(1-\tfrac1L\big)\frac{1-A'p_b^2-2A'gp_b}2+\frac{13A'p_b}c\Big]<0,
+\]
+since $A'p_b\le10^{-6}$; hence $e^{\gamma R_J/(2c)}\in\mathfrak D$.
+
+\paragraph{Step 2: middle chain on a complex ray.} Apply \cref{lem:C-P} with $\sigma_a=\sigma_b=\sigma$ (so the term $h\ln(\sigma_b/\sigma_a)$ vanishes); by \ref{G4} all points lie in the polydisc $(\frac12,\frac16)$, and $d_j\le\bar d$. Then
+\begin{equation}\label{eq:C-K-tail}
+K\le K_0+\eps_K,\qquad K_0=\frac{2n+1}{2R_0}+B'\Big(\frac\pi{4R_0}+\frac1{4R_0^2}\Big),\qquad \eps_K=N_b\bar d+\nu\big(A'p_b^2\,10\sqrt c+C'\big)N_b ,
+\end{equation}
+of types $(-\frac72,\frac92)$, $(-1,\frac32)$, $(-\frac12,\frac12)$, so $e^K\le e^{K_0}e^{\eps_K}$ with $e^{\eps_K}\in\mathfrak D$.
+\emph{The turning index.} $F'(t)=\frac{2(2t+3/2)h}{R(t)^2}-2\gamma\nu t$, and at a zero $\gamma\nu t^2=ht(2t+\frac32)/R^2\le\frac h2$; hence $T:=\lceil(hc/(2\gamma))^{1/2}\rceil$ exceeds the maximiser of $F$, and for $k\le T$ (using $\gamma\le1$)
+\[
+\gamma\nu k^2\le\tfrac h2+2\sqrt{h/(2c)}+\nu,\qquad e^{\gamma\nu k^2}\le e^{h/2}\eps_T,\quad \eps_T:=\exp\big(2\sqrt{h/(2c)}+\nu\big)\in\mathfrak D .
+\]
+\emph{The sum $Z_*$.} $Z_*=\sum_{k\le T}R(k)^{-h}e^{\gamma\nu k^2}\le e^{h/2}\eps_T\,\zeta_h(\sigma)$ with, for $n=4$ ($h>1$), $\zeta_h(\sigma)=\sum_{k\ge0}R(k)^{-h}\le\sigma^{-h}+\frac{I_h}2\sigma^{1-h}$, $I_h=\int_0^\infty(1+x^2)^{-h/2}\dd x=\frac{\sqrt\pi\,\Gamma((h-1)/2)}{2\Gamma(h/2)}$ (a decreasing function of $\sigma$, so $\le\zeta_h(R_0)$); and for $n=0$, $\sum_{k\le T}(2k+\frac32)^{-1/2}\le0.8165+\sqrt{2T+\frac32}$, which has type $(\frac14,0)$ because $c^{-1/4}\sqrt{2T+3/2}\le(\gamma^{-1/2}+3.5c^{-1/2})^{1/2}$.
+\emph{The defect sum.} By \cref{lem:C-defect}, $d_j\le(1-\bar\theta)^{-1}[M_*(R(j+1)/c)^8+G_nK_Ec^{-8}/R_0]$ and $R(j+1)\le(1+2/R_0)R(j)$; with $e^{F(j)}=R(j)^he^{-\gamma\nu j^2}$,
+\[
+\sum_{j<N}d_je^{F(j)}\le\mathcal A_1:=\frac{M_*(1+\frac2{R_0})^8\,\beta_r(c)\,c^{\frac{p+1}2-8}+G_nK_Ec^{-8}R_0^{-1}N_bR_b^h}{1-\bar\theta},
+\]
+where $\sum_jR(j)^pe^{-\gamma\nu j^2}\le c^{(p+1)/2}\beta_r(c)$ follows from $R(j)^p\le2^{p/2-1}[(2j+\frac32)^p+\sigma^p]$, $(2j+\frac32)^p\le2^{p-1}[(2j)^p+(\frac32)^p]$, $\sigma\le10\sqrt c$, $\sum_{j\ge0}e^{-bj^2}\le1+\frac12\sqrt{\pi/b}$ and the unimodal-sum bound $\sum_{j\ge0}j^pe^{-bj^2}\le\frac{\Gamma((p+1)/2)}{2b^{(p+1)/2}}+(\frac p{2eb})^{p/2}$ (integral plus maximum), with $b=\gamma\nu$:
+\begin{multline*}
+\beta_r=2^{\frac p2-1}\Big\{2^{p-1}\Big[2^p\Big(\tfrac12\Gamma(\tfrac{p+1}2)\gamma^{-\frac{p+1}2}+\big(\tfrac p{2e\gamma}\big)^{\frac p2}c^{-\frac12}\Big)+\big(\tfrac32\big)^p\Big(c^{-\frac{p+1}2}+\tfrac12\sqrt{\pi/\gamma}\,c^{-\frac p2}\Big)\Big]\\
++100^{\frac p2}\Big(c^{-\frac12}+\tfrac12\sqrt{\pi/\gamma}\Big)\Big\}\in\mathfrak D .
+\end{multline*}
+Here $\frac{p+1}2-8=\frac{h-7}2=-\frac54$ ($n=4$), $-\frac{13}4$ ($n=0$); so $Z_*\mathcal A_1$ is a sum of terms of types $(-\frac54,0)$, $(-\frac{21}4,\frac{11}4)$ ($n=4$) and $(-3,0)$, $(-7,\frac34)$ ($n=0$). Moreover $\sum_{j<N}d_j(j-T)^+\le N_b^2\bar d$, of type $(-3,5)$.
+\emph{The end term.} By \ref{G2}, \ref{G3}, $e^{F(N)}\le R_b^hc^{-2\gamma}e^{\gamma\sigma^2/(4c)}$. For $n=4$, $\sigma\mapsto e^{\gamma\sigma^2/(4c)}(\sigma^{-h}+\frac{I_h}2\sigma^{1-h})$ is log-convex (a product and sum of log-convex functions), so its maximum on $[R_0,10\sqrt c]$ is at an end point; at $\sigma=10\sqrt c\ge10^7$ it is $\le e^{25}(1+\frac{I_h}2)10^{-7(h-1)}<10^{-13}<R_0^{-h}$, so the maximum is at $R_0$ and is $\le e^{R_0^2/(4c)}\zeta_h(R_0)$. Hence
+\[
+e^{F(N)}Z_*\le\mathcal F:=\begin{cases}R_b^h\,c^{-2\gamma}\,e^{h/2}\eps_T\,e^{R_0^2/(4c)}\zeta_h(R_0)&(n=4),\\ R_b^{1/2}\,c^{-2\gamma}e^{25\gamma}\,e^{1/4}\eps_T\big(0.8165+\sqrt{2T+\frac32}\big)&(n=0),\end{cases}
+\]
+of types $(\frac h2-2,\frac h2)=(\frac14,\frac94)$ for $n=4$ and $(-\frac32,\frac14)$ for $n=0$.
+
+\paragraph{Step 3: matching and outer chain.} \emph{Matching.} $x_N:=R_b/(0.6c)$, $y_N:=20/R_J$ bound $|p|/0.6$ and $20|\eta|$ at $s_N,s_{N+1}$. Since $a^{(n)}_{00}=a^{(n)}_{10}=a^{(n)}_{01}=0$ (the support $\mathcal S$ in \S\ref{sec:weight}), the majorant of \cref{lem:C-J} can be written on the polydisc $(0.6,\frac1{20})$ as $|F_n|\le\phi(x,y):=\sum_{b\ge2}f_{0b}y^b+\Phi_1xy+\Phi_2x^2+2T_J(x^2+y^2)$ with non-negative DFT majorants $f_{ab}$ ($\Phi_1=\sum_{a,b\ge1}f_{ab}$, $\Phi_2=\sum_{a\ge2}f_{a0}$; \texttt{certificates/r12/r12\_junction\_\{0,4\}.pkl}, $T_J\le4.5\cdot10^{-15}$). With $\bar\phi=\phi(x_N,y_N)$ (and $x_Ny_N=20/(0.6c)$) the matching jump obeys
+\[
+\delta D:=2\bar\phi+2K_Ec^{-8}(L+7),\qquad |u_N|\le U_N:=e^{\delta D}\big(U^{\mathrm{out}}_N+\delta D\big),
+\]
+because $1+u_N=(1+u^{\mathrm{out}}_N)e^{\Delta}$ with $|\Delta|\le\delta D$ and $|e^\Delta-1|\le|\Delta|e^{|\Delta|}$. The terms of $\bar\phi$ have types $(-\frac b2,-\frac b2)$ $(b\ge2)$, $(-1,0)$, $(-1,1)$, so $\delta D$ is a sum of terms of type $(-1,1)$ or better.
+\emph{Outer chain from $k_s=N$.} By \ref{G1}, at $s_{N+1}$ one has $x=\Re s\ge z_{\min}$, $|s|\ge R_J$ and $\vartheta=Xc/|s|^2\le\bar\vartheta:=X_0/(8L)<1$, so by \cref{lem:C-O} $\ell(s_{N+1})\le\bar\ell$ with
+\begin{multline*}
+c\,\bar\ell=-\kappa_0z_{\min}(1-\bar\vartheta)+\frac{\kappa_1}2+\frac c{2R_J^2(1-1/R_J)}+\frac{1.3\,\nu}{3(1-0.35^2)^{3/2}}\\
++\frac{c(\frac83K_1+16K_3)}{(R_J-2)^3}+\frac{8K_2c}{(R_J-2)^2}+\frac{c\,\theta_o}{1-\theta_o},\qquad\theta_o=\frac{16M_{\mathrm{out}}}{R_J^4}.
+\end{multline*}
+Every term on the right is non-increasing in $c$ ($z_{\min}$ and $1-\bar\vartheta$ increase; $c/R_J^2=1/(8L)$; the others have negative types), so $c\bar\ell\le(c\bar\ell)(C_2)<0$ for all $c\ge C_2$. Since $\ell$ decreases in $x$ for $\vartheta\le1$, $T_+=0$. The index $J$ of the first point with $\Re w>1+\nu$ satisfies $J-N\le c+10$; beyond $J$, $|s|\ge2c$ and $\bar d_J\le M_{\mathrm{out}}c^{-4}(1+10^{-40})$. For the tail lemma at $\Re w\ge t=1+\nu$, $|\Im w|\le\xi=5c^{-1/2}$: $|\zeta|\le(t+\sqrt{1+t^2-\xi^2})^{-1}\le(1+\sqrt{2-25/C_2})^{-1}$ uniformly in $c\ge C_2$, and the remaining terms of $\ln\bar m$ (\cref{lem:C-O}) are $\frac1{2c-1}+2\nu a_1+\frac{\nu^2}3+2\nu K_{2,a}+2\nu^2K_{3,a}$ with $a_1$ evaluated at $t-\nu=1$, all non-increasing; hence $\bar m\le0.1716<0.18$ for all $c\ge C_2$, and $U_*\le2\bar d_J/(1-\bar m)\le U_\bullet:=4.0004M_{\mathrm{out}}c^{-4}$. Therefore
+\begin{gather*}
+S_{\mathrm{out}}\le D'\Big[\tfrac12\Big(\frac1{2R_J^2}+\frac1{6z_{\min}^3}\Big)+\frac{1+0.5/R_J}{2R_J^3}\Big]+(c+10)U_\bullet,\qquad D'=\frac{16M_{\mathrm{out}}}{1-16M_{\mathrm{out}}/R_J^4},\\
+U^{\mathrm{out}}_N\le\frac{D'(R_J^{-4}+\frac1{6z_{\min}^3})+U_\bullet}{1-S_{\mathrm{out}}},\qquad L_{\mathrm{tail}}\le\frac{16.0016M_{\mathrm{out}}(\frac1{16c^4}+\frac1{48c^3})}{(1-\bar m-\bar mU_\bullet)(1-U_\bullet)},
+\end{gather*}
+($I/2\le1/(6z_1^3)$ and $r_1\ge R_J$ in the formulas of \cref{prop:C-forms}; $L_{\mathrm{tail}}$ bounds $\sum_{k\ge J}-\ln(1-|u_k|)$ via $\sum|u_k|\le\sum d_k/(1-\bar m-\bar mU_*)$ and $\sum_{k\ge J}d_k\le16M_{\mathrm{out}}(1+10^{-4})\sum_{j\ge0}(2c+2j)^{-4}$). All these have types $(-1,-1)$, $(-\frac32,-\frac32)$, $(-2,-2)$, $(-3,0)$ or better, and $L_{\mathrm{out}}\le S_{\mathrm{out}}/(1-2S_{\mathrm{out}})+L_{\mathrm{tail}}$ is a non-decreasing function of members of $\mathfrak D$.
+\emph{Spread.} Integrating $\phi$ along the radius from $40$ to $r=|s_N|\le R_b$ and along the arc $|s|=r$ (length $\le r(\frac\pi2+0.01)$, on which $\phi\le\bar\phi$ since $|s|=r\ge R_J$), and using $20^b\,40^{1-b}/(b-1)=40/(2^b(b-1))$,
+\begin{multline*}
+|D_n(s_N)-\Gamma_n|\le\underbrace{\sum_{b\ge2}\frac{40f_{0b}}{2^b(b-1)}+20T_J}_{c\text{-independent}}\\
++R_b\big(\tfrac\pi2+0.01\big)\bar\phi+\frac{20\Phi_1R_b}{0.6c}+\frac{(\Phi_2+2T_J)R_b^3}{1.08\,c^2}+2K_Ec^{-8}(L+7),
+\end{multline*}
+whose $c$-dependent terms have types $(-\frac12,\frac32)$, $(-\frac12,\frac12)$, $(-\frac12,\frac32)$, $(-8,1)$ or better.
+
+\paragraph{Step 4: assembly on complex rays.} By \cref{lem:Rstar},
+\[
+S\le e^{K_0}e^{\eps_K}\Big[Z_*\mathcal A_1+N_b^2\bar d+U_N\big(\mathcal F+N_b\big)\Big],\qquad E\le\frac S{1-2S}+L_{\mathrm{out}}+|D_n(s_N)-\Gamma_n|.
+\]
+Expanding $U_N(\mathcal F+N_b)$ into products, its terms have types $(-\frac32,-\frac32)+(\frac14,\frac94)$, $(-1,1)+(\frac14,\frac94)=(-\frac34,\frac{13}4)$, $(-\frac32,-\frac32)+(\frac12,\frac12)$, $(-1,1)+(\frac12,\frac12)=(-\frac12,\frac32)$ for $n=4$, and better ones for $n=0$, multiplied by $e^{\delta D}\in\mathfrak D$. By \eqref{eq:C-type} every bracket, hence $S$, $E$ and the side conditions $S<\frac12$, $S_{\mathrm{out}}<\frac12$, are non-increasing (resp.\ preserved) on $[C_2,\infty)$, and the values at $c=C_2$ are the stated bounds (\texttt{cov\_tail.log}; for $n=4$, $R_0=8$ the dominant term is $e^K Z_*\mathcal A_1\le2.33\cdot10^{-3}$ with $e^K\le3.98$, followed by the $c$-independent spread $6.60\cdot10^{-6}$).
+
+\paragraph{Step 5: the real ray.} (i) $u_0=X_nY_7(1)/Y_7(3)-1$ and $g(\nu')=(X_7/\rho_0-1)/\nu'$ is holomorphic in $|\nu'|\le0.01$ with $u_0|_{\nu'=0}=0$ (since $P_4(3)/P_4(1)=9$), so by the maximum principle $|u_0|\le G_r\nu+K_Ec^{-8}/\rho_l$ with $G_r=\max_{|\nu'|=0.01}|g|$ and $\rho_l\ge\frac12$ a lower bound of $|\rho_0|$ on $|\nu'|\le0.01$: type $(-1,0)$. (ii) The two exact forward steps at $s=3,5$ use $\ln\mu$ and the defect on the ball $p\in[0,s/C_2]$, which contains $[0,s/c]$ for every $c\ge C_2$; since the step map $U\mapsto(d+U)/(\mu_{\mathrm{lo}}(1-U))$ is increasing in $d$ and $U$ and decreasing in $\mu_{\mathrm{lo}}$, $u_2\le c^{-1}D$ with $D\in\mathfrak D$. (iii) With $s_f=0.8\sqrt{X_0c}$, $K_f=(s_f-1)/2$ and $d_f=(M_*(s_f/c)^8+G_nK_Ec^{-8}/7)/(1-\bar\theta)$ (type $(-4,0)$), $\bar u=u_2+K_fd_f$ has type $(-1,0)$. The forward condition $\ln\mu_{\mathrm{lo}}(s_f)\ge-\ln(1-d_f)-\ln(1-\bar u)$, with $\ln\mu_{\mathrm{lo}}(s_f)=-\frac{s_f+1}c+\frac{X_0}{s_f+1}-A'(\frac{s_f+1}c)^3-\frac{B'}{(s_f-2)^2}-C'\nu$, holds for all $c\ge C_2$ once it holds at $C_2$: $\sqrt c$ times the left side is non-decreasing ($\sqrt c/(s_f+1)$ increases, $(s_f+1)/\sqrt c$ decreases, the other terms have negative types) and $\sqrt c$ times the right side is non-increasing. The forward contribution $L_{\mathrm{fwd}}=\sum_{k<2}-\ln(1-u_{k+1})+K_f(-\ln(1-\bar u))$ has type $(-\frac12,0)$. (iv) On $[K_f,N]$ \cref{lem:Rstar} with $F(t)=h\ln(1+2t)-\gamma\nu t^2$ gives $S_r\le e^{K_r}[Z_r\mathcal A_r+N_b^2\bar d+U_N(\mathcal F_r+N_b)]$ with $K_r=\frac{B'}{2(s_f-1)}+N_b\bar d$,
+\[
+Z_r=\begin{cases}e^{h/2}\eps_T\big(s'^{-h}+\frac{s'^{1-h}}{2(h-1)}\big),\ s'=s_f-2,&\text{type }(\frac{1-h}2,0),\\ e^{1/4}\eps_T\sqrt{2T+1},&\text{type }(\frac14,0),\end{cases}\qquad \mathcal F_r=(R_J+4)^hc^{-2\gamma}e^{\gamma R_J/(2c)}Z_r,
+\]
+$\mathcal A_r=1.01M_*c^{-8}\beta_r'+G_nK_Ec^{-8}N_bR_b^h/7$, $\beta_r'=2^p[\frac12\Gamma(\frac{p+1}2)(c/\gamma)^{\frac{p+1}2}+(\frac{pc}{2e\gamma})^{p/2}](1+\frac{1.5}{K_f'})^p$, $K_f'=\frac{s_f}2-2$, of type $(\frac{p+1}2,0)$ (it bounds $\sum_{j\ge K_f}s_{j+1}^8(1+2j)^he^{-\gamma\nu j^2}$, as in Step 2; $1.01\ge(1-\bar\theta)^{-1}$). The products have types $(-3,0)$ (both $n$), $(-3,5)$, and for $U_N(\mathcal F_r+N_b)$ at worst $(-\frac12,\frac32)$ and $(-\frac34,\frac{13}4)$. The outer chain and the spread on $\sigma=0$ are bounded by the expressions of Step 3. Hence $E^{(1)}\le L_{\mathrm{fwd}}+S_r/(1-2S_r)+L_{\mathrm{out}}+|D_n(s_N)-\Gamma_n|$ is non-increasing, with the stated values at $C_2$.\hfill$\square$
+
+\begin{remark}[The partner mode]\label{rem:C-tail1}
+The same proof gives the asymptotic row of \cref{thm:DIId}, namely $E_1\le6.90\cdot10^{-7}$ for $c\ge10^{12}$ and $R_0=6$, with the following changes: $n=1$, $h=\frac32$ (the branch $h>1$ of Step 2), $K_E=5650$ (\cref{lem:C-chi1}), the $n=1$ constants of \cref{app:proofs-partner}, the Stirling remainder $e_G$ of the gauge added to $\delta D$ ($2e_G(R_J/2)$) and to the spread ($e_G(40)+e_G(R_J/2)$; $e_G$ is decreasing), and no real ray (script \texttt{src/pt2/pt2\_tail.py}, log \texttt{certificates/pt2/pt2\_tail.log}). The only structural difference is that for $h=\frac32$ the maximum over $\sigma$ in the end term is attained at $\sigma=10\sqrt c$; the corresponding bound $R_b^hc^{-2\gamma}e^{25\gamma}e^{h/2}\eps_T\zeta_h(10\sqrt c)$ has type $(\frac34,\frac34)+(-2,0)+(-\frac14,0)=(-\frac32,\frac34)$ and is again non-increasing.
+\end{remark}
+
+% ---------------------------------------------------------------------
+\subsection{\texorpdfstring{Proof of \cref{thm:A}}{Proof of the convergence theorem}}\label{app:proofs-conv}
+Throughout, $n\in\{0,4\}$, $\lambda^2\ge1000$ (so $\eps\le10^{-3}$, $\Delta_n\ge4\pi$ by \cref{lem:gap}), $\varphi_n$ are the Hermite functions of \S\ref{sec:setup} (so $\int_\R\varphi_n(x)e^{2\pi ixy}\dd x=i^n\varphi_n(y)=\varphi_n(y)$ for all $y\in\C$), $q_\eps[u]=\int_{-\lambda}^\lambda((1-\eps x^2)|u'|^2+4\pi^2x^2|u|^2)$, $\|u\|_q=(q_\eps[u]+\|u\|^2)^{1/2}$, $\langle x\rangle=(1+x^2)^{1/2}$, and $C$ denotes constants independent of $\lambda$. Recall from the proof of \cref{lem:quasimode} that for $f\in C^2[-\lambda,\lambda]$ and $c_m=\langle f,\psi_m\rangle$,
+\begin{equation}\label{eq:C-spec-id}
+q_\eps[f]=\sum_mE_m|c_m|^2,\qquad\|(A_\eps-E)f\|^2=\sum_m|E_m-E|^2|c_m|^2
+\end{equation}
+(integration by parts; the boundary terms carry the factor $1-\eps x^2$, which vanishes at $\pm\lambda$).
+
+\emph{Step 1 (quasimodes in the form norm).} Let $f_n=\varphi_n|_{[-\lambda,\lambda]}$, $c_n=\langle f_n,\psi_n\rangle$, where the sign of $\psi_n$ is chosen so that $c_n\ge0$ (by Step 4 below $\psi_n(0)\to\varphi_n(0)>0$, so for large $\lambda$ this is the normalisation of \ref{F1}), $u_n=f_n-c_n\psi_n$. Since $(A_\eps-E^0_n)f_n=\eps(x^2\varphi_n')'$ has norm $\le\rho_n$, \eqref{eq:C-spec-id} gives $\sum_{m\ne n}|c_m|^2\le\rho_n^2/\Delta_n^2$ and
+\begin{gather*}
+\|u_n\|_q^2=\sum_{m\ne n}(E_m+1)|c_m|^2\le\rho_n^2\frac{E^0_n+\Delta_n+1}{\Delta_n^2}=O(\eps^2),\\
+0\le1-c_n\le1-c_n^2\le\tau_n+\frac{\rho_n^2}{\Delta_n^2}=O(\eps^2),
+\end{gather*}
+where $\tau_n=\int_{|x|>\lambda}\varphi_n^2$ and we used that $(E+1)/(E-E^0_n)^2\le(E^0_n+\Delta_n+1)/\Delta_n^2$ whenever $E\ge0$, $|E-E^0_n|\ge\Delta_n$. In particular $\|\psi_n-f_n\|\le\delta_n=O(\eps)$ (\cref{lem:quasimode}).
+
+\emph{Step 2 (Agmon bound).} For $a\ge0$ let $X_a=\sqrt{E_n+a^2+1}/(2\pi)$. Then
+\[
+\|e^{a\langle x\rangle}\psi_n\|^2\le\mathcal A_a(n):=(E_n+a^2+1)\exp\big(2a\sqrt{1+X_a^2}\big),
+\]
+which is bounded uniformly in $\lambda$ because $E_n\to E^0_n$. Indeed, with $\Phi=a\langle x\rangle$ ($|\Phi'|\le a$), integrating $((1-\eps x^2)\psi_n')'=(4\pi^2x^2-E_n)\psi_n$ against $e^{2\Phi}\psi_n$ (no boundary terms) gives $\int(1-\eps x^2)((e^\Phi\psi_n)')^2=\int\big((1-\eps x^2)\Phi'^2+E_n-4\pi^2x^2\big)e^{2\Phi}\psi_n^2$, hence $\int(4\pi^2x^2-E_n-a^2)e^{2\Phi}\psi_n^2\le0$. The factor is $\ge1$ for $|x|\ge X_a$ and $\ge-(E_n+a^2)$ for $|x|<X_a$, where $e^{2\Phi}\le e^{2a\sqrt{1+X_a^2}}$; with $\|\psi_n\|=1$ the bound follows. Consequently $\|\langle x\rangle^m\psi_n\|\le(m/e)^m\mathcal A_1(n)^{1/2}$.
+
+\emph{Step 3 ($\mu_n$ and $I_n$).} By \ref{F2}, $\mu_n=\sqrt{\lambda_n(c)}$ and $0<1-\mu_n\le D_n(c)=O(c^{n+1/2}e^{-2c})$ (\cref{thm:Lambda}); $I_n=\mu_n\psi_n(0)$ (\cref{lem:h0}) and $|I_n|\le\sqrt{2\lambda}$. Let $I_n^\infty=\int_\R\varphi_n$. For an even $u\in C^1[-\lambda,\lambda]$, averaging $|u(x)|\le|u(y)|+\int_0^{1/2}|u'|$ over $y\in[0,\frac12]$ and using $1-\eps x^2\ge\frac34$ on $[0,\frac12]$, and Cauchy--Schwarz with the weight $4\pi^2x^2$ on $[\frac12,\lambda]$,
+\begin{equation}\label{eq:C-int-u}
+\Big|\int_0^\lambda u\Big|\le\tfrac12\sup_{[0,1/2]}|u|+\frac{q_\eps[u]^{1/2}}{\sqrt2\,\pi}\le\Big(1+\frac1{\sqrt3}+\frac1{\sqrt2\,\pi}\Big)\|u\|_q\le2\|u\|_q .
+\end{equation}
+Since $\psi_n-f_n=(1-c_n)\psi_n-u_n$, we get $|I_n-I_n^\infty|\le(1-c_n)\sqrt{2\lambda}+4\|u_n\|_q+\int_{|x|>\lambda}|\varphi_n|=O(\eps)$.
+
+\emph{Step 4 (uniform convergence on a complex neighbourhood of $[0,1]$).} Let $\Omega=\{y\in\C:\operatorname{dist}(y,[0,1])\le\frac12\}$. By \ref{F1}, \ref{F2}, $\mu_n\psi_n(y)=\int_{-\lambda}^\lambda\psi_n(x)e^{2\pi ixy}\dd x$ for all $y\in\C$ (both sides are entire and agree on $[-\lambda,\lambda]$), so with $g_n=\psi_n-f_n$ on $[-\lambda,\lambda]$,
+\[
+\mu_n\psi_n(y)-\varphi_n(y)=\int_{-\lambda}^\lambda g_n(x)e^{2\pi ixy}\dd x-\int_{|x|>\lambda}\varphi_n(x)e^{2\pi ixy}\dd x .
+\]
+For $|\Im y|\le\frac12$, $|e^{2\pi ixy}|\le e^{\pi|x|}$; by Cauchy--Schwarz ($\|e^{-\pi|x|}\|_{L^2(\R)}=\pi^{-1/2}$) and the interpolation $\|e^{2\pi|x|}g\|^2\le\|g\|\,\|e^{4\pi|x|}g\|$,
+\[
+\Big|\int_{-\lambda}^\lambda g_ne^{2\pi ixy}\Big|\le\pi^{-1/2}\Big(\delta_n\big(\mathcal A_{4\pi}(n)^{1/2}+\|e^{4\pi\langle x\rangle}\varphi_n\|_{L^2(\R)}\big)\Big)^{1/2}=O(\eps^{1/2}),
+\]
+and the second integral is $\le\int_{|x|>\lambda}|\varphi_n|e^{\pi|x|}$, a Gaussian tail. Since $\psi_n-\varphi_n=[(\mu_n\psi_n-\varphi_n)-(\mu_n-1)\varphi_n]/\mu_n$ and $\sup_\Omega|\varphi_n|<\infty$, we get $\sup_\Omega|\psi_n-\varphi_n|=O(\eps^{1/2})$; the same interpolation with $e^{\langle x\rangle}$ gives $\|e^{\langle x\rangle}(\psi_n-\varphi_n)\|_{L^2(0,\lambda)}=O(\eps^{1/2})$. Let $h_\infty=I_0^\infty\varphi_4-I_4^\infty\varphi_0$ (the function of \cref{lem:hermite}) and $\eta=h_\lambda-h_\infty$ as entire functions:
+\[
+\eta=(I_0-I_0^\infty)\psi_4+I_0^\infty(\psi_4-\varphi_4)-(I_4-I_4^\infty)\psi_0-I_4^\infty(\psi_0-\varphi_0).
+\]
+By Steps 2--4 and $\sup_\Omega|\psi_n|\le\mu_n^{-1}\int|\psi_n|e^{\pi|x|}\le C$, $\sup_\Omega|\eta|=O(\eps^{1/2})$ and $\|e^{\langle x\rangle}\eta\|_{L^2(0,\lambda)}=O(\eps^{1/2})$.
+
+\emph{Step 5 (the weight $W$).} Let $D(s)=M_h(s)-M_\infty(s)$ with $M_\infty(s)=\int_0^\infty h_\infty x^{s-1}\dd x=\frac2{\sqrt3}g(s)$ (\cref{lem:hermite}). By \eqref{eq:W-R},
+\[
+W(z)-\tfrac2{\sqrt3}=\tfrac12\Big[\frac{D(s)}{g(s)}+\frac{D(1-s)}{g(1-s)}\Big]=\tfrac12\Big[\frac{G(s)}s+\frac{G(1-s)}{1-s}\Big],\qquad G(s):=D(s)\frac s{g(s)} .
+\]
+$G$ is entire: $D$ has at most simple poles at $s=0,-2,-4,\dots$ (both Mellin transforms of even functions), and $D(1)=M_h(1)-M_\infty(1)=\frac12\int h_\lambda-0=0$; while $s/g(s)=2/((s-1)\pi^{-s/2}\Gamma(\frac s2))$ has simple zeros at $0,-2,-4,\dots$ and a simple pole only at $s=1$. Fix an odd integer $R'=2N+1\ge3$; then $\gamma(R'):=\sup_{|s|=R'}|s/g(s)|<\infty$, and the circle $|s|=R'$ keeps distance $\ge1$ from the even integers. For $\Re s>0$, $D(s)=\int_0^\lambda\eta x^{s-1}\dd x-\int_\lambda^\infty h_\infty x^{s-1}\dd x$. With $J=N+1$ and the even Taylor polynomial $T_J\eta=\sum_{j<J}\eta^{(2j)}(0)x^{2j}/(2j)!$,
+\[
+\int_0^1\eta\,x^{s-1}\dd x=\sum_{j<J}\frac{\eta^{(2j)}(0)}{(2j)!\,(s+2j)}+\int_0^1(\eta-T_J\eta)x^{s-1}\dd x
+\]
+continues the first piece to $\Re s>-2J$. By Cauchy's estimates on discs of radius $\frac12$ centred in $[0,1]$, $|\eta^{(m)}(\xi)|/m!\le2^m\sup_\Omega|\eta|$ for $\xi\in[0,1]$. Since $\eta$ is even, its odd derivatives vanish at $0$ and $T_J\eta$ is its Taylor polynomial of degree $2J-1$; by Taylor's formula with Lagrange remainder, for each $x\in[0,1]$ there is $\xi\in[0,x]$ with $\eta(x)-T_J\eta(x)=\eta^{(2J)}(\xi)x^{2J}/(2J)!$, so $|\eta-T_J\eta|\le4^J\sup_\Omega|\eta|\,x^{2J}$ on $[0,1]$. (The Taylor series itself need not converge on $[\frac12,1]$.) On $|s|=R'$ we have $|s+2j|\ge1$ and $\Re s+2J\ge1$, so this piece is at most $(\frac{4^J-1}3+4^J)\sup_\Omega|\eta|\le\frac{4^{J+1}}3\sup_\Omega|\eta|$. Next, $\int_1^\lambda|\eta|x^{R'-1}\le\|x^{R'}\eta\|_{L^2(0,\lambda)}\le(R'/e)^{R'}\|e^{x}\eta\|_{L^2(0,\lambda)}$, and $\int_\lambda^\infty|h_\infty|x^{R'-1}\dd x$ is a Gaussian tail. Hence $\sup_{|s|=R'}|D|=O(\eps^{1/2})$, and by the maximum principle $\sup_{|s|\le R'}|G|\le\gamma(R')\sup_{|s|=R'}|D|=O(\eps^{1/2})$. Consequently, for every compact $K\subset\C\setminus\{\pm\frac i2\}$ (choose $R'\ge\sup_K(|z|+1)$ and $\beta=\inf_K\min(|s|,|1-s|)>0$),
+\begin{equation}\label{eq:C-WK}
+\sup_K\Big|W-\tfrac2{\sqrt3}\Big|\le\frac1\beta\sup_{|s|\le R'}|G|\le\frac{\gamma(R')}\beta\sup_{|s|=R'}|D|=O(\eps^{1/2}).
+\end{equation}
+
+\emph{Step 6 (the remainder $R$ on compact sets).} For $0<u<1/\lambda$ with $\lambda/u\notin\Z$, apply the Euler--Maclaurin formula with periodic Bernoulli functions $\widetilde B_k(t)=B_k(\{t\})$ (DLMF 2.10.1, 24.8.1) to $t\mapsto h_\lambda(tu)$ on $[0,\lambda/u]$, which is smooth there; since $h_\lambda$ is even, its odd derivatives vanish at $0$, and $B_k=0$ for odd $k\ge3$, so the only boundary term at $0$ is $-\frac12h_\lambda(0)$; since $\int_0^\lambda h_\lambda=0$, the integral term $u^{-1}\int_0^\lambda h_\lambda$ vanishes; and $h_\lambda=0$ beyond $\lambda$. Hence
+\begin{multline*}
+S(u):=\sum_{n\ge1}h_\lambda(nu)=-\frac{h_\lambda(0)}2+\sum_{k=1}^K\frac{(-1)^k}{k!}\widetilde B_k\Big(\frac\lambda u\Big)u^{k-1}h_\lambda^{(k-1)}(\lambda)\\
++\frac{(-1)^{K+1}}{K!}u^{K-1}\int_0^\lambda\widetilde B_K\Big(\frac xu\Big)h_\lambda^{(K)}(x)\dd x,
+\end{multline*}
+where $h^{(k)}_\lambda(\lambda)$ are one-sided derivatives. (For $K=1$ and $h\equiv1$ on $[0,\lambda]$ this is $\lfloor\lambda/u\rfloor=\frac\lambda u-\{\frac\lambda u\}$; the general case follows by integrating by parts with $\widetilde B_{k+1}'=(k+1)\widetilde B_k$.) Inserting this into $R_G(s)=\int_0^{1/\lambda}u^{s-1}S(u)\dd u$ $(\Re s>0)$ and substituting $u=\lambda/w$,
+\begin{gather*}
+R_G(s)=-\frac{h_\lambda(0)\lambda^{-s}}{2s}+\sum_{k=1}^K\frac{(-1)^k}{k!}h_\lambda^{(k-1)}(\lambda)\lambda^{s+k-1}\mathcal G_k(s+k,\lambda^2)+\mathrm{Rem}_K(s),\\
+\mathcal G_k(a,X)=\int_X^\infty w^{-a}\widetilde B_k(w)\dd w,
+\end{gather*}
+with $|\mathrm{Rem}_K(s)|\le\frac{\|\widetilde B_K\|_\infty}{K!}\|h_\lambda^{(K)}\|_{L^1(0,\lambda)}\frac{\lambda^{-(\Re s+K-1)}}{\Re s+K-1}$, the integral defining $\mathrm{Rem}_K$ being holomorphic in $\Re s>1-K$. Integrating by parts $j$ times, $\mathcal G_k(a,X)=-\sum_{i=1}^j\frac{(a)_{i-1}}{(k+1)_i}X^{-a-i+1}\widetilde B_{k+i}(X)+\frac{(a)_j}{(k+1)_j}\mathcal G_{k+j}(a+j,X)$ (Pochhammer symbols), which continues $\mathcal G_k$ to $\Re a>1-j$ with $|\mathcal G_k(a,X)|\le C(a,k,j)X^{1-\Re a}$ for $X\ge1$, locally uniformly in $a$. Thus the formula continues $R_G$ to $\Re s>1-K$ (with the single pole $s=0$), and it remains to bound the three kinds of terms.
+\begin{itemize}
+\item $|h_\lambda(0)|=O(c^{9/2}e^{-2c})$ (\cref{lem:h0}).
+\item \emph{Derivatives in the interior.} Differentiating $\mu_n\psi_n(y)=\int\psi_n(x)e^{2\pi ixy}\dd x$,
+\[
+\sup_\R|\psi_n^{(K)}|\le\mu_n^{-1}(2\pi)^K\int|x|^K|\psi_n|\le\mu_n^{-1}(2\pi)^K\sqrt\pi\,\|\langle x\rangle^{K+1}\psi_n\|,
+\]
+which is bounded by Step 2; hence $\|h_\lambda^{(K)}\|_{L^1(0,\lambda)}\le C_K\lambda^{3/2}$ (using $|I_n|\le\sqrt{2\lambda}$).
+\item \emph{Values at the edge.} Integrating $((1-\eps x^2)\psi_n')'=(4\pi^2x^2-E_n)\psi_n$ from $x$ to $\lambda$ and using $1-\eps x^2\ge(\lambda-x)/\lambda$ gives $|\psi_n'(x)|\le\lambda(4\pi^2\lambda^2+E_n)(\lambda-x)^{-1/2}\|\psi_n\|_{L^2(\lambda-1,\lambda)}$ on $[\lambda-1,\lambda)$; choosing $x_0\in[\lambda-1,\lambda]$ with $|\psi_n(x_0)|\le\|\psi_n\|_{L^2(\lambda-1,\lambda)}$ and integrating, $|\psi_n(\lambda)|\le(1+2\lambda(4\pi^2\lambda^2+E_n))e^{-(\lambda-1)}\mathcal A_1(n)^{1/2}$. Differentiating the equation $k$ times at $x=\lambda$, where $1-\eps x^2=0$ and its derivative is $-2/\lambda\ne0$, expresses $\psi_n^{(k+1)}(\lambda)$ through $\psi_n^{(j)}(\lambda)$, $j\le k$, with coefficients polynomial in $\lambda$; hence $|h_\lambda^{(k)}(\lambda)|\le P_k(\lambda)e^{-\lambda}$ with polynomials $P_k$.
+\end{itemize}
+Let $K_0\subset\C\setminus\{\pm\frac i2\}$ be compact, $|s|,|1-s|\le B'$ and $\ge\beta>0$ on $K_0$, and $N\ge1$. Taking $K\ge N+B'+4$ above, the three kinds of terms are $O(e^{-c}\lambda^{B'})$, $O(P(\lambda)e^{-\lambda})$ and $O(\lambda^{3/2}\lambda^{1+B'-K})=O(\lambda^{-N})$ on $\{\Re s\ge-B'\}$, for $s$ and for $1-s$. Since $R=-\frac12[R_G(s)+R_G(1-s)]$ (\cref{lem:decomp}),
+\begin{equation}\label{eq:C-RK}
+\sup_{K_0}|R|\le C_{K_0,N}\lambda^{-N}\qquad(\lambda\ge\lambda_{K_0,N}).
+\end{equation}
+
+\begin{proof}[Proof of \cref{thm:A}]
+Let $K\subset\{|z|\le\rho_0\}$ and $\Gamma=\{|z|=\rho\}$ with $\rho=\rho_0+1$; $\Gamma$ avoids $\pm\frac i2$. By \cref{lem:decomp}(ii), \eqref{eq:C-WK} and \eqref{eq:C-RK} (with $N=1$) applied to the compact set $\Gamma$,
+\[
+\sup_\Gamma\Big|F_\lambda-\tfrac2{\sqrt3}\Xi\Big|\le\sup_\Gamma\Big|W-\tfrac2{\sqrt3}\Big|\sup_\Gamma|\Xi|+\sup_\Gamma|R|\le C_K\eps^{1/2}\qquad(\lambda\ge\lambda_K).
+\]
+Since $F_\lambda-\frac2{\sqrt3}\Xi$ is entire, the maximum principle gives the same bound on $\{|z|\le\rho\}\supset K$, including near $\pm\frac i2$. If $D$ is a bounded Jordan domain with $\Xi\ne0$ on $\partial D$, then $\min_{\partial D}|\Xi|>0$, and for $\lambda\ge\lambda_D$ the bound on a disc containing $\overline D$ gives $|F_\lambda-\frac2{\sqrt3}\Xi|<\frac2{\sqrt3}|\Xi|$ on $\partial D$, so Rouch\'e's theorem gives the counting statement.
+\end{proof}
+In the compact zone $\ZI(R_0)$ the explicit rate $\eps$ is given by \cref{thm:G3}; the proof above is qualitative (the constant $\mathcal A_{4\pi}(4)$ is of size $e^{64}$) and is used only where a qualitative statement suffices.

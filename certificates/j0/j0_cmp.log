@@ -1,0 +1,10 @@
+n=4 c=150      r=40      : old phi_2 <= 1.829e-06   new phi <= 1.829e-06   leading term 4.883e-07   ratio old/new = 1
+n=4 c=1e+03    r=40      : old phi_2 <= 6.217e-07   new phi <= 6.217e-07   leading term 4.883e-07   ratio old/new = 1
+n=4 c=1e+03    r=235.1   : old phi_2 <= 1.552e-09   new phi <= 1.552e-09   leading term 4.093e-10   ratio old/new = 1
+n=4 c=1e+06    r=1.051e+04: old phi_2 <= 1.117e-16   new phi <= 1.090e-16   leading term 1.023e-16   ratio old/new = 1.03
+n=4 c=1e+12    r=1.487e+07: old phi_2 <= 5.483e-24   new phi <= 2.558e-29   leading term 2.558e-29   ratio old/new = 2.14e+05
+n=0 c=150      r=40      : old phi_2 <= 1.701e-08   new phi <= 1.701e-08   leading term 1.139e-08   ratio old/new = 1
+n=0 c=1e+03    r=40      : old phi_2 <= 1.743e-09   new phi <= 1.743e-09   leading term 1.709e-09   ratio old/new = 1
+n=0 c=1e+03    r=235.1   : old phi_2 <= 1.690e-10   new phi <= 1.690e-10   leading term 8.419e-12   ratio old/new = 1
+n=0 c=1e+06    r=1.051e+04: old phi_2 <= 4.805e-19   new phi <= 9.465e-20   leading term 9.413e-20   ratio old/new = 5.08
+n=0 c=1e+12    r=1.487e+07: old phi_2 <= 7.717e-25   new phi <= 3.328e-35   leading term 3.328e-35   ratio old/new = 2.32e+10

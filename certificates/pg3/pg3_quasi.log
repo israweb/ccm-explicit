@@ -1,0 +1,12 @@
+<B phi_1, phi_m> : {1: -7/4, 3: 0, 5: sqrt(30)/2, 7: 0, 9: 0, 11: 0, 13: 0}
+E1 = -7/4;  residual identity check = 0;  <phi^1,phi_1> = 0
+rho = ||(B-E1)phi^1|| = 5*sqrt(471)/(32*pi) = 1.07939550926;   ||phi^1||^2 = 15/(512*pi**2) = 0.00296839405202
+phi^1 * exp(pi x^2) = -2**(1/4)*x*(16*pi**2*x**4 - 40*pi*x**2 + 15)/(32*sqrt(pi))
+phi_1 = 2*2**(1/4)*sqrt(pi)*x*exp(-pi*x**2)
+N1*Wm(z,eps) = W0*(1 + eps*w1(z)),  W0 = 2**(1/4)*sqrt(pi) = 2.10781473051081 ,  w1 = z**2/16 - 3/32 /pi
+G(z,nu) = ln Wm - ln W0 - S/(2nu) - S1^(d)  = nu**2*(-z**4/128 - 11*z**2/128 - 39/512) - 3*nu/16  + O(nu^3)
+  i.e. in eps: coefficient of eps = -3/(32*pi)   (expect -3/(32 pi))
+second order: E2 = -15/(32*pi) = -0.149207759148652;  RS identity check = 0;  NB-truncation ok if phi^2 uses <= phi_9: [1, 5, 9]
+with Psi^(2):  ln W - pred = -3 eps/(32 pi) + eps^2 * ( -9/(128*pi**2) ) + O(eps^3)
+   eps^2 coefficient at z=0: -9/128 /pi^2 = -0.00712414572485187
+   z^2 eps^2 coefficient: 0

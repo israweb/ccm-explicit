@@ -1,0 +1,22 @@
+n=0 c=40.0: (i) lmin(Omaj-Out)/|Omaj|=0.501  (ii) max In_min/In=0.988823  e^2c*delta/c^(n+1/2)=7.446569  A_cert=14.99897603  ratio=0.4965  grid/c^(n+1/2)=7.011445
+n=0 c=120.0: (i) lmin(Omaj-Out)/|Omaj|=0.5  (ii) max In_min/In=0.996274  e^2c*delta/c^(n+1/2)=7.478567  A_cert=14.99897603  ratio=0.4986  grid/c^(n+1/2)=7.063878
+n=0 c=240.0: (i) lmin(Omaj-Out)/|Omaj|=0.5  (ii) max In_min/In=0.998137  e^2c*delta/c^(n+1/2)=7.485328  A_cert=14.99897603  ratio=0.4991  grid/c^(n+1/2)=7.076869
+n=0 c=300.0: (i) lmin(Omaj-Out)/|Omaj|=0.5  (ii) max In_min/In=0.99851  e^2c*delta/c^(n+1/2)=7.486629  A_cert=14.99897603  ratio=0.4991
+n=0 c=500.0: (i) lmin(Omaj-Out)/|Omaj|=0.5  (ii) max In_min/In=0.999106  e^2c*delta/c^(n+1/2)=7.488678  A_cert=14.99897603  ratio=0.4993
+n=0 c=1000.0: (i) lmin(Omaj-Out)/|Omaj|=0.5  (ii) max In_min/In=0.999553  e^2c*delta/c^(n+1/2)=7.490188  A_cert=14.99897603  ratio=0.4994
+n=1 c=40.0: (i) lmin(Omaj-Out)/|Omaj|=0.502  (ii) max In_min/In=0.948828  e^2c*delta/c^(n+1/2)=56.86138  A_cert=117.3992805  ratio=0.4843  grid/c^(n+1/2)=55.01277
+n=1 c=120.0: (i) lmin(Omaj-Out)/|Omaj|=0.5  (ii) max In_min/In=0.982822  e^2c*delta/c^(n+1/2)=57.95053  A_cert=117.3992805  ratio=0.4936  grid/c^(n+1/2)=56.1549
+n=1 c=240.0: (i) lmin(Omaj-Out)/|Omaj|=0.5  (ii) max In_min/In=0.991396  e^2c*delta/c^(n+1/2)=58.19134  A_cert=117.3992805  ratio=0.4957  grid/c^(n+1/2)=56.4373
+n=1 c=300.0: (i) lmin(Omaj-Out)/|Omaj|=0.5  (ii) max In_min/In=0.993114  e^2c*delta/c^(n+1/2)=58.23854  A_cert=117.3992805  ratio=0.4961
+n=1 c=500.0: (i) lmin(Omaj-Out)/|Omaj|=0.5  (ii) max In_min/In=0.995866  e^2c*delta/c^(n+1/2)=58.31345  A_cert=117.3992805  ratio=0.4967
+n=1 c=1000.0: (i) lmin(Omaj-Out)/|Omaj|=0.5  (ii) max In_min/In=0.997932  e^2c*delta/c^(n+1/2)=58.36916  A_cert=117.3992805  ratio=0.4972
+n=4 c=40.0: (i) lmin(Omaj-Out)/|Omaj|=0.0093  (ii) max In_min/In=1.01363  e^2c*delta/c^(n+1/2)=1014.165  A_cert=2533.257092  ratio=0.4003  grid/c^(n+1/2)=980.9665
+n=4 c=120.0: (i) lmin(Omaj-Out)/|Omaj|=0.00929  (ii) max In_min/In=0.997023  e^2c*delta/c^(n+1/2)=1165.177  A_cert=2533.257092  ratio=0.46  grid/c^(n+1/2)=1131.209
+n=4 c=240.0: (i) lmin(Omaj-Out)/|Omaj|=0.00928  (ii) max In_min/In=0.998515  e^2c*delta/c^(n+1/2)=1204.105  A_cert=2533.257092  ratio=0.4753  grid/c^(n+1/2)=1170.291
+n=4 c=300.0: (i) lmin(Omaj-Out)/|Omaj|=0.00928  (ii) max In_min/In=0.998812  e^2c*delta/c^(n+1/2)=1211.963  A_cert=2533.257092  ratio=0.4784
+n=4 c=500.0: (i) lmin(Omaj-Out)/|Omaj|=0.00928  (ii) max In_min/In=0.999288  e^2c*delta/c^(n+1/2)=1224.588  A_cert=2533.257092  ratio=0.4834
+n=4 c=1000.0: (i) lmin(Omaj-Out)/|Omaj|=0.00928  (ii) max In_min/In=0.999644  e^2c*delta/c^(n+1/2)=1234.1  A_cert=2533.257092  ratio=0.4872
+
+real	1m1.436s
+user	1m0.655s
+sys	0m0.024s

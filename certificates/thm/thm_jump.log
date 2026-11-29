@@ -1,0 +1,6 @@
+lam2=13 z=0.0: |R_G|/e^-c=1941.0  correct: |J|/e^-c=1.248e+4 G/J=(-0.8446 + 0.0j) ; rem1-weight: |J|/e^-c=3461.0 G/J=(-0.4393 + 0.0j);  bound |h(lam)||s+1|lam^-2.5/12 /e^-c=1.873e+4
+lam2=13 z=14.134725: |R_G|/e^-c=1953.0  correct: |J|/e^-c=1.274e+4 G/J=(-0.8468 - 0.006628j) ; rem1-weight: |J|/e^-c=3530.0 G/J=(-0.4473 - 0.02233j);  bound |h(lam)||s+1|lam^-2.5/12 /e^-c=1.775e+5
+lam2=20 z=0.0: |R_G|/e^-c=3261.0  correct: |J|/e^-c=2.19e+4 G/J=(-0.8511 + 0.0j) ; rem1-weight: |J|/e^-c=4896.0 G/J=(-0.3338 + 0.0j);  bound |h(lam)||s+1|lam^-2.5/12 /e^-c=3.285e+4
+lam2=20 z=14.134725: |R_G|/e^-c=3270.0  correct: |J|/e^-c=2.208e+4 G/J=(-0.8519 - 0.001797j) ; rem1-weight: |J|/e^-c=4937.0 G/J=(-0.3377 - 0.00725j);  bound |h(lam)||s+1|lam^-2.5/12 /e^-c=3.113e+5
+lam2=30 z=0.0: |R_G|/e^-c=1115.0  correct: |J|/e^-c=3.687e+4 G/J=(-1.03 + 0.0j) ; rem1-weight: |J|/e^-c=6732.0 G/J=(-1.166 + 0.0j);  bound |h(lam)||s+1|lam^-2.5/12 /e^-c=5.532e+4
+lam2=30 z=14.134725: |R_G|/e^-c=1135.0  correct: |J|/e^-c=3.701e+4 G/J=(-1.03 + 0.005485j) ; rem1-weight: |J|/e^-c=6757.0 G/J=(-1.165 + 0.02996j);  bound |h(lam)||s+1|lam^-2.5/12 /e^-c=5.242e+5

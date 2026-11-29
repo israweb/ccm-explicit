@@ -1,0 +1,47 @@
+trK_tail.py: Theorem K, displacement term for all t >= 60
+t = 60: y = [65.945910 +/- 1.50e-7], lam^2 = [7.0472929e+14 +/- 2.57e+6], u0 = ln lam^2 = [34.188835 +/- 1.38e-7]
+  [ok] u0 >= 34.18
+1. closed form of prop:Pd for d = 7
+  [ok] 49/pi / (7 lam^2) <= 1e-13 at t = 60 (and it decreases)
+   Lambda_7 + mu <= beta_M u + K1, beta_M = [8.0139864 +/- 4.2e-10], K1 = [17.777606 +/- 9.33e-8]
+  [ok] Lambda_7 + mu <= 8.54 u for u >= u0 (beta_M + K1/u0 <= 8.54)
+  [ok] N >= (1-1e-10) e^u for u >= u0: 1e-10 e^u0 >= 6 beta_M u0 + K2 (and d/du: 1e-10 e^u >= 6 beta_M)
+  [ok] ln delta_chi(lambda(t),7) <= -0.1 e^u/u for u >= u0
+  [ok] ln delta(lambda(t)) <= -0.215 e^u/u <= -0.1 e^u/u (thm:R(3), lam^2 >= 1000)
+   so delta, delta_chi <= dhat := exp(-0.1 e^u/u); at t = 60: ln dhat = [-2.0612849e+12 +/- 6.00e+3]
+  [ok] ln dhat <= -2e12 at t = 60 (e^u/u increasing for u > 1)
+2. counting bounds
+  [ok] L >= 37.9 at t = 60
+  [ok] ln(7(c+3)) - ln(14 pi lam^2) <= 1e-13
+  [ok] L <= u + 3.79 (ln 14pi + 1e-13 <= 3.79), hence L <= 1.111 u for u >= u0
+  [ok] Q_zeta(T'+1) <= L for L >= 37.9
+  [ok] Q_chi(T'+1,7) <= L for L >= 37.9 (and the difference is increasing: 0.683 > 2/(1+L))
+   theta_zeta, theta_chi <= 4 dhat L / pi <= 4 dhat (1.111 u)/pi, and dhat u <= exp(-0.1 e^u/u + ln u) < 1e-9
+  [ok] 4*1.111/pi * u0 * dhat(t=60) < 1e-9 (decreasing in u)
+  [ok] n_{*,zeta}, n_{*,chi} (lem:Mpartner and (P_d) definitions) <= 5.2 L
+  [ok] 2 n_* dhat + dhat < 1e-3 (Lipschitz bound of App. C applicable)
+3. A = B <= [10.2329 +/- 2.20e-5] L dhat <= 10.3 L dhat
+  [ok] 4*1.0102*5.2*0.487 <= 10.3
+  [ok] g(u0) >= 2e12
+  [ok] g'(u) > 0 for u >= u0
+   hence Disp(t) <= exp(-2e12) for all t >= 60
+4. direct evaluation (closed forms, actual Q_zeta, Q_chi, n_*):
+   t =     60: ln lam^2 = [34.1888 +/- 3.49e-5], ln delta_chi <= [-2.41539e+12 +/- 1.74e+6], ln delta <= [-4.43176e+12 +/- 2.55e+6], n_* <= [173.397 +/- 3.10e-4], ln Disp <= [-2.41539e+12 +/- 1.74e+6]
+  [ok] t = 60: ln Disp <= -2e12
+   t =    100: ln lam^2 = [54.6629 +/- 2.87e-5], ln delta_chi <= [-1.20501e+21 +/- 2.81e+14], ln delta <= [-2.16050e+21 +/- 2.07e+15], n_* <= [253.237 +/- 2.15e-4], ln Disp <= [-1.20501e+21 +/- 2.81e+14]
+  [ok] t = 100: ln Disp <= -2e12
+   t =   1000: ln lam^2 = [506.914 +/- 3.17e-4], ln delta_chi <= [-3.46048e+216 +/- 1.89e+210], ln delta <= [-5.98853e+216 +/- 2.81e+210], n_* <= [1988.13 +/- 3.68e-3], ln Disp <= [-3.46048e+216 +/- 1.89e+210]
+  [ok] t = 1000: ln Disp <= -2e12
+   t =    1e6: ln lam^2 = [5.00014e+5 +/- 0.185], ln delta_chi <= [-4.34632e+217146 +/- 2.22e+217139], ln delta <= [-7.48877e+217146 +/- 2.96e+217140], n_* <= [1.90868e+6 +/- 2.91], ln Disp <= [-4.34632e+217146 +/- 2.22e+217139]
+  [ok] t = 1e6: ln Disp <= -2e12
+   t =    1e9: ln lam^2 = [5.00000e+8 +/- 20.8], ln delta_chi <= [-2.23258e+217147240 +/- 1.35e+217147234], ln delta <= [-3.84675e+217147240 +/- 3.47e+217147234], n_* <= [1.90855e+9 +/- 3.80e+2], ln Disp <= [-2.23258e+217147240 +/- 1.35e+217147234]
+  [ok] t = 1e9: ln Disp <= -2e12
+   t =   1e12: ln lam^2 = [5.00000e+11 +/- 4e+1], ln delta_chi <= [-1.05462e+217147240951 +/- 1.91e+217147240945], ln delta <= [-1.81711e+217147240951 +/- 4.45e+217147240945], n_* <= [1.90855e+12 +/- 5.68e+5], ln Disp <= [-1.05462e+217147240951 +/- 1.91e+217147240945]
+  [ok] t = 1e12: ln Disp <= -2e12
+   t =   1e30: ln lam^2 = [5.00000e+29 +/- 1e+19], ln delta_chi <= [-5.00867e+217147240951625913825564459457 +/- 1.42e+217147240951625913825564459451], ln delta <= [-8.62998e+217147240951625913825564459457 +/- 3.71e+217147240951625913825564459451], n_* <= [1.90855e+30 +/- 5.68e+23], ln Disp <= [-5.00867e+217147240951625913825564459457 +/- 1.42e+217147240951625913825564459451]
+  [ok] t = 1e30: ln Disp <= -2e12
+5. E* for t >= 60
+   E_tail(60) <= [0.0277800044824 +/- 3.31e-14] (decreasing for t >= 60, App. C), limit 1/(4 pi^2) = [0.025330296 +/- 8.95e-11]
+  [ok] E_tail(60) <= 0.0277800045
+  [ok] E_tail + Disp <= 0.0277800045 + exp(-2e12) < 0.03128 = E*
+trK_tail.py: all checks passed

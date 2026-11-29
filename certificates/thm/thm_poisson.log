@@ -1,0 +1,15 @@
+check g: y=1.732  hhat - jump - g = 9.86e-32
+check g: y=3.984  hhat - jump - g = 2.02e-31
+check g: y=12.298  hhat - jump - g = 1.00e-31
+check Ew vs quadosc: 1.01e-32
+s=(2.0 + 0.7j)   weight v^(-s-1): |R_G - (h0 term + J + G)| = 4.01e-09   (|R_G| = 9.627e-02)
+s=(2.0 + 0.7j)   weight v^(-s-2): |R_G - (h0 term + J + G)| = 7.81e-03   (|R_G| = 9.627e-02)
+s=(0.5 + 3.0j)   weight v^(-s-1): |R_G - (h0 term + J + G)| = 1.20e-04   (|R_G| = 1.387e-01)
+s=(0.5 + 3.0j)   weight v^(-s-2): |R_G - (h0 term + J + G)| = 1.81e-02   (|R_G| = 1.387e-01)
+s=(0.5 + 0.0j)   weight v^(-s-1): |R_G - (h0 term + J + G)| = 8.83e-03   (|R_G| = 7.933e-01)
+s=(0.5 + 0.0j)   weight v^(-s-2): |R_G - (h0 term + J + G)| = 9.10e-03   (|R_G| = 7.933e-01)
+s=(1.2 - 2.0j)   weight v^(-s-1): |R_G - (h0 term + J + G)| = 1.30e-06   (|R_G| = 1.284e-01)
+s=(1.2 - 2.0j)   weight v^(-s-2): |R_G - (h0 term + J + G)| = 1.23e-02   (|R_G| = 1.284e-01)
+Euler-Maclaurin u=0.1732: S_direct=-1.550000000000  EM=-1.550000000000
+Euler-Maclaurin u=0.4446: S_direct=0.233133333333  EM=0.233133333333
+Euler-Maclaurin u=0.0294: S_direct=0.145957000000  EM=0.145957000000

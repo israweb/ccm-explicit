@@ -1,0 +1,11 @@
+order nu^1 residual (A_1 equation) at w=3/7, X=9: 0.e-165
+n=4: (i) [nu^a s^(a+1)]L_a = Taylor(c*Phi), a<=7: True
+      (ii) [nu^a s^a]L_a vs A_1 Taylor (a=1..7): True  [(1/8, 1/8), (-13/64, -13/64), (-1/192, -1/192)]
+      (iii) with X = (2n+1) - kappa_1 nu inside (2.1): A_2' = 1/2/w^2 + 0/w + O(1);  no nu*ln w term (log cancellation of D.5(iv)): True
+      s^-1 term: outer -1, inner -1
+      (iv) [nu^(m+1) s^m] (b=a-1 diagonal, m=1..6): True  [(13/64, 13/64), (-127/192, -127/192), (-43/1024, -43/1024)]
+n=0: (i) [nu^a s^(a+1)]L_a = Taylor(c*Phi), a<=7: True
+      (ii) [nu^a s^a]L_a vs A_1 Taylor (a=1..7): True  [(1/8, 1/8), (-5/64, -5/64), (-1/192, -1/192)]
+      (iii) with X = (2n+1) - kappa_1 nu inside (2.1): A_2' = 0/w^2 + 0/w + O(1);  no nu*ln w term (log cancellation of D.5(iv)): True
+      s^-1 term: outer 0, inner 0
+      (iv) [nu^(m+1) s^m] (b=a-1 diagonal, m=1..6): True  [(5/64, 5/64), (-19/192, -19/192), (-19/1024, -19/1024)]

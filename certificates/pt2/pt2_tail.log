@@ -1,0 +1,27 @@
+# Lemma T at C2 = 1e+12 (ln C2 = 27.63)
+n=1 R0=6 Mout=18.39: complex rays E <= 6.9e-07  (Lmid 1.67e-08, Lout 3.33e-13, spread 6.733e-07 [c-independent part 6.516e-07], S 1.67e-08, e^K 1.83); max over sigma at 10 sqrt c
+     term W0 (outer, U_N^out numerator)          <= 3.682e-20   ~ c^-1.5 (ln c)^0
+     term U*                                     <= 7.357e-47   ~ c^-4 (ln c)^0
+     term S_out                                  <= 3.328e-13   ~ c^-1 (ln c)^0
+     term (J-N) U*                               <= 7.357e-35   ~ c^-3 (ln c)^0
+     term L_tail                                 <= 7.400e-36   ~ c^-3 (ln c)^0
+     term dD = 2 sup phi2 + dX terms + 2 eG      <= 1.233e-15   ~ c^-1 (ln c)^1
+     term spread: arc                            <= 1.449e-08   ~ c^-0.5 (ln c)^1.5
+     term spread: radial c-dependent             <= 7.214e-09   ~ c^-0.5 (ln c)^1.5
+     term spread: dX terms                       <= 3.913e-91   ~ c^-8 (ln c)^1
+     term Z_* A1a                                <= 1.408e-23   ~ c^-2.75 (ln c)^0
+     term A1b = N^2 dbar                         <= 3.856e-27   ~ c^-3 (ln c)^5
+     term U_N (e^{F(N)} Z_* + N)                 <= 9.164e-09   ~ c^-0.5 (ln c)^1.75
+n=1 R0=8 Mout=18.39: complex rays E <= 6.876e-07  (Lmid 1.43e-08, Lout 3.33e-13, spread 6.733e-07 [c-independent part 6.516e-07], S 1.43e-08, e^K 1.57); max over sigma at 10 sqrt c
+     term W0 (outer, U_N^out numerator)          <= 3.682e-20   ~ c^-1.5 (ln c)^0
+     term U*                                     <= 7.357e-47   ~ c^-4 (ln c)^0
+     term S_out                                  <= 3.328e-13   ~ c^-1 (ln c)^0
+     term (J-N) U*                               <= 7.357e-35   ~ c^-3 (ln c)^0
+     term L_tail                                 <= 7.400e-36   ~ c^-3 (ln c)^0
+     term dD = 2 sup phi2 + dX terms + 2 eG      <= 1.233e-15   ~ c^-1 (ln c)^1
+     term spread: arc                            <= 1.449e-08   ~ c^-0.5 (ln c)^1.5
+     term spread: radial c-dependent             <= 7.214e-09   ~ c^-0.5 (ln c)^1.5
+     term spread: dX terms                       <= 3.913e-91   ~ c^-8 (ln c)^1
+     term Z_* A1a                                <= 7.072e-24   ~ c^-2.75 (ln c)^0
+     term A1b = N^2 dbar                         <= 3.856e-27   ~ c^-3 (ln c)^5
+     term U_N (e^{F(N)} Z_* + N)                 <= 9.164e-09   ~ c^-0.5 (ln c)^1.75

@@ -1,0 +1,18 @@
+m=1
+  t=0.5L  op=+8.484e-03  full=+8.506e-03  err=2.2e-05
+  t=1L  op=-1.052e-02  full=-1.184e-02  err=1.3e-03
+  t=2L  op=-9.666e-03  full=-1.006e-02  err=3.9e-04
+  t=4L  op=+4.712e-03  full=+3.728e-03  err=9.8e-04
+  t=6L  op=-1.331e-02  full=-1.335e-02  err=4.0e-05
+m=2
+  t=0.5L  op=+3.879e-05  full=+3.879e-05  err=1.1e-09
+  t=1L  op=-6.736e-06  full=-6.754e-06  err=1.8e-08
+  t=2L  op=-4.640e-05  full=-4.641e-05  err=8.8e-09
+  t=4L  op=+3.984e-05  full=+3.982e-05  err=2.1e-08
+  t=6L  op=-4.873e-05  full=-4.874e-05  err=4.4e-09
+m=3
+  t=0.5L  op=+1.881e-07  full=+1.881e-07  err=5.1e-14
+  t=1L  op=+8.846e-09  full=+8.845e-09  err=4.1e-13
+  t=2L  op=-2.354e-07  full=-2.354e-07  err=3.1e-13
+  t=4L  op=+2.108e-07  full=+2.108e-07  err=5.7e-13
+  t=6L  op=-2.072e-07  full=-2.072e-07  err=2.0e-13

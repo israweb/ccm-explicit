@@ -1,0 +1,168 @@
+% =====================================================================
+\section{An explicit Rouch\'e theorem}\label{sec:rouche}
+% =====================================================================
+
+\subsection{Standard inputs}
+We use the following classical facts.
+\begin{enumerate}[label=(S\arabic*)]
+\item\label{S-cartan} \emph{Cartan's lemma} (Cartan's estimate) in Levin's form \cite[Ch.~I]{Levin1964}: if $f$ is holomorphic in $|z|\le2eR$, $f(0)=1$ and $0<\eta\le\frac{3e}2$, then for $|z|\le R$ outside exceptional discs with sum of radii $\le4\eta R$, $\ln|f(z)|>-H(\eta)\ln M_f(2eR)$, $H(\eta)=2+\ln\frac{3e}{2\eta}$.
+\item\label{S-rad} \emph{Rademacher's convexity bounds} \cite[Thm.~4 with $K=\mathbb Q$ for $\zeta$, Thm.~3 for $L$]{Rademacher1959}: for $-\eta'\le\sigma\le1+\eta'$ and $0<\eta'\le\frac12$,
+\[
+|\zeta(s)|\le3\Big|\frac{1+s}{1-s}\Big|\Big(\frac{|1+s|}{2\pi}\Big)^{\frac{1+\eta'-\sigma}2}\zeta(1+\eta'),\qquad|L(s,\chi)|\le\Big(\frac{q|1+s|}{2\pi}\Big)^{\frac{1+\eta'-\sigma}2}\zeta(1+\eta')
+\]
+for primitive $\chi$ modulo $q>1$.
+\item\label{S-stir} \emph{Stirling's remainder} \cite[Ch.~8]{Olver1974} (Stieltjes' bound, the case $n=1$ of the $\sec^{2n}(\frac12\arg z)$ error bound): $\ln\Gamma(z)=(z-\frac12)\ln z-z+\frac12\ln2\pi+\mu(z)$ with $|\mu(z)|\le\frac{\sec^2(\frac12\arg z)}{12|z|}$ for $\Re z>0$.
+\item\label{S-euler} For $\sigma>1$: $|\zeta(\sigma+it)|,|L(\sigma+it,\chi)|\ge\zeta(2\sigma)/\zeta(\sigma)$.
+\item\label{S-14} $\zeta$ has no zeros with $0<|\Im s|<14$, and no real zeros in $(0,1)$ (there $(1-2^{1-\sigma})\zeta(\sigma)=\sum_{n\ge1}(-1)^{n-1}n^{-\sigma}>0$ and $1-2^{1-\sigma}<0$).
+\end{enumerate}
+
+\subsection{\texorpdfstring{Lower bounds for $|\zeta|$ on vertical segments}{Lower bounds for |zeta| on vertical segments}}
+\begin{lemma}[Functional equation bound]\label{lem:FE}
+For $\sigma<1$, $|\zeta(s)|\le2\big(\frac{|1-s|}{2\pi}\big)^{\frac12-\sigma}e^{1/(6|1-s|)}|\zeta(1-s)|$; for odd primitive $\chi$ mod $q$, $|L(s,\chi)|\le2\big(\frac{q|1-s|}{2\pi}\big)^{\frac12-\sigma}e^{1/(6|1-s|)}|L(1-s,\bar\chi)|$.
+\end{lemma}
+\begin{proof}
+Use $\zeta(s)=2^s\pi^{s-1}\sin\frac{\pi s}2\Gamma(1-s)\zeta(1-s)$. For $u=1-s=a-it$, $a>0$, \ref{S-stir} gives $\ln|\Gamma(u)|=(a-\frac12)\ln|u|-|t|\arctan\frac{|t|}a-a+\frac12\ln2\pi+\Re\mu$, and $-|t|\arctan\frac{|t|}a\le-\frac{\pi|t|}2+a$. With $|\sin\frac{\pi s}2|\le e^{\pi|t|/2}$, $|\mu|\le\frac1{6|u|}$ and $2^\sigma\pi^{\sigma-1}\sqrt{2\pi}=2(2\pi)^{\sigma-1/2}$ the first bound follows. For odd $\chi$ use $|L(s,\chi)|=(q/\pi)^{\frac12-\sigma}\big|\frac{\Gamma(1-s/2)}{\Gamma((1+s)/2)}\big||L(1-s,\bar\chi)|$ together with duplication and reflection.
+\end{proof}
+
+\begin{lemma}[Vertical segments; constants computer-assisted]\label{lem:Z}
+Let $T\ge20$ and $q\ge1$ ($q=1$ for $\zeta$, $q=d$ for $L(\cdot,\chi_d)$). There is $T'\in[T,T+0.45]$ such that for all $\sigma\in[\frac12,\frac32]$
+\[
+\ln|\zeta(\sigma+iT')|\ \big(\text{resp. }\ln|L(\sigma+iT',\chi)|\big)\ \ge\ \ell_q(T):=(1+H)\ln\frac{\zeta(2a)}{\zeta(a)}-H\ln\bar M_q(T),
+\]
+with $a,H,\bar M_q$ as in the proof; for all $T\ge600$, $\ell_q(T)\ge-29.57-14.99\ln\frac{qT}{2\pi}$. (For $T<600$, $\ell_q(T)$ is evaluated in ball arithmetic at the required $T$; e.g.\ $\ell_1(T)\ge-87$ for $T\approx290$.) Moreover $\ell_q$ is non-increasing in $T$.
+Moreover $|\zeta(\frac32+it)|,|L(\frac32+it,\chi)|\ge\zeta(3)/\zeta(\frac32)=0.46013\ldots$ for all $t$.
+\end{lemma}
+\begin{proof}
+Take $s_0=a+i(T+\frac h2)$ with $a=1.033$, $h=0.45$, so that $[\frac12,\frac32]\times[T,T+h]\subset\{|s-s_0|\le R\}$, $R=\sqrt{(a-\frac12)^2+h^2/4}=0.57854\ldots$ (so $2eR=3.14530\ldots$). Apply \ref{S-cartan} to $f(z)=\zeta(s_0+z)/\zeta(s_0)$ with $\eta=(1-10^{-9})\,h/(8R)$, $H(\eta)\le5.73618$: the exceptional discs have radii summing to at most $4\eta R$, so their projections to the imaginary axis cover a set of ordinates of total length $\le8\eta R<h$, and some horizontal segment $\{\sigma+iT':\frac12\le\sigma\le\frac32\}$ with $T'\in[T,T+h]$ avoids them; there $\ln|\zeta|\ge(1+H)\ln|\zeta(s_0)|-H\ln\bar M$. Here $\ln|\zeta(s_0)|\ge\ln\frac{\zeta(2a)}{\zeta(a)}$ by \ref{S-euler}, and $\bar M$ bounds $|\zeta|$ on $|s-s_0|\le2eR$ (where $\sigma\ge a-2eR>-2.1123$) by the maximum of three explicit majorants: $\zeta(\frac32)$ for $\sigma\ge\frac32$; \ref{S-rad} with $\eta'=\frac12$, giving $M_2(T)=3\frac{s_1}{t_{\min}}\frac{s_1}{2\pi}\zeta(\frac32)$ for $-\frac12\le\sigma\le\frac32$; and \cref{lem:FE} for $\sigma<-\frac12$, giving $M_3(T)=2\big(\frac{m_1}{2\pi}\big)^{\frac12-\sigma_{\min}}e^{1/(6t_{\min})}\zeta(\frac32)$; here $t_{\max/\min}=T+\frac h2\pm2eR$, $s_1=\sqrt{6.25+t_{\max}^2}$, $m_1=\sqrt{(1-\sigma_{\min})^2+t_{\max}^2}$, $\sigma_{\min}=a-2eR$ (for $L$ the factor $q$ is inserted as in \ref{S-rad} and \cref{lem:FE}). This defines $\bar M_q(T)$ (the construction needs only $T-3.3>2$). Since $\bar M_q$ is non-decreasing in $T$, so is $-\ell_q$. With $B:=H(\frac12-\sigma_{\min})=14.9846\ldots$ write $-\ell_q(T)=B\ln\frac{qT}{2\pi}+A_q(T)$. \emph{$A_q$ is non-increasing in $T$}: $A_q(T)=-(1+H)\ln\frac{\zeta(2a)}{\zeta(a)}+H\max_{i}\big(\ln M_i(T)-(\frac12-\sigma_{\min})\ln\frac{qT}{2\pi}\big)$, and each of the three functions in the maximum is non-increasing: for $i=3$ it equals a constant plus $(\frac12-\sigma_{\min})\ln\frac{m_1}{T}+\frac1{6t_{\min}}$, where $m_1/T$ and $1/t_{\min}$ decrease; for $i=2$ it is a constant plus $\ln\frac{s_1}{t_{\min}}+\ln\frac{s_1}{T}-(\frac12-\sigma_{\min}-2)\ln T$ (resp.\ the analogue for $L$), with $s_1/t_{\min}$, $s_1/T$ decreasing and $\frac12-\sigma_{\min}>2$; for $i=1$ it is a constant minus a multiple of $\ln T$. In ball arithmetic $A_1(600)\le29.5648$, the maximum being attained by $i=3$; this term does not depend on $q$, while the terms $i=1,2$ decrease in $q$, so $A_q(600)\le29.5648$ for every $q\ge1$ (checked directly for $q=3,7,11,19,23$). Hence $\ell_q(T)\ge-29.5648-14.9846\ln\frac{qT}{2\pi}\ge-29.57-14.99\ln\frac{qT}{2\pi}$ for all $T\ge600$ ($A_1(T)\to29.479$ as $T\to\infty$). The last statement is \ref{S-euler}.
+\end{proof}
+$T'$ exists but is not computed; for a given $\lambda$ it can be certified by evaluating $\zeta$ on the segment in ball arithmetic.
+
+\subsection{\texorpdfstring{Lower bound for $g$}{Lower bound for g}}
+\begin{lemma}\label{lem:g}
+For $t\ge8$ and $\sigma\in[\frac12,\frac32]$,
+\[
+\ln|g(\sigma+it)|\ge2\ln t-\ln2-\tfrac\sigma2\ln\pi+\tfrac{\sigma-1}2\ln\tfrac t2-\tfrac{\pi t}4+\tfrac12\ln2\pi-\tfrac1{3t}-\tfrac1{t^2},
+\]
+and the right-hand side is increasing in $\sigma$.
+\end{lemma}
+\begin{proof}
+Apply \ref{S-stir} to $\Gamma(\frac s2)$ and bound $|s(s-1)|\ge t^2$.
+\end{proof}
+
+\subsection{The theorem}
+For $z=t+iy$ put $s^*=\frac12+|y|+it$; by the symmetries of $\Xi$, $|\Xi(z)|=|g(s^*)\zeta(s^*)|$.
+
+\begin{theorem}[Explicit Rouch\'e theorem; constants computer-assisted]\label{thm:R}
+Let $\lambda^2\ge45.6$. There is $T'\in[c-0.45,c]$ such that, with $\Pi'=\{|\Re z|\le T',\ |\Im z|\le1\}$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $|R(z)|<|W(z)\Xi(z)|$ on $\partial\Pi'\cup\partial\Pi_I$, where $\Pi_I=\{|\Re z|\le10,|\Im z|\le1\}$. More precisely, for \emph{every} $\lambda$ with $\lambda^2\ge100$ and every $z\in\partial\Pi'\cup\partial\Pi_I$,
+\[
+\ln\Big|\frac{W(z)\Xi(z)}{R(z)}\Big|\ge V(\lambda):=\pi\Theta(\tfrac12)\lambda^2-17\ln\lambda^2-31.8,\qquad\pi\Theta(\tfrac12)=2.15153\ldots;
+\]
+$V$ is increasing, $V(10)=105.06\ldots$, and on $100\le\lambda^2\le105$ the certified margin is at least $V(\lambda)+0.13\ge105.19$ (it is attained on the vertical sides $\Re z=\pm T'$). For $45.6\le\lambda^2<100$ the certified margin is positive on every box in $\lambda^2$ and at least $0.204$ (\cref{tab:rouche-low}).
+\item The number of zeros of $F_\lambda$ in $\Pi'$ equals the number of zeros of $\Xi$ in $\Pi'$ (with multiplicities), and $F_\lambda$ has no zeros in $\Pi_I$.
+\item Every zero $z_e$ of $F_\lambda$ in $\Pi'$ lies within distance $\delta(\lambda)$ of a zero of $\Xi$, where $\delta$ is the non-increasing step function constructed in the proof; upper bounds valid for all $\lambda^2$ beyond the given value are in \cref{tab:delta}, and $\ln\delta(\lambda)\le-0.215\,\lambda^2/\ln\lambda^2$ for $\lambda^2\ge1000$. For $45.6\le\lambda^2<56.67$ one has only $\delta(\lambda)\le e^{0.393}<1.49$, which exceeds the mean spacing of the zeros of $\Xi$ at height $T'$ by a large factor, so that (3) is then essentially void; $\delta(\lambda)<1$ for $\lambda^2\ge56.67$.
+\item $\eps_\Pi:=\sup\{|R|/(|W||g(s^*)|):\ z\in\Pi',\ |\Re z|\ge10\}\le\exp\big(-\pi\Theta(\frac12)\lambda^2+2\ln\lambda^2+1.5\big)$ for every $\lambda$ with $\lambda^2\ge100$, and $\eps_\Pi\le e^{-87.4}$ for $45.6\le\lambda^2<100$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{The proximity function $\delta(\lambda)$ of \cref{thm:R}(3): $\ln\delta(\lambda)$ is bounded by the entry for \emph{all} $\lambda^2$ at least the value in the first row (entries rounded upwards).}\label{tab:delta}
+\small\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{lcccccccccc}
+\toprule
+$\lambda^2$ & $45.6$ & $57.5$ & $100$ & $200$ & $500$ & $1000$ & $10^4$ & $10^5$ & $10^{10}$ & $\ge10^{12}/2\pi$\\
+\midrule
+$\ln\delta(\lambda)\le$ & $0.393$ & $-0.058$ & $-1.34$ & $-4.71$ & $-15.09$ & $-31.51$ & $-271.4$ & $-2217$ & $-1.148\cdot10^8$ & $-1.46\cdot10^9$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Minimal Rouch\'e margins $\ln|W\Xi/R|$ on the pieces of $\partial\Pi'$ and $\partial\Pi_I$ over all $\lambda^2\ge100$ (the minimum is attained on the first box $100\le\lambda^2\le105$; for larger $\lambda$ the margins exceed $V(\lambda)$, \cref{thm:R}(1)).}\label{tab:rouche}
+\small
+\begin{tabular}{llll}
+\toprule
+piece & bound for $|W|$ & bound for $|\Xi|$ & margin\\
+\midrule
+$|t|\le8$, $\Im z=\pm1$ & \cref{thm:G3}: $\ge0.71$ & $0.4601\cdot0.08288$ & $602.9$\\
+$8\le|t|\le10\sqrt c$, $\Im z=\pm1$ & \cref{thm:DII} & $0.4601|g(\frac32+it)|$ & $414.3$\\
+$10\sqrt c\le|t|\le T'$, $\Im z=\pm1$ & \cref{thm:Mb} & $0.4601|g(\frac32+it)|$ & $206.0$\\
+$\Re z=\pm T'$ & \cref{thm:Mb} & \cref{lem:Z}${}\times|g(s^*)|$ & $105.19$\\
+$\Re z=\pm10$ & \cref{thm:DII} & $|\xi(\sigma+10i)|\ge0.03740$ & $602.8$\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\raggedright\footnotesize Here $0.08288\le\min_{|t|\le8}|g(\frac32+it)|$, $0.4601\le|\zeta(\frac32+it)|$, and $\sigma\in[\frac12,\frac32]$.
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Certified Rouch\'e margins for $45.6\le\lambda^2\le100$ (selected boxes in $\lambda^2$; minimum over each box). The first row shows that the vertical margin is negative just below the threshold.}\label{tab:rouche-low}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+$\lambda^2$ & $\ZI(8)$ & $\ZII$ & $\ZIII$ & $\Re z=\pm T'$ & $\partial\Pi_I$ & $-\ln\eps_\Pi$ & $\ln\delta\le$\\
+\midrule
+$[44.4,46.62]$ & $255.5$ & $132.9$ & $85.9$ & $-2.45$ & $254.9$ & $84.8$ & ---\\
+$[45.6,46.62]$ & $263.1$ & $140.4$ & $88.5$ & $0.204$ & $262.4$ & $87.4$ & $0.393$\\
+$[46.62,48.95]$ & $269.4$ & $143.4$ & $90.7$ & $1.58$ & $268.7$ & $89.5$ & $0.377$\\
+$[53.97,56.67]$ & $315.4$ & $178.9$ & $106.4$ & $15.1$ & $314.5$ & $105.2$ & $0.090$\\
+$[57.47,60.34]$ & $337.3$ & $196.8$ & $114.7$ & $22.4$ & $337.0$ & $113.5$ & $-0.058$\\
+$[77.0,80.9]$ & $459.5$ & $295.0$ & $156.6$ & $59.8$ & $459.0$ & $155.2$ & $-0.651$\\
+$[98.29,100]$ & $592.6$ & $408.5$ & $202.4$ & $102.3$ & $592.2$ & $200.9$ & $-1.295$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+\emph{(1)} Let $m(z)=\ln|W\Xi|-\ln|R|$ and $c=2\pi\lambda^2$, $t=\Re z=2cx$. The leading terms satisfy the exponent identity $\pi\lambda^2S(x)-\frac{\pi t}4+c=\frac c2\Theta(x)$, so on each piece the margin is $\frac c2\Theta(x)$ minus logarithmic losses. We bound $|R|\le|R-\Pcal_\lambda|+|\Pcal_\lambda|$ by \cref{thm:B} (with $K\le53.71$ since $c\ge628$; the contribution of $\Pcal_\lambda$ is below $10^{-250}$ in relative terms), $|W|$ from below by \cref{thm:G3,thm:DII,thm:Mb} according to the zone, and $|\Xi|=|g(s^*)||\zeta(s^*)|$ by \cref{lem:g} and either $|\zeta(\frac32+it)|\ge0.46013$ (horizontal sides) or \cref{lem:Z} with $T=c-0.45$ (vertical sides; there $t=T'\in[c-0.45,c]$, i.e.\ $x\le\frac12$ lies in the last $x$-box).
+
+The certificates for the outer zone (\cref{thm:Mb}) are organised in boxes $[c_a,c_b]\times[x_a,x_b]$ ($123$ boxes in $c$ covering $[628.3,10^{12}]$ with $x_b=\frac12$ for the last $x$-box, and one family valid for all $c\ge10^{12}$), and give a constant $\mathrm{Res}_W$ such that $\ln|W|\ge\ln\frac2{\sqrt3}-\ln8-B(\lambda)+\pi\lambda^2S(x)+\mathrm{Res}_W$ for \emph{all} $(c,x)$ in the box. All other terms are explicit functions of $c$ and $t$. We therefore bound the difference $m(z)-V(\lambda)$ directly, cancelling the main terms symbolically:
+\begin{multline*}
+m(z)-V(\lambda)\ge\tfrac c2\big(\Theta(x)-\Theta(\tfrac12)\big)+\big[\mathrm{Res}_W-B+\ln\tfrac2{\sqrt3}-\ln8\big]+\big[\ln|g(s^*)|+\tfrac{\pi t}4\big]\\
++\ln|\zeta(s^*)|-\ln K-\tfrac{11}4\ln c+17\ln\lambda^2+31.8 .
+\end{multline*}
+The first term is $\ge0$ since $x\le\frac12$ and $\Theta$ decreases; the bracket $\ln|g|+\frac{\pi t}4$ (\cref{lem:g}) is increasing in $t\ge8$ and in $\sigma$, and is evaluated at $\sigma=\frac32$ (horizontal sides) resp.\ $\sigma=\frac12$ (vertical sides) and at the smallest $t$ of the box; $\ln|\zeta(s^*)|\ge\ell_1(c-0.45)$ on the vertical sides, $\ell_1$ being non-increasing (\cref{lem:Z}), and $\ge\ln0.46013$ on the horizontal sides. Every term is then monotone in $c$ and is evaluated at the unfavourable end of the $c$-box. For each of the $123$ boxes this lower bound is positive in ball arithmetic, without any subdivision; its minimum is $0.132$ (vertical sides, first box $100\le\lambda^2\le105$), and on the horizontal sides of $\ZIII$ it is at least $100.9$. In the same way $-\ln\eps_\Pi-\big(\pi\Theta(\frac12)\lambda^2-2\ln\lambda^2-1.5\big)\ge0.0057$ on every box, which is (4) (on $\ZII$ the bound for $-\ln\eps_\Pi$ is of size $c-O(\sqrt c)$). On the remaining pieces ($\ZI(10)$, $\ZII$ and $\Re z=\pm10$) the margins are of size $c-O(\sqrt c)$ (\cref{tab:rouche}) and exceed $V$ evaluated at the right end of each box. For $c\ge10^{12}$ each of the differences has the form $\mathrm{const}+\frac c2(\Theta(x)-\Theta(\frac12))+\sum_i a_i\ln(c-b_i)$ with $\sum_ia_i>0$ (for the vertical sides: $\frac74\ln(c-0.45)-\frac{11}4\ln c+(17-14.985)\ln\frac c{2\pi}$, using the linear form of \cref{lem:Z}; for $\ZIII$ the $t$-dependent terms contribute at least $\frac98\ln c$ since $t\ge10\sqrt c$), hence is increasing in $c$; at $c=10^{12}$ it is at least $21.9$. The minimal margins over all $\lambda^2\ge100$ are those of \cref{tab:rouche}; they grow with $\lambda$ (\cref{tab:margins} in \cref{app:tables}).
+
+\emph{(2)} $W\Xi$ is meromorphic in $\Pi'$ with simple poles only at $\pm\frac i2$ (\cref{lem:decomp}) and, by \cref{thm:D}, exactly two simple zeros $\pm z_*$ coming from $W$, so $N(W)-P(W)=0$ in $\Pi'$. Rouch\'e's theorem for meromorphic functions gives $N(F_\lambda)-P(F_\lambda)=N(W\Xi)-P(W\Xi)=N(\Xi)$, and $P(F_\lambda)=0$. The same argument on $\Pi_I$, where $\Xi\ne0$ by \ref{S-14} (a zero of $\Xi$ in $\Pi_I$ would be a zero $\rho=\frac12+iz$ of $\zeta$ with $|\Im\rho|\le10$, which is either non-real, excluded by the first part of \ref{S-14}, or real in $(0,1)$, excluded by the second), shows that $F_\lambda$ has no zeros there.
+
+\emph{(3)} Let $z_e=t_e+iy_e\in\Pi'$ be a zero of $F_\lambda$; by (2), $10\le|t_e|\le T'$. Then $|\zeta(s^*)|=|R(z_e)|/(|W(z_e)||g(s^*)|)\le\eps_\Pi$. Apply \cref{lem:Delta} below to $f(s)=(s-1)\zeta(s)$ with centre $b=2+it_e$, $m=\frac{\pi^2}{15}\sqrt{1+t_e^2}\le|f(b)|$ (by \ref{S-euler}, $\zeta(4)/\zeta(2)=\pi^2/15=0.65797\ldots$), $\epsilon=\sqrt{\frac14+t_e^2}\,\eps_\Pi\ge|f(s^*)|$, $r=|s^*-b|\le\frac32$, and $M$ the maximum of the majorants of \ref{S-rad} and \cref{lem:FE} on $\bar D(b,\rho_2)$. We cover $[100,10^{12}/2\pi]$ by $1070$ steps $[\lambda_1^2,\lambda_2^2]$ with $\lambda_2^2=1.02\lambda_1^2$; on each step we use $-\ln\eps_\Pi\ge\pi\Theta(\frac12)\lambda_1^2-2\ln\lambda_1^2-1.5$ (by (4)), split $t_e\in[10,2\pi\lambda_2^2]$ dyadically, and choose $r_1\in\{2,2.5,3,4,5,6\}$ and $\rho_2/(r+r_1)\in\{1.5,2,e,3.5,5,8\}$ to minimise the worst case. This defines $\delta(\lambda)$ on the step; the values are non-increasing along the steps. For $c\ge10^{12}$ we use, uniformly in $t_e\le c$, $\ln\delta\le\ln r_1+N(c)/\bar n(c)$ with $N(c)=\ln|s^*-1|_{\max}+(k-1)\ln M(c)-k\ln m(10)+\ln\eps_\Pi$ and $\bar n(c)=\ln(M(c)/m(10))/\ln(\rho_2/(r+r_1))$; since $-N$ grows linearly and $\bar n$ logarithmically in $c$, $N/\bar n$ decreases, and at $c=10^{12}$ it gives $\ln\delta\le-1.46\cdot10^9$. For $45.6\le\lambda^2<100$ the same computation is done on the boxes of \cref{tab:rouche-low}. The zero $\rho$ found satisfies $|\rho-s^*|\le\delta<r_1\le6$, so $|\Im\rho|\ge|t_e|-6>0$: $\rho$ is not real, hence a non-trivial zero of $\zeta$, and $-i(\rho-\frac12)$ (after conjugation if $y_e>0$) is a zero of $\Xi$ within $\delta$ of $z_e$. The closed form $\ln\delta\le-0.215\lambda^2/\ln\lambda^2$ ($\lambda^2\ge1000$) is read off from the steps (at their right ends, $x/\ln x$ being increasing) and from the bound for $c\ge10^{12}$, which gives the constant $0.2369$ there.
+
+\emph{(4)} is part of the computation in (1).
+
+\emph{The range $45.6\le\lambda^2<100$.} Three inputs of the argument above are stated for $\lambda^2\ge100$; below $100$ they are replaced as follows, and the assembly is then repeated box by box (\cref{tab:rouche-low}).
+(i) In the compact zone it suffices to control $W$ on $\ZI(8)$, since the verticals $\Re z=\pm10$ lie in $\ZII(8)$, where \cref{thm:DII} applies for $\lambda^2\ge44.4$. The constant of \cref{thm:G3} on $\ZI(8)$ satisfies $C_\Rcal(8)\le1173.4$ for $\lambda^2\ge37.05$ (and $\le1135.3$ on $[100,1000]$), with $\Gamma_g(8)\le13.972$, compared with $C_\Rcal(10)\le4296.4$ on the same range (\texttt{certificates/sew/sew\_zcr8.log}); hence $W\ne0$ on $\ZI(8)$ outside the dipole discs for $\lambda^2\ge33.06$, and the dipoles are controlled for $\lambda^2\ge31.15$. Thus $W$ has exactly the two zeros $\pm z_*$ in $\Pi$, as in \cref{thm:D}.
+(ii) The pole part is bounded directly: $h_\lambda(0)=(\mu_0-\mu_4)\psi_0(0)\psi_4(0)$ with $|\mu_0-\mu_4|\le D_0+D_4$ (\cref{thm:Lambda}) and $|\psi_n(0)|^2\le1+2\sqrt{E_n/(1-\eps)}$, which follows from $u(0)^2\le u(x)^2+2\|u\|\|u'\|$ averaged over $[0,1]$; on the contour $|\Pcal_\lambda|\le|h_\lambda(0)|\lambda^{1/2}$, which is at most $1.8\cdot10^{-114}$ times $53.71\,c^{11/4}e^{-c}$ already at $c=279$.
+(iii) The outer-zone chain (\cref{lem:OX,thm:Mb}) is rerun on $19$ boxes covering $[44.4,100]$ with the values of $B(\lambda)$ of \cref{thm:DII}; all boxes pass, with $E^{\mathrm{out}}_4\le0.0272$, $E^{\mathrm{out}}_0\le0.00117$ and $\mathrm{Res}_W\ge2.0318$.
+On all boxes the horizontal margins exceed $85$, and the margin on the vertical sides is at least $0.204$ (it is $-2.45$ on the box $[44.4,46.62]$, which is why that box was split at $45.6$); the threshold $45.6$ is determined by the vertical sides alone, i.e.\ by \cref{lem:Z}.
+\end{proof}
+
+\begin{lemma}[Small value implies nearby zero]\label{lem:Delta}
+Let $f$ be holomorphic on $\bar D(b,\rho_2)$, $|f|\le M$ there, $|f(b)|\ge m>0$, $|s^*-b|=r<r_1$, $r+r_1<\rho_2$, $k=\frac{r_1+r}{r_1-r}$. If $|f(s^*)|\le\epsilon$, then $f$ has a zero $\rho$ with
+\[
+|\rho-s^*|\le r_1\Big(\frac{\epsilon M^{k-1}}{m^k}\Big)^{1/n},\qquad n\le\frac{\ln(M/m)}{\ln(\rho_2/(r+r_1))},
+\]
+where $n\ge1$ is the number of zeros of $f$ in $D(s^*,r_1)$; if $\epsilon<M(m/M)^k$ then $n\ge1$.
+\end{lemma}
+\begin{proof}
+Let $B$ be the Blaschke product of the zeros of $f$ in $D(s^*,r_1)$ and $g=f/B$, which is zero-free there and satisfies $|g|\le M$ by the maximum principle. The function $u=\ln(M/|g|)\ge0$ is harmonic, so Harnack's inequality gives $u(s^*)\le k\,u(b)\le k\ln(M/m)$ (as $|g(b)|\ge|f(b)|$). Hence $|g(s^*)|\ge M(m/M)^k$, while $|B(s^*)|\ge(\delta_0/r_1)^n$ with $\delta_0$ the distance to the nearest zero. The bound on $n$ is Jensen's formula in $D(b,\rho_2)\supset D(s^*,r_1)$.
+\end{proof}
+
+\begin{remark}\label{rem:R}
+(a) The threshold $\lambda^2\ge45.6$ is imposed only by the lower bound for $|\zeta|$ on the vertical sides (\cref{lem:Z}); any improvement of the Cartan constant there, or a direct ball-arithmetic certification of $\min_\sigma|\zeta(\sigma+iT')|$ for a chosen $T'$, lowers it directly.
+(b) By (3), $\delta(\lambda)\le\exp(-0.215\lambda^2/\ln\lambda^2)$ for $\lambda^2\ge1000$, so $\delta\to0$ faster than any power of $\lambda$. The exponent $\lambda^2/\ln\lambda^2$ (rather than $\lambda^2$) comes from the $n$-th root in \cref{lem:Delta}, $n=O(\ln\lambda^2)$ being the Jensen bound for the number of zeros near $s^*$.
+(c) The counts agree not only in $\Pi'$ but in every connected component of the $\delta$-neighbourhood of the zeros of $\Xi$ (\cref{lem:M}); a pointwise bijection (every zero of $\Xi$ in $\Pi'$ is $\delta$-close to a zero of $F_\lambda$) follows whenever the components are discs, but is not formalised in general.
+(d) Only $x_0=\frac12$ is treated explicitly; for $x_0\in(\frac12,1)$ the result holds with non-explicit $\lambda_0(x_0)$, as in \cref{thm:D}.
+\end{remark}
+
+\begin{corollary}[Counting]
+For $\lambda^2\ge45.6$ the number of non-zero eigenvalues of $\Hh_\lambda$ in $\Pi'$ (with algebraic multiplicity) equals $2N(T')$, where $N(T')$ is the number of zeros $\rho$ of $\zeta$ with $0<\Im\rho\le T'$, counted with multiplicity; in particular it is $\frac{T'}{\pi}\ln\frac{T'}{2\pi e}+O(\ln T')$ with $T'\asymp2\pi\lambda^2$.
+\end{corollary}
+\begin{proof}
+\Cref{prop:operator} and \cref{thm:R}(2); the zeros of $\Xi$ in $\Pi'$ are exactly the $\gamma=-i(\rho-\frac12)$ with $|\Re\gamma|=|\Im\rho|\le T'$, since $|\Im\gamma|<\frac12$; those with $\Re\gamma>0$ are counted by $N(T')$, those with $\Re\gamma<0$ are their images under $\gamma\mapsto-\gamma$, and $\Re\gamma=0$ does not occur by \ref{S-14}.
+\end{proof}
+Numerically, at $\lambda^2=13$ there are $58$ real zeros of $F_\lambda$ and $58$ zeros of $\zeta$ below $0.98$ of the edge, and at $\lambda^2=63$ the finite-section certificates of \cref{app:certificates} give $464=464$.

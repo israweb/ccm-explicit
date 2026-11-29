@@ -1,0 +1,12 @@
+n=1 c=40.0: e^2c*delta_beta=8.7689273e+25  /c^(n+1/2)=3.46622e+23  grid e^2c*B=13917.253  ratio=6.3008e+21
+n=1 c=80.0: e^2c*delta_beta=4.738713e+15  /c^(n+1/2)=6.62255e+12  grid e^2c*B=39978.238  ratio=1.1853e+11
+n=1 c=120.0: e^2c*delta_beta=296151.26  /c^(n+1/2)=225.29  grid e^2c*B=73817.537  ratio=4.0119
+n=1 c=160.0: e^2c*delta_beta=117529.42  /c^(n+1/2)=58.072  grid e^2c*B=113935.61  ratio=1.0315
+n=1 c=200.0: e^2c*delta_beta=164455.6  /c^(n+1/2)=58.1438  grid e^2c*B=159469.32  ratio=1.0313
+n=1 c=240.0: e^2c*delta_beta=216359.12  /c^(n+1/2)=58.1913  grid e^2c*B=209837.51  ratio=1.0311
+n=4 c=40.0: e^2c*delta_beta=1.6420207e+10  /c^(n+1/2)=1014.17  grid e^2c*B=1.5882692e+10  ratio=1.0338
+n=4 c=80.0: e^2c*delta_beta=4.1281885e+11  /c^(n+1/2)=1126.82  grid e^2c*B=4.0033446e+11  ratio=1.0312
+n=4 c=120.0: e^2c*delta_beta=2.6467175e+12  /c^(n+1/2)=1165.18  grid e^2c*B=2.5695579e+12  ratio=1.03
+n=4 c=160.0: e^2c*delta_beta=9.8197266e+12  /c^(n+1/2)=1184.57  grid e^2c*B=9.538753e+12  ratio=1.0295
+n=4 c=200.0: e^2c*delta_beta=2.7068531e+13  /c^(n+1/2)=1196.27  grid e^2c*B=2.6302669e+13  ratio=1.0291
+n=4 c=240.0: e^2c*delta_beta=6.188921e+13  /c^(n+1/2)=1204.1  grid e^2c*B=6.0151204e+13  ratio=1.0289

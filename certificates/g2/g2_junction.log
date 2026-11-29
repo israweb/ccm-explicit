@@ -1,0 +1,49 @@
+check skipped in __main__ (see g2_num.py for numerical cross-check)
+n=4: crude sup |F| on torus (1, 1/5): B <= [9.953e+3 +/- 0.456]   [116s]
+   tail T <= [4.32e-15 +/- 3.38e-18]
+   support (|c_ab| > 1e-25, a<10, b<6): [(0, 4), (0, 5), (1, 4), (1, 5), (2, 4), (2, 5), (3, 4), (3, 5), (4, 4), (4, 5), (5, 4), (5, 5), (6, 4), (6, 5), (7, 4), (7, 5), (8, 1), (8, 2), (8, 3), (8, 4), (8, 5), (9, 0), (9, 1), (9, 2), (9, 3), (9, 4), (9, 5)]
+   leading rescaled coefficients |c_ab| rho_p^-a rho_eta^-b:
+      (a=0, b=4): [1.2500 +/- 3e-9]
+      (a=0, b=5): [0.87500 +/- 3e-10]
+      (a=1, b=4): [7.6927 +/- 8.34e-6]
+      (a=1, b=5): [1.1250 +/- 3e-9]
+      (a=2, b=4): [4.6406 +/- 2.51e-5]
+      (a=2, b=5): [7.9199 +/- 2.19e-5]
+      (a=3, b=4): [45.766 +/- 3.76e-4]
+      (a=3, b=5): [7.1357 +/- 4.22e-5]
+      (a=4, b=4): [4.6514 +/- 3.29e-5]
+      (a=4, b=5): [64.745 +/- 3.72e-4]
+      (a=5, b=4): [60.713 +/- 4.27e-4]
+      (a=5, b=5): [17.913 +/- 2.09e-4]
+      (a=6, b=4): [8.3944 +/- 9.19e-6]
+      (a=6, b=5): [218.62 +/- 4.56e-3]
+   lam2=13: p_J = 1.736 > 1/2 -> junction outside the certified polydisc
+   lam2=20: p_J = 1.436 > 1/2 -> junction outside the certified polydisc
+   lam2=30: p_J = 1.200 > 1/2 -> junction outside the certified polydisc
+   lam2=100: p_J = 0.701 > 1/2 -> junction outside the certified polydisc
+   lam2=1000: |s_N| in [1326,1547], p_J=0.246, eta_J=7.54e-04: sup|F| <= 1.464e-10;  x 2 (=|Delta_s D|) = 2.93e-10;  x 10 sqrt(c) (variation of D across junction points) = 1.16e-07  (nu = 1.59e-04)
+   lam2=10000: |s_N| in [4713,5340], p_J=0.085, eta_J=2.12e-04: sup|F| <= 2.202e-14;  x 2 (=|Delta_s D|) = 4.40e-14;  x 10 sqrt(c) (variation of D across junction points) = 5.52e-11  (nu = 1.59e-05)
+n=0: crude sup |F| on torus (1, 1/5): B <= [8.104e+3 +/- 0.368]   [75s]
+   tail T <= [3.51e-15 +/- 4.71e-18]
+   support (|c_ab| > 1e-25, a<10, b<6): [(1, 4), (2, 4), (2, 5), (3, 4), (3, 5), (4, 4), (4, 5), (5, 4), (5, 5), (6, 4), (6, 5), (7, 4), (7, 5), (8, 1), (8, 2), (8, 3), (8, 4), (8, 5), (9, 0), (9, 1), (9, 2), (9, 3), (9, 4), (9, 5)]
+   leading rescaled coefficients |c_ab| rho_p^-a rho_eta^-b:
+      (a=1, b=4): [0.10938 +/- 5.01e-6]
+      (a=2, b=4): [0.046875 +/- 3e-11]
+      (a=2, b=5): [0.080078 +/- 1.26e-7]
+      (a=3, b=4): [0.14063 +/- 5.01e-6]
+      (a=3, b=5): [0.026367 +/- 1.88e-7]
+      (a=4, b=4): [0.22754 +/- 9.38e-7]
+      (a=4, b=5): [0.11865 +/- 2.35e-6]
+      (a=5, b=4): [1.0817 +/- 1.39e-5]
+      (a=5, b=5): [0.47668 +/- 4.58e-6]
+      (a=6, b=4): [0.69788 +/- 4.03e-6]
+      (a=6, b=5): [2.5823 +/- 2.12e-5]
+      (a=7, b=4): [1.7560 +/- 1.20e-5]
+      (a=7, b=5): [2.5394 +/- 2.11e-5]
+      (a=8, b=1): [0.0022202 +/- 4.62e-8]
+   lam2=13: p_J = 1.736 > 1/2 -> junction outside the certified polydisc
+   lam2=20: p_J = 1.436 > 1/2 -> junction outside the certified polydisc
+   lam2=30: p_J = 1.200 > 1/2 -> junction outside the certified polydisc
+   lam2=100: p_J = 0.701 > 1/2 -> junction outside the certified polydisc
+   lam2=1000: |s_N| in [1326,1547], p_J=0.246, eta_J=7.54e-04: sup|F| <= 1.229e-10;  x 2 (=|Delta_s D|) = 2.46e-10;  x 10 sqrt(c) (variation of D across junction points) = 9.74e-08  (nu = 1.59e-04)
+   lam2=10000: |s_N| in [4713,5340], p_J=0.085, eta_J=2.12e-04: sup|F| <= 1.521e-14;  x 2 (=|Delta_s D|) = 3.04e-14;  x 10 sqrt(c) (variation of D across junction points) = 3.81e-11  (nu = 1.59e-05)

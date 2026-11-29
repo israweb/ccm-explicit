@@ -1,0 +1,26 @@
+lam2=13.0  c=81.6814  nu=1.2243e-02   X_0=0.990789440594  X_4=8.86636949482  (assumed ranges [0.95,1], [8.8,9])
+O: outer zone, e_n = ln Wt_n - ln K_n - ln Y3_n  (columns: c*|e_n|)
+  n=4: Rez=   90.4,Imz=0: 0.020;  Rez=   90.4,Imz=1: 0.020;  Rez=   20.4,Imz=0: 0.024;  Rez=   20.4,Imz=1: 0.024;  Rez=   40.8,Imz=0: 0.014;  Rez=   40.8,Imz=1: 0.014;  Rez=   73.5,Imz=0: 0.015;  Rez=   73.5,Imz=1: 0.015;  real s=163: 0.0000;  real s=408: 0.0000
+  n=0: Rez=   90.4,Imz=0: 0.000;  Rez=   90.4,Imz=1: 0.000;  Rez=   20.4,Imz=0: 0.000;  Rez=   20.4,Imz=1: 0.000;  Rez=   40.8,Imz=0: 0.000;  Rez=   40.8,Imz=1: 0.000;  Rez=   73.5,Imz=0: 0.000;  Rez=   73.5,Imz=1: 0.000;  real s=163: 0.0000;  real s=408: 0.0000
+  n=4: max over outer rays of |theta^(3)| |s|^4/16 = 94.124   (rigorous M_out = nan)
+  n=0: max over outer rays of |theta^(3)| |s|^4/16 = 4.247   (rigorous M_out = nan)
+J: junction D_n(s) = ln Y3_n(s) - ln Y7_n(s) on the overlap 40 <= |s| <= c/2 (X = X_7 in both)
+  n=4: D at 12 overlap points: Re in [-13.093424, -13.093397], max|Im| 0.000136;  spread*c = 0.0113;  leading Gamma_n^(0) = -13.137823, (D - Gamma^(0))*c/ln c = 0.82368
+     F_n check at s=(27.227 + 13.614j): finite diff (-2.4807399e-6 - 2.6337391e-6j)  vs  analytic (-2.480739901391384e-06-2.63373907189259e-06j)
+  n=0: D at 12 overlap points: Re in [-0.1701998, -0.17019851], max|Im| 2.08e-6;  spread*c = 0.0002;  leading Gamma_n^(0) = -0.1732868, (D - Gamma^(0))*c/ln c = 0.057292
+     F_n check at s=(27.227 + 13.614j): finite diff (-2.1871869e-8 - 3.6340518e-8j)  vs  analytic (-2.1871868560738345e-08-3.63405181923746e-08j)
+N: normalisation consistency  ln Kcal_n = [ln Wt_n - ln Y7_n](1)   vs   ln K_n + D_n(s_ov)
+  n=4: ln Kcal = -2.1286843918;  ln K + D = -2.12866286857;  diff*c = -0.0018 (Im diff 0.0)
+  n=0: ln Kcal = -0.521020678344;  ln K + D = -0.521020590154;  diff*c = -0.0000 (Im diff 0.0)
+W: outer zone.  cols: |W|, lam2*(ln W - pred_D2), lam2*ln(W / W_out),  W_out from K_n Y3_n and I_n = 2 Wt_n(1)
+  wz4-evaluator check at z=(90.378 + 0.5j): W_modes/W_wz4 = (1.0 - 1.44742799545e-31j)
+  Re z=   90.38 (x=0.553) Im z=0: |W|=5.86210e+05  -0.0367+0.0000i  +0.00231+0.00000i
+  Re z=   90.38 (x=0.553) Im z=1: |W|=5.85089e+05  -0.0368+0.0062i  +0.00231+0.00009i
+  Re z=   32.67 (x=0.200) Im z=0: |W|=6.04740e+00  -0.2132+0.0000i  -0.00105+0.00000i
+  Re z=   32.67 (x=0.200) Im z=1: |W|=6.03775e+00  -0.2133+0.0012i  -0.00105+0.00008i
+  Re z=   49.01 (x=0.300) Im z=0: |W|=4.98695e+01  -0.1877+0.0000i  -0.00009+0.00000i
+  Re z=   49.01 (x=0.300) Im z=1: |W|=4.97875e+01  -0.1878+0.0020i  -0.00009+0.00005i
+  Re z=   65.35 (x=0.400) Im z=0: |W|=9.90489e+02  -0.1471+0.0000i  +0.00068+0.00000i
+  Re z=   65.35 (x=0.400) Im z=1: |W|=9.88788e+02  -0.1472+0.0031i  +0.00068+0.00005i
+  Re z=   81.68 (x=0.500) Im z=0: |W|=4.93261e+04  -0.0841+0.0000i  +0.00161+0.00000i
+  Re z=   81.68 (x=0.500) Im z=1: |W|=4.92358e+04  -0.0842+0.0048i  +0.00161+0.00007i

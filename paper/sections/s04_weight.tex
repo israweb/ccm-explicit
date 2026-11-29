@@ -1,0 +1,245 @@
+% =====================================================================
+\section{\texorpdfstring{The weight $W$: recurrence, WKB, discrete Levinson lemma, three zones}{The weight W: recurrence, WKB, discrete Levinson lemma, three zones}}\label{sec:weight}
+% =====================================================================
+
+Throughout this section $c=2\pi\lambda^2$, $\eps=\lambda^{-2}$, $\nu=1/c=\eps/2\pi$, $s=\frac12+iz$ and $x=z/(2c)$. For $R_0>0$ we write $\ZI(R_0)=\{|\Re z|\le R_0,\ |\Im z|\le1\}$, $\ZII(R_0)=\{R_0\le|\Re z|\le10\sqrt c,\ |\Im z|\le1\}$ and $\ZIII=\{10\sqrt c\le|\Re z|\le c,\ |\Im z|\le1\}$. Statements marked \emph{computer-assisted} reduce, by the proofs given here and in \cref{app:proofs}, to finitely many explicit inequalities which are verified in ball arithmetic (python-flint/Arb, $\ge200$ bits unless stated otherwise); for each of them \cref{app:proofs} gives the script and the log file in the repository (paths relative to its root).
+
+\subsection{A three-term relation}
+\begin{lemma}[Exact three-term relation]\label{lem:threeterm}
+Let $\psi$ be an eigenfunction of $\Pro_\lambda$ (even or odd), $\Pro_\lambda\psi=\chi\psi$, and $M(s)=\int_0^\lambda\psi(x)x^{s-1}\dd x$. Then, identically in $s\in\C$,
+\[
+\big[s(s-1)-\chi\big]M(s)-\lambda^2(s-1)(s-2)M(s-2)+4\pi^2\lambda^2M(s+2)=0 .
+\]
+\end{lemma}
+\begin{proof}
+Let $\Re s>2$ and integrate $-((\lambda^2-x^2)\psi')'x^{s-1}$ by parts over $[0,\lambda]$. The boundary terms vanish ($\lambda^2-x^2=0$ at $x=\lambda$, $x^{s-1}\psi'(x)\to0$ at $0$), giving $(s-1)[\lambda^2\int_0^\lambda\psi'x^{s-2}-\int_0^\lambda\psi'x^s]$. A second integration by parts gives $\int\psi'x^{s-2}=\psi(\lambda)\lambda^{s-2}-(s-2)M(s-2)$ and $\int\psi'x^s=\psi(\lambda)\lambda^s-sM(s)$; the boundary values $\lambda^2\psi(\lambda)\lambda^{s-2}-\psi(\lambda)\lambda^s$ cancel \emph{exactly}. Adding $4\pi^2\lambda^2M(s+2)$ gives $\chi M(s)$. Parity is not used. The identity continues meromorphically.
+\end{proof}
+
+For an even eigenfunction put $\Wt(s)=M(s)/(\pi^{-s/2}\Gamma(s/2))$; it is entire and real on $\R$, because the poles of $M$ (simple, at $s=-2k$) are those of $\Gamma(s/2)$. Since $M(s\pm2)=\pi^{-s/2}\Gamma(\frac s2)\cdot\{\frac s{2\pi}\Wt(s+2);\ \frac{2\pi}{s-2}\Wt(s-2)\}$, \cref{lem:threeterm} becomes
+\begin{equation}\label{eq:rec}
+c\,s\,\Wt(s+2)+\big(s(s-1)-\chi\big)\Wt(s)-c(s-1)\Wt(s-2)=0,
+\end{equation}
+and $s\mapsto\Wt(1-s)$ is again a solution (the substitution $s\mapsto1-s$ exchanges the outer coefficients). The Casoratian $\mathcal C(s)=y_1(s)y_2(s+2)-y_1(s+2)y_2(s)$ of two solutions satisfies $\mathcal C(s)=-\frac{s-1}{s}\mathcal C(s-2)$, independently of $c$. We write $\Wt_n$ for the function attached to $\psi_n$ and $X_n=\chi_n/c$.
+
+\begin{lemma}[Watson normalisation]\label{lem:watson}
+Let $\psi=\psi_n$ be as in \cref{lem:threeterm} and $\Wt_n(s)=M(s)/(\pi^{-s/2}\Gamma(\frac s2))$. Then $\psi_n(\lambda)\ne0$, and for every function $Y$ with $\ln Y(s)=c\Phi(\frac s{2c})+\frac14\ln2-\frac12\ln\frac s{2c}+o(1)$ along a ray $s_0+2k$, $k\to\infty$ ($\Phi$ as in \cref{prop:wkb}),
+\[
+\lim_{k\to\infty}\frac{\Wt_n(s_0+2k)}{Y(s_0+2k)}=K_n:=\psi_n(\lambda)\,e^c\,2^{-1/4}(8\pi c)^{-1/2};
+\]
+the limit does not depend on $s_0$.
+\end{lemma}
+\begin{proof}
+If $\psi(\lambda)=0$, the equation $\Pro_\lambda\psi=\chi\psi$ at $x=\lambda$ gives $\psi'(\lambda)=0$; since $x=\lambda$ is a regular singular point with exponents $0,0$, the regular solution is determined by $\psi(\lambda)$, so $\psi\equiv0$. With $x=\lambda e^{-t}$ and one integration by parts, $M(s)=\lambda^s\big(\psi(\lambda)/s+O(\lambda\|\psi'\|_\infty/(|s|\Re s))\big)$, and Stirling's formula gives $\ln\frac{\lambda^s\pi^{s/2}}{s\Gamma(s/2)}=\frac s2\ln\frac cs+\frac s2-\frac12\ln s-\frac12\ln4\pi+O(|s|^{-1})$. As $w=\frac s{2c}\to\infty$ along the ray, $c\Phi(w)=\frac s2\ln\frac cs+\frac s2-c+O(c^2/|s|)$, so $\ln Y=\frac s2\ln\frac cs+\frac s2-\frac12\ln s-c+\frac14\ln2+\frac12\ln(2c)+o(1)$. Comparing the two expansions gives the limit $\psi_n(\lambda)\exp(c-\frac14\ln2-\frac12\ln2c-\frac12\ln4\pi)=K_n$.
+\end{proof}
+
+\subsection{\texorpdfstring{Formal WKB and the law of $W$}{Formal WKB and the law of W}}
+Put $w=s/(2c)$, $X=\chi/c$, $q=\sqrt{1+w^2}$. Dividing \eqref{eq:rec} by $2c^2$, a shift $s\mapsto s\pm2$ is $w\mapsto w\pm\nu$, and the characteristic equation is $r^2+2wr-1=0$ with roots $r_\pm=-w\pm q$, $r_+r_-=-1$. For $\Re w>0$, $|r_+|<1<|r_-|$; on the critical line ($w\approx ix$, $|x|<1$) one has $|r_+|=|r_-|=1$ (elliptic regime), with turning points $w=\pm i$, i.e.\ $z=\pm2c$, the spectral edge.
+
+\begin{proposition}[Formal WKB]\label{prop:wkb}
+The ansatz $y=\exp(c\Phi(w)+A_1(w)+\nu A_2(w)+\nu^2A_3(w)+\cdots)$ solves \eqref{eq:rec} formally in powers of $\nu$ with
+\[
+\Phi(w)=-w\arsinh w+\sqrt{1+w^2}-1,\qquad A_1=\tfrac14\arsinh w+\tfrac{X-1}4\ln w-\tfrac X4\ln(1+q)-\tfrac14\ln(1+w^2).
+\]
+In the variable $u=w+q$ every $A_j'$ is a rational function of $u$ with coefficients in $\mathbb Q[X]$ and poles only at $u\in\{0,\pm1,\pm i\}$, and $A_j'=O(u^{-j})$ as $u\to\infty$ for $j\ge2$; we normalise $A_j(w)=-\int_w^\infty A_j'$ $(j\ge2)$. On the critical line, for the mode $\psi_n$,
+\[
+c\Phi+A_1=\pi\lambda^2S(x)+\tfrac n2\ln w-\tfrac{2n+1}4\ln\big(1+\sqrt{1-x^2}\big)-\tfrac14\ln(1-x^2)+O(\nu),
+\]
+and the terms $\nu\ln w$ produced by $A_2$ cancel exactly against the first-order shift of $X$ in \cref{thm:chi}; in particular the formal expansion of $\ln W$ contains no terms of order $\lambda^{-2}\ln\lambda$.
+\end{proposition}
+\begin{proof}
+Substituting and dividing by $2c^2y$ gives $w e^{D_+}+2w^2-\nu w-\frac{\nu X}2-(w-\frac\nu2)e^{D_-}=0$ with $D_\pm=\nu^{-1}(\Phi(w\pm\nu)-\Phi(w))+\sum_{j\ge1}\nu^{j-1}(A_j(w\pm\nu)-A_j(w))$. Order $\nu^0$ gives $e^{\Phi'}=r_+$, i.e.\ $\Phi$. At order $\nu^j$ the coefficient of $A_j'$ is $w(r_++r_+^{-1})=2wq$, so $A_j'=-F_j/(2wq)$ with $F_j$ a polynomial in $w$, $X$, $\Phi^{(k)}$ $(k\ge2)$ and $A_i^{(k)}$ $(i<j)$; with $w=\frac{u-u^{-1}}2$, $q=\frac{u+u^{-1}}2$, $e^{\pm\Phi'}=u^{\mp1}$ and $\Phi''=-\frac{2u}{u^2+1}$ all these are rational in $u$, whence rationality and the location of the poles. The formula for $A_1'=\frac1{4q}+\frac X{4wq}-\frac1{4w}-\frac w{2(1+w^2)}$ is verified symbolically. The decay $A_j'=O(u^{-j})$ follows by comparing the WKB solution of the ratio equation with its unique formal solution $\rho=\frac cs\mathcal R(1/s)$, $\mathcal R\in\mathbb Q[c^2,\chi][[1/s]]$, in which every factor $c^2$ or $\chi$ comes with $s^{-2}$ (\cref{app:proofs-outer}). On the critical line $c\Phi(ix)=\frac c2S(x)=\pi\lambda^2S(x)$, $\frac14\Phi'(ix)=-\frac i4\arcsin x$ cancels $\frac14\arsinh(ix)$, and $\frac{X-1}4=\frac n2$ for $X=2n+1$. The cancellation of $\nu\ln w$ is the identity $[w^{-1}]A_2'=\frac{X^2+5}{32}$ against $\kappa^{(n)}_1=\frac{(2n+1)^2+5}8$ of \cref{thm:chi}. (Script: \texttt{src/wkb/wkb\_B.py}; explicit $A_2,A_3$: \texttt{src/g2/g2\_amp.py}, log \texttt{certificates/g2/g2\_amp.log}.)
+\end{proof}
+
+\begin{remark}[Status of the law of $W$]\label{rem:formal-law}
+Combining the two modes in \eqref{eq:W-tilde}, the factor $s(s-1)$ is produced by $P_4(s)-3=4s(s-1)$, $P_4(s)=4s^2-4s+3$, and the formal WKB expansion leads to
+\[
+\ln W(z)\ \approx\ \ln\tfrac2{\sqrt3}+\pi\lambda^2S(x)+S_1(x),\qquad x=\frac z{2c},
+\]
+with $S,S_1$ from \eqref{eq:S-S1}. \emph{This is a formal statement.} What is proved is: an error $O(\lambda^{-2})$ on $\ZI(R_0)$ away from the dipoles (\cref{cor:G3}(ii)); the explicit error $B(\lambda)$ of \cref{thm:DII} on $\ZII(8)$, which is bounded but does not tend to $0$ ($B\le4.9\cdot10^{-3}$ for $\lambda^2\ge10^{12}/2\pi$); and, on $\ZIII$, the one-sided bound of \cref{thm:Mb}. The Taylor coefficients of $S$ (to $x^{16}$) and $S_1$ (to $x^{14}$) agree exactly with those of the formal series of $\ln W$, and direct numerics agree to $3$--$4$ digits for $x\le0.6$.
+\end{remark}
+
+\begin{lemma}[Domination exponent]\label{lem:Theta}
+$\Theta(x)=2+S(x)-\pi x=2(x\arcsin x+\sqrt{1-x^2})-\pi x$ satisfies $\Theta(0)=2$, $\Theta(1)=0$ and $\Theta'(x)=2\arcsin x-\pi<0$ on $[0,1)$; hence $\Theta>0$ on $[0,1)$.
+\end{lemma}
+\begin{proof}
+Differentiate.
+\end{proof}
+The meaning of $\Theta$ is the following identity of exponents (with $t=2cx$): $\pi\lambda^2S(x)-\frac{\pi t}4+c=\frac c2\Theta(x)$. Since $|g(\frac12+it)|\approx e^{-\pi t/4}$ and $|R|\approx e^{-c}$, the ratio $|R|/|Wg|$ behaves like $e^{-\pi\lambda^2\Theta(x)}$; the main term dominates exactly up to the spectral edge, which is both the turning point of \eqref{eq:rec} and the branch point of $\arcsin$.
+
+\subsection{A quantitative discrete Levinson lemma}\label{sec:levinson}
+Fix a ray $s_k=s_0+2k$ $(k\ge0)$, a solution $y$ of \eqref{eq:rec} with $y_k=y(s_k)\ne0$, and an \emph{approximant} $Y$, i.e.\ a function holomorphic and zero-free near the ray. Write \eqref{eq:rec} at $s=s_{k+1}$ as $\alpha_k y_{k+2}+\gamma_k y_{k+1}-\beta'_k y_k=0$, i.e.\ with
+\[
+\beta_k=c\,s_{k+1},\qquad \gamma_k=s_{k+1}(s_{k+1}-1)-\chi,\qquad \alpha_k=c(s_{k+1}-1),
+\]
+the ratio $\rho_k=y_{k+1}/y_k$ satisfies $\rho_k=T_k(\rho_{k+1})$ with $T_k(\rho)=\alpha_k/(\gamma_k+\beta_k\rho)$. Define
+\begin{gather*}
+\widehat\rho_k=\frac{Y(s_{k+1})}{Y(s_k)},\qquad \rho_k=\widehat\rho_k(1+u_k),\qquad 1+\delta_k=\frac{T_k(\widehat\rho_{k+1})}{\widehat\rho_k},\\ \mu_k=\frac{\beta_k}{\alpha_k}\widehat\rho_k\widehat\rho_{k+1}=\frac{s_{k+1}}{s_{k+1}-1}\cdot\frac{Y(s_{k+2})}{Y(s_k)} .
+\end{gather*}
+With the residual $\mathrm{Res}(s)=c\,s\,Y(s+2)+(s(s-1)-\chi)Y(s)-c(s-1)Y(s-2)$ and the \emph{defect}
+\begin{equation}\label{eq:defect}
+\theta(s)=\frac{\mathrm{Res}(s)}{c(s-1)Y(s-2)},\qquad\text{one has}\qquad \delta_k=-\frac{\theta(s_{k+1})}{1+\theta(s_{k+1})},
+\end{equation}
+because $\gamma_k+\beta_k\widehat\rho_{k+1}=(\mathrm{Res}(s_{k+1})+\alpha_kY(s_k))/Y(s_{k+1})$. From $T(a)-T(b)=-(a-b)\frac{\beta}{\alpha}T(a)T(b)$ with $a=\rho_{k+1}$, $b=\widehat\rho_{k+1}$ one obtains the exact identity
+\begin{equation}\label{eq:riccati}
+u_k=\frac{\delta_k-\mu_k'u_{k+1}}{1+\mu_k'u_{k+1}},\qquad\mu_k'=\mu_k(1+\delta_k).
+\end{equation}
+
+\begin{lemma}[Backward Riccati bound]\label{lem:R}
+Let $|\delta_k|\le d_k$, $|\mu_k|(1+d_k)\le m_k$, $|u_N|\le U_N$, and define downwards $U_k=\frac{d_k+m_kU_{k+1}}{1-m_kU_{k+1}}$ as long as $m_kU_{k+1}<1$ and $U_k<1$. Then $|u_k|\le U_k$ for $0\le k\le N$ and
+\[
+\Big|\ln\frac{y_0}{Y_0}-\ln\frac{y_N}{Y_N}\Big|\le\sum_{k<N}-\ln(1-U_k).
+\]
+\end{lemma}
+\begin{proof}
+Downward induction: by \eqref{eq:riccati}, $|u_k|\le(|\delta_k|+|\mu_k'||u_{k+1}|)/(1-|\mu_k'||u_{k+1}|)$, which is monotone in all arguments. Then telescope $\ln(y_N/Y_N)-\ln(y_0/Y_0)=\sum_k\ln(1+u_k)$ and use $|\mathrm{Log}(1+u)|\le-\ln(1-|u|)$.
+\end{proof}
+
+\begin{lemma}[Linearised form]\label{lem:Rprime}
+Let $\bar U\in(0,1)$ and
+\[
+\widetilde\Pi(k,j)=\prod_{i=k}^{j-1}(1+\bar U)m_i,\qquad V_k=\sum_{k\le j<N}\widetilde\Pi(k,j)d_j+\widetilde\Pi(k,N)U_N .
+\]
+If $\sup_kV_k\le\bar U$, then $|u_k|\le V_k$ for all $k$ and the logarithmic error is at most $(1-\bar U)^{-1}\sum_kV_k$.
+\end{lemma}
+\begin{proof}
+$V_k=d_k+(1+\bar U)m_kV_{k+1}$. If $|u_{k+1}|\le V_{k+1}\le\bar U$ and $\xi=m_kV_{k+1}$, then $(d_k+\xi)/(1-\xi)\le\bar U$, so $|u_k|\le\bar U$, and then $|u_k|\le d_k+m_kV_{k+1}(1+\bar U)=V_k$.
+\end{proof}
+
+\begin{lemma}[Linear majorant]\label{lem:Rstar}
+Let $|u_J|\le W_J$ and $W_k=d_k+m_kW_{k+1}$ $(k<J)$, i.e.\ $W_k=\sum_{k\le j<J}\Pi(k,j)d_j+\Pi(k,J)W_J$ with $\Pi(k,j)=\prod_{k\le i<j}m_i$. If $S=\sum_{k_0\le k<J}W_k<\frac12$, then $|u_k|\le W_k/(1-S_k)$ with $S_k=\sum_{k\le i<J}W_i$, and $\sum_{k_0\le k<J}-\ln(1-|u_k|)\le S/(1-2S)$.
+\end{lemma}
+\begin{proof}
+Put $F_k=1/(1-S_k)$. If $|u_{k+1}|\le W_{k+1}F_{k+1}$, then the numerator in \eqref{eq:riccati} is $\le F_{k+1}W_k$ and the denominator $\ge1-F_{k+1}W_k>0$, so $|u_k|\le W_k/(F_{k+1}^{-1}-W_k)=W_kF_k$. With $x_k=W_k/(1-S)\ge|u_k|$, $\sum x_k=\tau=S/(1-S)$ and $-\ln(1-x)\le x/(1-\tau)$ for $x\le\tau$ the sum is $\le\tau/(1-\tau)=S/(1-2S)$.
+\end{proof}
+
+\begin{remark}
+(a) A forward version is also used: from \eqref{eq:riccati}, $|u_{k+1}|\le\frac{d_k+|u_k|}{|\mu_k|(1-d_k)(1-|u_k|)}$. On the real ray $s=1+2k$ the initial value is \emph{exact}: $u_0=X_nY(1)/Y(3)-1$, since $\Wt(3)=X_n\Wt(1)$ by \eqref{eq:rec} at $s=1$.
+(b) The products $\Pi(k,j)$ are the \emph{dichotomy profile}: they measure the relative growth of the recessive and dominant solutions between $s_k$ and $s_j$. In \cref{app:proofs} they are bounded by explicit closed-form majorants (Lemmas~\ref{lem:C-P} and \ref{lem:C-O}); this replaces the implicit constants of a qualitative Levinson theorem.
+(c) The Costin--Costin theorem \cite{CostinCostin1996} is not used: its no-Stokes-crossing hypothesis fails on the critical line, and the ray is infinite. Discrete Levinson theorems in the style of \cite{BenzaidLutz1987} give only $o(1)$ without uniformity in $c$.
+\end{remark}
+
+\subsection{The compact zone}
+Let $P_{\mathrm{dip}}(z)=-\frac{h_\lambda(0)}{2(\frac14+z^2)}$ and
+\begin{equation}\label{eq:Omega}
+\Omega(z,\eps)=\frac2{\sqrt3}\cdot\frac{1+\frac\eps\pi\big(\frac{z^2}{16}-\frac{45}{64}\big)+\frac{\eps^2}{\pi^2}\big(\frac{27}{2048}-\frac{3z^2}{1024}\big)}{\sqrt{\big(1+\frac{3\eps^2}{512\pi^2}\big)\big(1+\frac{213\eps^2}{512\pi^2}\big)}} .
+\end{equation}
+$\Omega$ is the exact Mellin-side image of the second-order Rayleigh--Schr\"odinger quasimodes of $\psi_0,\psi_4$ (\cref{lem:C-main}).
+
+\begin{theorem}[Compact zone; computer-assisted]\label{thm:G3}
+Let $\lambda^2\ge13$. For $z\in\ZI(R_0)$, including the discs around $\pm\frac i2$,
+\[
+W(z)=P_{\mathrm{dip}}(z)+\Omega(z,\eps)+\Rcal(z),\qquad|\Rcal(z)|\le C_\Rcal(R_0)\eps^2,
+\]
+where $W-P_{\mathrm{dip}}$ is entire and
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+$\lambda^2$ & $[13,100)$ & $[100,210)$ & $[210,500)$ & $[500,1000]$\\
+\midrule
+$C_\Rcal(5)\le$ & $506.2$ & $442.2$ & $437.8$ & $435.5$\\
+$C_\Rcal(10)\le$ & $4759$ & $4157$ & $4116$ & $4094$\\
+\bottomrule
+\end{tabular}
+\end{center}
+and $C_\Rcal(5)\le767.3$, $C_\Rcal(10)\le7213$ for $\lambda^2\ge1000$. (The constants for $\lambda^2\ge1000$ are larger because there the gap is bounded by the analytic \cref{lem:gap}(i) instead of the certified \cref{lem:gap}(ii).) In particular $C_\Rcal(10)\eps^2\le0.416$ for $\lambda^2\ge100$.
+\end{theorem}
+The proof is given in \cref{app:proofs-G3}. Its three ingredients are: the exact extraction of the dipole (the flat term $h_\lambda(0)\sim e^{-2c}$ is not holomorphic in $\nu$ at $\nu=0$, so $W$ itself cannot be treated as a holomorphic function of $(z,\nu)$); the main term $\Omega$, whose structure rests on the fact that $B=\partial_xx^2\partial_x$ commutes with the Fourier transform; and a bound for the Mellin transform of the quasimode remainder in the graph norm of $A_\eps$, \emph{uniform in $\Im s$} on $-\frac12\le\Re s\le\frac32$ (\cref{lem:C-mellin}).
+
+\begin{corollary}\label{cor:G3}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $|W-\frac2{\sqrt3}-P_{\mathrm{dip}}|\le C_1\eps$ on $\ZI(5)$ with $C_1\le39.5$ ($\lambda^2\ge13$), decreasing to $1.72$ on $[500,1000]$; this gives the rate $\eps$ (instead of $\eps^{1/2}$) in \cref{thm:A} on $\ZI$.
+\item For $z\in\ZI(R_0)$, $|z\mp\frac i2|\ge r$:
+$\big|\ln W-\pred+\frac{45}{64\pi\lambda^2}\big|\le C_{\mathrm{fin}}(R_0)\lambda^{-4}+\frac{|h_\lambda(0)|}{r\,(m_\Omega-C_\Rcal\eps^2-|h_\lambda(0)|/r)}$, where $m_\Omega=\min_{\ZI(R_0)}|\Omega|$, $\pred=\ln\frac2{\sqrt3}+\pi\lambda^2S+S_1$, valid for $\lambda^2\ge20.72$ $(R_0\le5)$ and $\lambda^2\ge61.84$ $(R_0=10)$; $C_{\mathrm{fin}}\le665.2,665.6,6303$ for $R_0=2,5,10$ and $\lambda^2\ge1000$. In particular $S_2(0)=-\frac{45}{64\pi}$.
+\item \textup{(dipoles)} For $\lambda^2\ge31.15$, $W$ has exactly one zero in $\{|z-\frac i2|\le\frac14\}$; it is simple and purely imaginary, $z_*=i\big(\frac12-\frac{\sqrt3}4h_\lambda(0)(1+\frac{23\eps}{32\pi}+O(\eps^2))\big)$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(i), (ii): $\ln W=\ln\Omega+\mathrm{Log}(1+(\Rcal+P_{\mathrm{dip}})/\Omega)$ with $m_\Omega\ge1.152$ ($R_0\le10$, $\lambda^2\ge1000$), $|P_{\mathrm{dip}}|\le|h_\lambda(0)|/r$ off the discs, $|\mathrm{Log}(1+w)|\le|w|/(1-|w|)$, and $\ln\Omega-\pred=-\frac{45}{32}\nu+\nu^2G_2(z,\nu)$ with $|G_2|$ bounded by \cref{lem:C-G2}; the thresholds are those at which $C_\Rcal\eps^2<m_\Omega$. Constants: \texttt{src/g3/g3\_final.py}, \texttt{certificates/g3/g3\_final.log} ($\lambda^2\ge1000$) and \texttt{src/j0/j0\_g3.py}, \texttt{certificates/j0/j0\_g3.log} ($13\le\lambda^2\le1000$).
+(iii) Let $D_+=\{|z-\frac i2|\le\frac14\}$ and $m_\Omega=\min_{D_+}|\Omega|$; one verifies $m_\Omega-C_\Rcal(5)\eps^2>\frac23$ for $\lambda^2\ge31.15$ (\texttt{certificates/j0/j0\_g3.log}). The function $(z-\frac i2)W=(z-\frac i2)(\Omega+\Rcal)-\frac{h_\lambda(0)}{2(z+\frac i2)}$ is holomorphic in $D_+$; on $\partial D_+$ the first term has modulus $\ge\frac14(m_\Omega-C_\Rcal\eps^2)$, which exceeds the second ($\le\frac23|h_\lambda(0)|$). Since $\Omega+\Rcal=W-P_{\mathrm{dip}}$ does not vanish in $D_+$, Rouch\'e's theorem shows that $(z-\frac i2)W$ has exactly one zero in $D_+$; it is not $\frac i2$ (where the value is $\frac i2h_\lambda(0)\ne0$), hence it is a zero of $W$, and it is simple. If $|z-\frac i2|\ge|h_\lambda(0)|$, then $|P_{\mathrm{dip}}(z)|\le\frac1{2|z+\frac i2|}\le\frac23$, so $|W|\ge m_\Omega-C_\Rcal\eps^2-\frac23>0$: the zero lies in $|z-\frac i2|<|h_\lambda(0)|$. Since $W(-\bar z)=\overline{W(z)}$ and $D_+$ is invariant under $z\mapsto-\bar z$, the zero is purely imaginary. The expansion of $z_*$ follows from $\Omega(\frac i2,\eps)=\frac2{\sqrt3}(1-\frac{23\eps}{32\pi})+O(\eps^2)$.
+\end{proof}
+
+\subsection{The middle zone}
+\paragraph{The inner approximant.} Divide \eqref{eq:rec} by $c$: $sY(s+2)+(\nu s(s-1)-X)Y(s)-(s-1)Y(s-2)=0$. At $\nu=0$ this is the Hermite recurrence $\Lcal_nY:=sY(s+2)-(2n+1)Y(s)-(s-1)Y(s-2)=0$, with polynomial solutions $P_0=1$, $P_4=4s^2-4s+3$. For $n\in\{0,4\}$ there are unique polynomials $Q_a$ $(a\ge1)$ of degree $\le\frac n2+2a$ with $[s^{n/2}]Q_a=0$ and unique rationals $\kappa^{(n)}_a$ such that
+\[
+\Lcal_nQ_a+\kappa^{(n)}_aP_n=-s(s-1)Q_{a-1}-\sum_{1\le i<a}\kappa^{(n)}_iQ_{a-i}\qquad(Q_0=P_n),
+\]
+because $\Lcal_ns^d=(4d-2n)s^d+(\text{lower terms})$ is triangular and vanishes on the diagonal only for $d=\frac n2$, where solvability fixes $\kappa_a$. Thus $\sum_a\nu^aQ_a$ solves the recurrence formally for $X=(2n+1)-\sum_a\kappa_a^{(n)}\nu^a$; the $\kappa^{(n)}_a$ coincide with those of \cref{thm:chi}. Define $L_a=N_a/P_n^a$ $(N_a\in\mathbb Q[s])$ by $\ln\big(\sum_a\nu^aQ_a/P_n\big)=\sum_{a\ge1}\nu^aL_a$, and
+\[
+Y^{(n)}_7(s)=P_n(s)\exp\Big(\sum_{a=1}^7\nu^aL_a(s)\Big),\qquad X^{(n)}_7=(2n+1)-\sum_{a=1}^7\kappa^{(n)}_a\nu^a .
+\]
+For example $L_1=-\frac{s(s-1)}8$, $L_2=-\frac{5s(s-1)}{64}$ for $n=0$, and $L_1=-\frac{16s^4-32s^3+16s-69}{32P_4(s)}$ for $n=4$. The polynomial part of $L_a$ has degree $\le a+1$; $L_a(1-s)=L_a(s)$ and $P_n(1-s)=P_n(s)$, so $Y_7^{(n)}(1-s)=Y_7^{(n)}(s)$ identically; the Taylor coefficients of order $\nu^0,\dots,\nu^7$ of the residual of $Y_7^{(n)}$ (with $X=X_7^{(n)}$) vanish identically. (Exact rational arithmetic: \texttt{src/mid/mid\_formal.py}, \texttt{certificates/mid/mid\_formal.log}; the symmetry: \texttt{src/j0/j0\_lam.py}, \texttt{certificates/j0/j0\_lam.log}.)
+
+\paragraph{Defect of $Y_7$.} In the variables $p=\nu s=s/c$, $\eta=1/s$ (so $\nu=p\eta$), the defect \eqref{eq:defect} of $Y^{(n)}_7$ for the true recurrence ($X=X_n$) satisfies, for $|p|\le\frac12$, $|\eta|\le\frac16$ (computer-assisted, \cref{lem:C-defect}),
+\[
+|\theta|\le M_*|\nu s|^8+G_n|\delta X|/|s|,\qquad \delta X=X_n-X^{(n)}_7,
+\]
+with $M_*\le0.2910$, $G_4\le3.599$ for $n=4$ and $M_*\le0.01080$, $G_0\le1.476$ for $n=0$; $|\delta X|$ is bounded by \cref{thm:chi}.
+
+\paragraph{The outer approximant.} $Y^{(3)}_n=\exp(c\Phi+A_1+\nu A_2+\nu^2A_3)$, with $A_1,A_2,A_3$ of \cref{prop:wkb} evaluated at the exact $X=X_n$ (explicit formulas in \cref{app:proofs-outer}). Its defect satisfies $|\theta^{(3)}(s)|\le M_{\mathrm{out}}(2/|s|)^4$ for $|s|\ge40$ (\cref{thm:G22}).
+
+\paragraph{Matching.} Let $D_n(s)=\ln Y^{(3)}_n(s)-\ln Y^{(n)}_7(s)$ (with $X=X^{(n)}_7$ in $Y^{(3)}$) and $F_n=\partial_sD_n$, regarded as a function of $(p,\eta)$; $F_n$ is holomorphic on $\{|p|\le1,|\eta|\le\frac15\}$. Its Taylor series $F_n=\sum a^{(n)}_{ab}p^a\eta^b$ is computed exactly (rational arithmetic), and in the range $a\le12$, $b\le8$ its support is exactly
+\[
+\mathcal S=\{b\ge4\}\cup\{a\ge8,\ b\ge1\}\cup\{a\ \text{odd}\ \ge9,\ b=0\},
+\]
+with leading term $a^{(4)}_{0,4}=\frac54$ for $n=4$ and $a^{(0)}_{1,4}=\frac7{64}$ for $n=0$ (\texttt{src/j0/j0\_symb.py}, \texttt{certificates/j0/j0\_symb.log}). We put $\Gamma_n=D_n(40)$ (with the exact $X_n$) and $\Kcal_n=K_ne^{\Gamma_n}$.
+
+\begin{theorem}[Middle zone; computer-assisted]\label{thm:DII}
+Let $\lambda^2\ge44.4$. For $z\in\ZII(8)$,
+\[
+\Big|\ln W(z)-\ln\tfrac2{\sqrt3}-\pi\lambda^2S(x)-S_1(x)\Big|\le B(\lambda),
+\]
+where $\ln W$ is the branch continuous on $\ZII(8)$ and real on $\R$, and
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+$\lambda^2$ & $[44.4,57.47)$ & $[57.47,100)$ & $[100,1040)$ & $[1040,10^{12}/2\pi)$ & $\ge10^{12}/2\pi$\\
+\midrule
+$B(\lambda)\le$ & $1.345$ & $0.582$ & $0.518$ & $0.0180$ & $4.9\cdot10^{-3}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+(the last column is $c\ge10^{12}$). In particular $|W(z)|\ge\frac2{\sqrt3}\exp(\pi\lambda^2\Re S+\Re S_1-B(\lambda))>0$ on $\ZII(8)$.
+\end{theorem}
+The proof (\cref{app:proofs-DII}) has three steps. (1) For each mode $n\in\{0,4\}$ and each point of $\ZII(8)$, either $|\ln\Wt_n(s)-\ln\Kcal_n-\ln Y^{(n)}_7(s)|\le E_n$ (form (a)) or $|\ln\Wt_n(s)-\ln K_n-\ln Y^{(3)}_n(s)|\le E_n$ (form (b)), and at $s=1$ form (a) holds with $E_n^{(1)}$ (\cref{prop:C-forms}, \cref{tab:En}); the covering ``for all $\lambda\ge\lambda_0$'' consists of the exact recursion on $[23.88,100]$, closed-form chains on boxes covering $[100,1.6\cdot10^{11}]$ and an asymptotic lemma for $c\ge10^{12}$. (2) The two modes are combined exactly, the factor $s(s-1)$ is extracted from $P_4-3$, and the resulting function is compared with $\pi\lambda^2S+S_1$ by a certified bound $\eps_\Lambda$ (\cref{lem:C-Lambda}). (3) The unknown constant $\ln(16\Kcal_0\Kcal_4)$ is eliminated at the real point $z=8$ by \cref{thm:G3} (\cref{lem:C-K}). The bound is $B=\mathfrak N+2\eps_\Lambda+2\eta_W$ with the quantities defined in \cref{app:proofs-DII} and tabulated in \cref{tab:B}.
+
+For $23.88\le\lambda^2<44.4$ forms (a)/(b) are still available and give $W\ne0$ in $\ZII(8)$, but not the target form above.
+
+\subsection{The outer zone}
+\begin{theorem}[Uniform outer defect; computer-assisted]\label{thm:G22}
+Let $c\ge62.5$ and $X\in[8.8,9]$ $(n=4)$, $X\in[0.95,1]$ $(n=0)$. For $\Re s\ge-\frac12$, $|\Im s|\le c$, $|s|\ge40$: $|\theta^{(3)}(s)|\le M_{\mathrm{out}}(2/|s|)^4$ with $M_{\mathrm{out}}\le168.3$, resp.\ $7.60$.
+\end{theorem}
+The proof is in \cref{app:proofs-outer}: with $\zeta=1/u=e^{-\arsinh w}$ and $\vartheta:=2/s=\nu/w$, the defect is an explicit function $\Theta(\zeta,\vartheta,X)$ \emph{not depending on $c$}, holomorphic on five polydiscs covering the physical region and vanishing to order $4$ in $\vartheta$; the supremum of $\Theta/\vartheta^4$ is certified by the maximum principle and a discrete Fourier transform with an explicit aliasing bound. Moreover $|A_2|\le1.572/|w|$, $|A_3|\le13.1/|w|^4$ for $|w|\ge1$ ($n=4$).
+
+\begin{lemma}[Form (b) up to $x=\frac12$; computer-assisted]\label{lem:OX}
+For $\lambda^2\ge100$, $a\in[-\frac12,\frac32]$, $s=a+i\sigma$, $x=\sigma/(2c)\in[5/\sqrt c,\frac12]$:
+$|\ln\Wt_n(s)-\ln K_n-\ln Y^{(3)}_n(s)|\le E^{\mathrm{out}}_n$ with $E^{\mathrm{out}}_4\le0.01165$, $E^{\mathrm{out}}_0\le5.14\cdot10^{-4}$ for $100\le\lambda^2\le10^{12}/2\pi$, and $E^{\mathrm{out}}_4\le6.73\cdot10^{-12}$, $E^{\mathrm{out}}_0\le3.04\cdot10^{-13}$ for $c\ge10^{12}$.
+\end{lemma}
+
+\begin{lemma}[Multiplier of form (b); computer-assisted]\label{thm:Mb}
+For $\lambda^2\ge100$, $x=\Re z/(2c)\in[5/\sqrt c,\frac12]$, $|\Im z|\le1$:
+\[
+|W(z)|\ge\frac2{\sqrt3}\exp\big(\pi\lambda^2S(x)-0.0351-B(\lambda)\big)>0 .
+\]
+\end{lemma}
+Both proofs are in \cref{app:proofs-outer}. The key identity behind \cref{thm:Mb} is the exact representation \eqref{eq:C-Mb} of $W$ in terms of the outer approximants of the two modes and of $s_2=1-\bar s$; it shows that the phase of the reflected term is $e^{i(9-X_4)\pi/4}$ times a small factor. This explains the positivity of $W$ on $\R$ in $\ZIII$: it is a consequence of $X_4\approx9$, i.e.\ $(X_4-1)\pi/4\approx2\pi$.
+
+\begin{remark}
+Beyond the edge ($x>1$), numerically $|Wg|$ stays at the level $e^{-c}$, $W$ oscillates with frequency $2\pi\lambda^2\operatorname{arccosh}x$, and its zeros are close to the zeros of $\mathrm{Bi}(-\zeta)$, $\zeta=2(\pi\lambda^2)^{2/3}(x-x_{\mathrm{tp}})$, $x_{\mathrm{tp}}=1-\frac{9/2}{4\pi\lambda^2}$ (e.g.\ first zero $1.1756$ at $\lambda^2=60$ versus $1.1737$ for $\mathrm{Bi}$); we have no proof of this.
+\end{remark}
+
+\subsection{Assembly}
+\begin{theorem}[Explicit lower bound and zeros of $W$]\label{thm:D}
+Let $\lambda^2\ge100$. In $\Pi=\{|\Re z|\le c,|\Im z|\le1\}$:
+\begin{enumerate}[label=\textup{(D\arabic*)}]
+\item $W$ has exactly two zeros $\pm z_*$; they are simple, purely imaginary, and $|z_*-\frac i2|<|h_\lambda(0)|$;
+\item on $\ZI(10)$, $W=P_{\mathrm{dip}}+\Omega+O^*(C_\Rcal(10)\eps^2)$;
+\item on $\ZII(8)$, \cref{thm:DII} holds; on $\ZIII$, \cref{thm:Mb} holds.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Since $5/\sqrt c\le10\sqrt c/(2c)$, the sets $\ZI(10)$, $\ZII(8)$ and the set $\{x\in[5/\sqrt c,\frac12]\}\supset\ZIII$ of \cref{thm:Mb} cover $\Pi$. On $\ZIII$ and $\ZII(8)$, $W\ne0$ by \cref{thm:Mb,thm:DII}. On $\ZI(10)$ outside the discs $|z\mp\frac i2|\le\frac14$ we have $|P_{\mathrm{dip}}|\le8|h_\lambda(0)|\le6\cdot10^{-14}$ (\cref{lem:h0}) and $|W|\ge|\Omega|-C_\Rcal(10)\eps^2-8|h_\lambda(0)|>0$, since $|\Omega|\ge\frac2{\sqrt3}(1-0.244\eps)-10^{-5}\ge1.15$ on $\ZI(10)$ (because $\Re z^2\ge-1$ there) and $C_\Rcal(10)\eps^2\le0.416$ for $\lambda^2\ge100$ (\cref{thm:G3}); inside the discs \cref{cor:G3}(iii) gives exactly one zero each, within $|h_\lambda(0)|$ of the pole, and the symmetry $W(-z)=W(z)$ gives the pair $\pm z_*$. (D2) is \cref{thm:G3}.
+\end{proof}
+
+\begin{remark}
+For fixed $x_0\in(\frac12,1)$ the analogue of \cref{thm:D} on $\Pi(x_0)$ holds for $\lambda\ge\lambda_0(x_0)$ with non-explicit constants depending on $1-x_0$ (Cauchy radius $\min(|w|/4,(1-x_0)/2)$ in the outer analysis). Making it explicit requires rerunning \cref{thm:G22,lem:OX} with $|\Im s|\le2cx_0$; see \cref{sec:open}.
+\end{remark}

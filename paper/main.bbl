@@ -1,0 +1,311 @@
+\begin{thebibliography}{48}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Ahlfors(1979)]{Ahlfors}
+Lars~V. Ahlfors.
+\newblock \emph{Complex Analysis}.
+\newblock McGraw-Hill, New York, 3 edition, 1979.
+
+\bibitem[Alp\"oge(2026)]{Alpoge2026}
+Levent Alp\"oge.
+\newblock \url{https://alpo.ge/remark.pdf}, 2026.
+\newblock Announcement of a proof of the generalised {R}iemann hypothesis, 20
+  November 2026.
+
+\bibitem[Balanzario and S\'anchez-Ortiz(2007)]{BalanzarioSanchezOrtiz2007}
+Eugenio~P. Balanzario and Jorge S\'anchez-Ortiz.
+\newblock Zeros of the {D}avenport--{H}eilbronn counterexample.
+\newblock \emph{Mathematics of Computation}, 76\penalty0 (260):\penalty0
+  2045--2049, 2007.
+
+\bibitem[Bellotti and Wong(2024)]{BellottiWong2024}
+Chiara Bellotti and Peng-Jie Wong.
+\newblock Improved estimates for the argument and zero-counting function of the
+  {R}iemann zeta-function (with an appendix by andrew fiori), 2024.
+\newblock arXiv v2.
+
+\bibitem[Bennett et~al.(2021)Bennett, Martin, O'Bryant, and
+  Rechnitzer]{BMOR2021}
+Michael~A. Bennett, Greg Martin, Kevin O'Bryant, and Andrew Rechnitzer.
+\newblock Counting zeros of {D}irichlet {$L$}-functions.
+\newblock \emph{Mathematics of Computation}, 90\penalty0 (329):\penalty0
+  1455--1482, 2021.
+\newblock \doi{10.1090/mcom/3599}.
+\newblock arXiv:2005.02989.
+
+\bibitem[Benzaid and Lutz(1987)]{BenzaidLutz1987}
+Z.~Benzaid and D.~A. Lutz.
+\newblock Asymptotic representation of solutions of perturbed systems of linear
+  difference equations.
+\newblock \emph{Studies in Applied Mathematics}, 77\penalty0 (3):\penalty0
+  195--221, 1987.
+
+\bibitem[Berry and Keating(1999)]{BerryKeating1999}
+Michael~V. Berry and Jonathan~P. Keating.
+\newblock The {R}iemann zeros and eigenvalue asymptotics.
+\newblock \emph{SIAM Review}, 41\penalty0 (2):\penalty0 236--266, 1999.
+
+\bibitem[Bonami et~al.(2021)Bonami, Jaming, and Karoui]{BJK2021}
+Aline Bonami, Philippe Jaming, and Abderrazek Karoui.
+\newblock Non-asymptotic behaviour of the spectrum of the sinc kernel operator
+  and related applications.
+\newblock \emph{Journal of Mathematical Physics}, 62\penalty0 (3):\penalty0
+  033511, 2021.
+\newblock \doi{10.1063/1.5140496}.
+\newblock arXiv:1804.01257.
+
+\bibitem[Connes(1999)]{Connes1999}
+Alain Connes.
+\newblock Trace formula in noncommutative geometry and the zeros of the
+  {R}iemann zeta function.
+\newblock \emph{Selecta Mathematica (N.S.)}, 5\penalty0 (1):\penalty0 29--106,
+  1999.
+
+\bibitem[Connes and Consani(2023)]{CC23}
+Alain Connes and Caterina Consani.
+\newblock Spectral triples and $\zeta$-cycles.
+\newblock \emph{L'Enseignement Math\'ematique}, 69\penalty0 (1--2):\penalty0
+  93--148, 2023.
+\newblock \doi{10.4171/LEM/1049}.
+
+\bibitem[Connes and van Suijlekom(2025)]{CvS25}
+Alain Connes and Walter~D. van Suijlekom.
+\newblock Quadratic forms, real zeros and echoes of the spectral action, 2025.
+
+\bibitem[Connes et~al.(2025)Connes, Consani, and Moscovici]{CCM25}
+Alain Connes, Caterina Consani, and Henri Moscovici.
+\newblock Zeta spectral triples, 2025.
+\newblock arXiv v1, 27 Nov 2025; numbering of lemmas and equations as in the
+  arXiv version.
+
+\bibitem[Costin and Costin(1996)]{CostinCostin1996}
+Ovidiu Costin and Rodica Costin.
+\newblock Rigorous {WKB} for finite-order linear recurrence relations with
+  smooth coefficients.
+\newblock \emph{SIAM Journal on Mathematical Analysis}, 27\penalty0
+  (1):\penalty0 110--134, 1996.
+
+\bibitem[Davenport and Heilbronn(1936)]{DavenportHeilbronn1936}
+H.~Davenport and H.~Heilbronn.
+\newblock On the zeros of certain {D}irichlet series {I}, {II}.
+\newblock \emph{Journal of the London Mathematical Society}, 11:\penalty0
+  181--185, 307--312, 1936.
+
+\bibitem[Davenport(2000)]{Davenport2000}
+Harold Davenport.
+\newblock \emph{Multiplicative Number Theory}, volume~74 of \emph{Graduate
+  Texts in Mathematics}.
+\newblock Springer, 3 edition, 2000.
+\newblock Revised by H. L. Montgomery.
+
+\bibitem[Flammer(1957)]{Flammer1957}
+Carson Flammer.
+\newblock \emph{Spheroidal Wave Functions}.
+\newblock Stanford University Press, Stanford, 1957.
+
+\bibitem[Fuchs(1964)]{Fuchs1964}
+W.~H.~J. Fuchs.
+\newblock On the eigenvalues of an integral equation arising in the theory of
+  band-limited signals.
+\newblock \emph{Journal of Mathematical Analysis and Applications}, 9:\penalty0
+  317--330, 1964.
+
+\bibitem[Hasanalizade et~al.(2022)Hasanalizade, Shen, and Wong]{HSW2022}
+Elchin Hasanalizade, Quanli Shen, and Peng-Jie Wong.
+\newblock Counting zeros of the {R}iemann zeta function.
+\newblock \emph{Journal of Number Theory}, 235:\penalty0 219--241, 2022.
+\newblock \doi{10.1016/j.jnt.2021.06.032}.
+\newblock arXiv:2107.06506; corrected constant $C_3=9.4925$ as in
+  Bellotti--Wong, arXiv:2412.15470.
+
+\bibitem[Heath-Brown(1995)]{HeathBrown1995}
+D.~R. Heath-Brown.
+\newblock A mean value estimate for real character sums.
+\newblock \emph{Acta Arithmetica}, 72\penalty0 (3):\penalty0 235--275, 1995.
+\newblock \doi{10.4064/aa-72-3-235-275}.
+
+\bibitem[Ingham(1932)]{Ingham1932}
+A.~E. Ingham.
+\newblock \emph{The Distribution of Prime Numbers}, volume~30 of
+  \emph{Cambridge Tracts in Mathematics and Mathematical Physics}.
+\newblock Cambridge University Press, 1932.
+
+\bibitem[Johansson(2017)]{Johansson2017}
+Fredrik Johansson.
+\newblock Arb: efficient arbitrary-precision midpoint-radius interval
+  arithmetic.
+\newblock \emph{IEEE Transactions on Computers}, 66\penalty0 (8):\penalty0
+  1281--1292, 2017.
+
+\bibitem[Jutila(1975)]{Jutila1975}
+Matti Jutila.
+\newblock On mean values of {D}irichlet polynomials with real characters.
+\newblock \emph{Acta Arithmetica}, 27:\penalty0 191--198, 1975.
+
+\bibitem[Kaczorowski and Pintz(1986)]{KaczorowskiPintz1986}
+J.~Kaczorowski and J.~Pintz.
+\newblock Oscillatory properties of arithmetical functions. {I}.
+\newblock \emph{Acta Mathematica Hungarica}, 48, 1986.
+\newblock \doi{10.1007/BF01949062}.
+
+\bibitem[Kato(1949)]{Kato1949}
+Tosio Kato.
+\newblock On the upper and lower bounds of eigenvalues.
+\newblock \emph{Journal of the Physical Society of Japan}, 4:\penalty0
+  334--339, 1949.
+
+\bibitem[Kato(1995)]{Kato1995}
+Tosio Kato.
+\newblock \emph{Perturbation Theory for Linear Operators}.
+\newblock Classics in Mathematics. Springer, Berlin, 1995.
+\newblock Reprint of the 1980 edition.
+
+\bibitem[Knapowski and Tur\'an(1962)]{KnapowskiTuran1962}
+S.~Knapowski and P.~Tur\'an.
+\newblock Comparative prime-number theory. {I}.
+\newblock \emph{Acta Mathematica Academiae Scientiarum Hungaricae},
+  13:\penalty0 299--314, 1962.
+
+\bibitem[Landau(1905)]{Landau1905}
+Edmund Landau.
+\newblock {\"U}ber einen {S}atz von {T}schebyschef.
+\newblock \emph{Mathematische Annalen}, 61:\penalty0 527--550, 1905.
+
+\bibitem[Landau and Pollak(1961)]{LandauPollak1961}
+H.~J. Landau and H.~O. Pollak.
+\newblock Prolate spheroidal wave functions, {F}ourier analysis and
+  uncertainty. {II}.
+\newblock \emph{Bell System Technical Journal}, 40\penalty0 (1):\penalty0
+  65--84, 1961.
+\newblock \doi{10.1002/j.1538-7305.1961.tb03977.x}.
+
+\bibitem[Landau and Pollak(1962)]{LandauPollak1962}
+H.~J. Landau and H.~O. Pollak.
+\newblock Prolate spheroidal wave functions, {F}ourier analysis and
+  uncertainty. {III}. {T}he dimension of the space of essentially time- and
+  band-limited signals.
+\newblock \emph{Bell System Technical Journal}, 41:\penalty0 1295--1336, 1962.
+
+\bibitem[Levin(1964)]{Levin1964}
+B.~Ja. Levin.
+\newblock \emph{Distribution of Zeros of Entire Functions}, volume~5 of
+  \emph{Translations of Mathematical Monographs}.
+\newblock American Mathematical Society, Providence, RI, 1964.
+\newblock Revised edition 1980.
+
+\bibitem[Meixner and Sch\"afke(1954)]{MeixnerSchafke1954}
+Josef Meixner and Friedrich~Wilhelm Sch\"afke.
+\newblock \emph{Mathieusche Funktionen und Sph\"aroidfunktionen}.
+\newblock Springer, Berlin, 1954.
+
+\bibitem[Montgomery and Vaughan(2007)]{MontgomeryVaughan2007}
+Hugh~L. Montgomery and Robert~C. Vaughan.
+\newblock \emph{Multiplicative Number Theory {I}. {C}lassical Theory},
+  volume~97 of \emph{Cambridge Studies in Advanced Mathematics}.
+\newblock Cambridge University Press, 2007.
+
+\bibitem[Olver(1974)]{Olver1974}
+Frank W.~J. Olver.
+\newblock \emph{Asymptotics and Special Functions}.
+\newblock Academic Press, New York, 1974.
+
+\bibitem[Osipov et~al.(2013)Osipov, Rokhlin, and Xiao]{ORX2013}
+Andrei Osipov, Vladimir Rokhlin, and Hong Xiao.
+\newblock \emph{Prolate Spheroidal Wave Functions of Order Zero}, volume 187 of
+  \emph{Applied Mathematical Sciences}.
+\newblock Springer, New York, 2013.
+
+\bibitem[Pintz(1980)]{Pintz1980}
+J\'anos Pintz.
+\newblock On the remainder term of the prime number formula. {I}. {O}n a
+  problem of {L}ittlewood.
+\newblock \emph{Acta Arithmetica}, 36:\penalty0 341--365, 1980.
+\newblock \doi{10.4064/aa-36-4-341-365}.
+
+\bibitem[Platt and Trudgian(2021)]{PlattTrudgian2021}
+Dave Platt and Tim Trudgian.
+\newblock The {R}iemann hypothesis is true up to $3\cdot10^{12}$.
+\newblock \emph{Bulletin of the London Mathematical Society}, 53\penalty0
+  (3):\penalty0 792--797, 2021.
+
+\bibitem[Rademacher(1959/60)]{Rademacher1959}
+Hans Rademacher.
+\newblock On the {P}hragm\'en--{L}indel\"of theorem and some applications.
+\newblock \emph{Mathematische Zeitschrift}, 72:\penalty0 192--204, 1959/60.
+\newblock \doi{10.1007/BF01162949}.
+
+\bibitem[Rosser(1941)]{Rosser1941}
+J.~Barkley Rosser.
+\newblock Explicit bounds for some functions of prime numbers.
+\newblock \emph{American Journal of Mathematics}, 63:\penalty0 211--232, 1941.
+\newblock \doi{10.2307/2371291}.
+
+\bibitem[Rubinstein(2026)]{Rubinstein2026}
+Michael Rubinstein.
+\newblock The {A}lp\"oge--{C}laude proof of the {R}iemann hypothesis explained
+  for the {R}iemann zeta function.
+\newblock \url{https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/},
+  2026.
+\newblock Version 2 (working draft), 22 November 2026; PDF
+  \url{https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper_v2.pdf}.
+
+\bibitem[Rudin(1987)]{Rudin1987}
+Walter Rudin.
+\newblock \emph{Real and Complex Analysis}.
+\newblock McGraw-Hill, New York, 3rd edition, 1987.
+
+\bibitem[Sernau et~al.(2026)]{GRHLean}
+Luke Sernau et~al.
+\newblock grh-lean: {L}ean proof of the generalised {R}iemann hypothesis
+  (shortened version posted 25 {N}ovember 2026).
+\newblock GitHub repository \url{https://github.com/lsernau/grh-lean}, 2026.
+\newblock Accessed 27 November 2026.
+
+\bibitem[Slepian(1965)]{Slepian1965}
+David Slepian.
+\newblock Some asymptotic expansions for prolate spheroidal wave functions.
+\newblock \emph{Journal of Mathematics and Physics}, 44:\penalty0 99--140,
+  1965.
+
+\bibitem[Slepian and Pollak(1961)]{SlepianPollak1961}
+David Slepian and Henry~O. Pollak.
+\newblock Prolate spheroidal wave functions, {F}ourier analysis and
+  uncertainty. {I}.
+\newblock \emph{Bell System Technical Journal}, 40:\penalty0 43--63, 1961.
+
+\bibitem[Spira(1994)]{Spira1994}
+Robert Spira.
+\newblock Some zeros of the {T}itchmarsh counterexample.
+\newblock \emph{Mathematics of Computation}, 63\penalty0 (208):\penalty0
+  747--748, 1994.
+
+\bibitem[Temple(1928)]{Temple1928}
+George Temple.
+\newblock The theory of {R}ayleigh's principle as applied to continuous
+  systems.
+\newblock \emph{Proceedings of the Royal Society of London. Series A},
+  119:\penalty0 276--293, 1928.
+
+\bibitem[Trudgian(2014)]{Trudgian2014}
+Timothy~S. Trudgian.
+\newblock An improved upper bound for the argument of the {R}iemann
+  zeta-function on the critical line {II}.
+\newblock \emph{Journal of Number Theory}, 134:\penalty0 280--292, 2014.
+\newblock \doi{10.1016/j.jnt.2013.07.017}.
+
+\bibitem[Weil(1952)]{Weil1952}
+Andr\'e Weil.
+\newblock Sur les ``formules explicites'' de la th\'eorie des nombres premiers.
+\newblock In \emph{Comm. S\'em. Math. Univ. Lund (Tome suppl\'ementaire)},
+  pages 252--265. Universit\'e de Lund, 1952.
+
+\bibitem[Zygmund(2002)]{Zygmund}
+Antoni Zygmund.
+\newblock \emph{Trigonometric Series}, volume~I.
+\newblock Cambridge University Press, 3 edition, 2002.
+
+\end{thebibliography}

@@ -1,0 +1,8 @@
+check O(p^8): |theta(p=0.01)| = [1.9483e-19 +/- 3.91e-24]
+check O(p^8): |theta(p=0.02)| = [4.9578e-17 +/- 6.65e-23]
+n=1(odd): crude sup |theta_7| on torus |p|=3/4,|eta|=1/5: B <= [4.7780 +/- 4.57e-5]  [cells 2048, 1s]
+   rho_p=0.5, rho_eta=1/6: sum|c_jk|(j>=8)=[0.000109861 +/- 1.14e-10], T<=[2.15e-6 +/- 3.82e-9], aliasing max_(j<8)|c|=[9.37e-39 +/- 2.55e-42]  => M*_1 <= [0.0292272 +/- 2.43e-9]  [grid max |theta|/rho_p^8 = [0.023158 +/- 3.92e-7]]
+   rho_p=0.25, rho_eta=1/6: sum|c_jk|(j>=8)=[3.49491e-7 +/- 3.08e-13], T<=[1.08e-6 +/- 3.33e-9], aliasing max_(j<8)|c|=[5.42e-47 +/- 4.83e-50]  => M*_1 <= [0.164026 +/- 2.91e-7]  [grid max |theta|/rho_p^8 = [0.019585 +/- 2.96e-7]]
+cap=1.6: adaptive refinement failed
+cap=1.45: adaptive refinement failed
+   grid max (128x128) = [1.7864 +/- 3.07e-5]

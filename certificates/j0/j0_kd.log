@@ -1,0 +1,35 @@
+(A) K_D-term N(lambda) = |ln W(R0) - pred(R0)| bound (Theorem G3, certified gap):
+  R0=6: normalization works for lambda^2 >= 18.03
+     lam^2 in [18.03,50): K_D-term <= 4.6695e+00
+     lam^2 in [50.00,60): K_D-term <= 1.3407e-01
+     lam^2 in [60.00,100): K_D-term <= 9.2202e-02
+     lam^2 in [100.00,210): K_D-term <= 3.2617e-02
+     lam^2 in [210.00,500): K_D-term <= 7.9805e-03
+     lam^2 in [500.00,1000.01): K_D-term <= 1.6691e-03
+  R0=8: normalization works for lambda^2 >= 29.93
+     lam^2 in [29.93,50): K_D-term <= 5.2627e+00
+     lam^2 in [50.00,60): K_D-term <= 4.3532e-01
+     lam^2 in [60.00,100): K_D-term <= 2.8371e-01
+     lam^2 in [100.00,210): K_D-term <= 9.2762e-02
+     lam^2 in [210.00,500): K_D-term <= 2.1182e-02
+     lam^2 in [500.00,1000.01): K_D-term <= 3.9614e-03
+  R0=6, lam^2 >= 1000: K_D-term <= 7.4992e-04;  asymptotically <= 0.2238 eps + 523.5 eps^2
+  R0=8, lam^2 >= 1000: K_D-term <= 1.7539e-03;  asymptotically <= 0.2238 eps + 1526.4 eps^2
+(C) spread delta_J(n) = sup |D_n(s) - Gamma_n| over Z_II (needs 10 sqrt c + 0.2 <= 0.6 c, i.e. lambda^2 >= 44.4):
+  c=278.9     lam2=44.39    : delta_J(4) <= 2.6614e-04, delta_J(0) <= 1.6321e-04
+  c=300       lam2=47.75    : delta_J(4) <= 2.0103e-04, delta_J(0) <= 1.2098e-04
+  c=400       lam2=63.66    : delta_J(4) <= 7.1128e-05, delta_J(0) <= 3.7355e-05
+  c=628.3     lam2=100      : delta_J(4) <= 4.4741e-05, delta_J(0) <= 6.0096e-06
+  c=1000      lam2=159.2    : delta_J(4) <= 3.9703e-05, delta_J(0) <= 9.4673e-07
+  c=6283      lam2=1000     : delta_J(4) <= 3.3085e-05, delta_J(0) <= 1.7486e-08
+  c=1e+05     lam2=1.592e+04: delta_J(4) <= 3.2105e-05, delta_J(0) <= 1.1018e-09
+  c=1e+08     lam2=1.592e+07: delta_J(4) <= 3.2475e-05, delta_J(0) <= 1.1172e-12
+  c=1e+12     lam2=1.592e+11: delta_J(4) <= 3.3079e-05, delta_J(0) <= 2.7721e-16
+(D) explicit D-II in target form: B = K_D + 2 eps_Lambda + 2 eta_W,  eta_W = -ln(1 - kappa (e^{E'} - 1)),  E' = E + delta_J(0) + delta_J(4)
+  lam^2 in [44.4,57.47) R0=8: K_D<=6.106e-01  eps_Lambda<=3.273e-03  sup|F4|<=6.981e-02 kappa<=1.02565  delta_J(4,0)<=2.66e-04,1.63e-04  E'=2.6026e-01  eta_W<=3.6369e-01  =>  B<=1.3445e+00
+  lam^2 in [57.47,100) R0=8: K_D<=3.185e-01  eps_Lambda<=1.880e-03  sup|F4|<=4.901e-02 kappa<=1.02512  delta_J(4,0)<=2.01e-04,1.21e-04  E'=1.1235e-01  eta_W<=1.2999e-01  =>  B<=5.8220e-01
+  lam^2 in [100,1040) R0=8: K_D<=9.469e-02  eps_Lambda<=5.810e-04  sup|F4|<=2.115e-02 kappa<=1.02442  delta_J(4,0)<=4.47e-05,6.01e-06  E'=1.7040e-01  eta_W<=2.1111e-01  =>  B<=5.1808e-01
+  lam^2 in [1040,1.6e+11) R0=8: K_D<=1.630e-03  eps_Lambda<=4.197e-05  sup|F4|<=2.074e-03 kappa<=1.02395  delta_J(4,0)<=3.31e-05,1.75e-08  E'=7.8831e-03  eta_W<=8.1369e-03  =>  B<=1.7987e-02
+  lam^2 in [1040,1.6e+11) R0=6: K_D<=7.016e-04  eps_Lambda<=4.200e-05  sup|F4|<=2.074e-03 kappa<=1.04326  delta_J(4,0)<=3.31e-05,1.75e-08  E'=1.1783e-02  eta_W<=1.2443e-02  =>  B<=2.5671e-02
+  lam^2 in [1.592e+11,inf) R0=8: K_D<=1.406e-12  eps_Lambda<=4.400e-11  sup|F4|<=1.320e-09 kappa<=1.02390  delta_J(4,0)<=3.25e-05,1.12e-12  E'=2.3894e-03  eta_W<=2.4525e-03  =>  B<=4.9049e-03
+  lam^2 in [1.592e+11,inf) R0=6: K_D<=1.406e-12  eps_Lambda<=4.402e-11  sup|F4|<=1.320e-09 kappa<=1.04317  delta_J(4,0)<=3.25e-05,1.12e-12  E'=1.9439e-02  eta_W<=2.0689e-02  =>  B<=4.1379e-02

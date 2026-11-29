@@ -1,0 +1,49 @@
+
+=== THEOREM lam2=31: N=N_sub=202, edge om_N=369.6005  (59s, prec 3200 bits, Legendre terms 327)
+   prolate eigenvectors enclosed rigorously: ||error||_2 <= 0.0e+00 (psi_0), 0.0e+00 (psi_4); eigenvalue isolation by Sturm count: ok
+   rigorous coefficient error bound B = 0.0e+00; max radius of normalized coefficient balls = 0.0e+00
+   all 202 eigenvalues real, positive and simple: True
+   rigorous count of zeta zeros below the edge (Turing): 182; certified by sign change of xi: 182, enclosures disjoint: True
+   eigenvalues strictly below the edge: 182
+      k= 1  eigenvalue 14.1347251417   |eigenvalue - gamma_k| <= 1.00e-30
+      k= 2  eigenvalue 21.0220396388   |eigenvalue - gamma_k| <= 1.00e-30
+      k= 5  eigenvalue 32.9350615877   |eigenvalue - gamma_k| <= 1.00e-30
+      k=10  eigenvalue 49.7738324777   |eigenvalue - gamma_k| <= 1.00e-30
+      k=20  eigenvalue 77.1448400689   |eigenvalue - gamma_k| <= 1.00e-30
+      k=50  eigenvalue 143.1118458076   |eigenvalue - gamma_k| <= 1.00e-30
+      k=100  eigenvalue 236.5242296658   |eigenvalue - gamma_k| <= 1.24e-21
+      k=150  eigenvalue 318.8531041382   |eigenvalue - gamma_k| <= 1.18e-07
+   remaining eigenvalues: [371.827, 383.442, 394.564, 410.462, 427.065, 449.383, 473.353, 504.749, 539.498, 585.048, 637.295, 707.252, 791.458, 909.58, 1062.843, 1298.662, 1651.158, 2324.427, 3812.648, 11826.319]
+
+=== THEOREM lam2=32: N=N_sub=210, edge om_N=380.7183  (65s, prec 3200 bits, Legendre terms 330)
+   prolate eigenvectors enclosed rigorously: ||error||_2 <= 0.0e+00 (psi_0), 0.0e+00 (psi_4); eigenvalue isolation by Sturm count: ok
+   rigorous coefficient error bound B = 0.0e+00; max radius of normalized coefficient balls = 4.9e-324
+   all 210 eigenvalues real, positive and simple: True
+   rigorous count of zeta zeros below the edge (Turing): 189; certified by sign change of xi: 189, enclosures disjoint: True
+   eigenvalues strictly below the edge: 189
+      k= 1  eigenvalue 14.1347251417   |eigenvalue - gamma_k| <= 1.00e-30
+      k= 2  eigenvalue 21.0220396388   |eigenvalue - gamma_k| <= 1.00e-30
+      k= 5  eigenvalue 32.9350615877   |eigenvalue - gamma_k| <= 1.00e-30
+      k=10  eigenvalue 49.7738324777   |eigenvalue - gamma_k| <= 1.00e-30
+      k=20  eigenvalue 77.1448400689   |eigenvalue - gamma_k| <= 1.00e-30
+      k=50  eigenvalue 143.1118458076   |eigenvalue - gamma_k| <= 1.00e-30
+      k=100  eigenvalue 236.5242296658   |eigenvalue - gamma_k| <= 4.24e-24
+      k=150  eigenvalue 318.8531042561   |eigenvalue - gamma_k| <= 1.82e-10
+   remaining eigenvalues: [382.083, 391.235, 402.649, 416.351, 432.583, 452.123, 474.998, 502.39, 534.703, 573.783, 620.807, 679.0, 751.373, 844.592, 966.963, 1135.974, 1380.454, 1768.374, 2466.077, 4106.11, 12271.002]
+
+=== THEOREM lam2=33: N=N_sub=219, edge om_N=393.5406  (71s, prec 3200 bits, Legendre terms 333)
+   prolate eigenvectors enclosed rigorously: ||error||_2 <= 0.0e+00 (psi_0), 0.0e+00 (psi_4); eigenvalue isolation by Sturm count: ok
+   rigorous coefficient error bound B = 4.4e-323; max radius of normalized coefficient balls = 1.6e-322
+   all 219 eigenvalues real, positive and simple: True
+   rigorous count of zeta zeros below the edge (Turing): 198; certified by sign change of xi: 198, enclosures disjoint: True
+   eigenvalues strictly below the edge: 198
+      k= 1  eigenvalue 14.1347251417   |eigenvalue - gamma_k| <= 1.00e-30
+      k= 2  eigenvalue 21.0220396388   |eigenvalue - gamma_k| <= 1.00e-30
+      k= 5  eigenvalue 32.9350615877   |eigenvalue - gamma_k| <= 1.00e-30
+      k=10  eigenvalue 49.7738324777   |eigenvalue - gamma_k| <= 1.00e-30
+      k=20  eigenvalue 77.1448400689   |eigenvalue - gamma_k| <= 1.00e-30
+      k=50  eigenvalue 143.1118458076   |eigenvalue - gamma_k| <= 1.00e-30
+      k=100  eigenvalue 236.5242296658   |eigenvalue - gamma_k| <= 6.74e-26
+      k=150  eigenvalue 318.8531042563   |eigenvalue - gamma_k| <= 4.52e-11
+   remaining eigenvalues: [399.348, 411.029, 422.833, 438.715, 455.849, 477.762, 501.83, 532.077, 566.024, 608.816, 658.181, 721.579, 797.524, 898.751, 1027.124, 1210.278, 1466.68, 1886.598, 2617.877, 4394.568, 12875.621]
+done

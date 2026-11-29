@@ -1,0 +1,10 @@
+tail lemma: min_k k^2 [a(k) + 1/((2k-1)^2-4)] over k = 3..2e4, 1e5..1e12 = 0.250000000000250000000000437500000000625
+cells: 220 (ratio 1.02);  min certified Delta_1 = 23.7569  (8 pi = 25.1327)
+  lam^2 in [13,20): Delta_1 >= 23.7569
+  lam^2 in [20,30): Delta_1 >= 23.9335
+  lam^2 in [30,100): Delta_1 >= 24.0493
+  lam^2 in [100,1000.1): Delta_1 >= 24.2060
+
+real	0m4.888s
+user	0m4.781s
+sys	0m0.064s

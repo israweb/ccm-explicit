@@ -1,0 +1,6 @@
+Part 0 (coverage of P by D_k and conjugates, Lipschitz-margined grid in w): points 490705, uncovered 0   [1s]
+Part 1: polydisc |zeta-0.1|<=0.18, |eps|<=1/4: no branch cut / zero met; cells verified 7344   [0s]
+Part 1: polydisc |zeta-0.33|<=0.22, |eps|<=1/4: no branch cut / zero met; cells verified 34608   [1s]
+Part 1: polydisc |zeta-0.58|<=0.38, |eps|<=1/4: no branch cut / zero met; cells verified 1647088   [35s]
+Part 1: polydisc |zeta-0.86|<=0.42, |eps|<=1/4: no branch cut / zero met; cells verified 2293396   [50s]
+Part 1: polydisc |zeta-(0.82-0.33j)|<=0.27, |eps|<=1/4: no branch cut / zero met; cells verified 7110946   [154s]

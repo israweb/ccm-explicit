@@ -1,0 +1,48 @@
+
+=== THEOREM lam2=46: N=N_sub=338, edge om_N=554.6920  (191s, prec 3200 bits, Legendre terms 444)
+   prolate eigenvectors enclosed rigorously: ||error||_2 <= 0.0e+00 (psi_0), 0.0e+00 (psi_4); eigenvalue isolation by Sturm count: ok
+   rigorous coefficient error bound B = 0.0e+00; max radius of normalized coefficient balls = 0.0e+00
+   all 338 eigenvalues real, positive and simple: True
+   rigorous count of zeta zeros below the edge (Turing): 308; certified by sign change of xi: 308, enclosures disjoint: True
+   eigenvalues strictly below the edge: 308
+      k= 1  eigenvalue 14.1347251417   |eigenvalue - gamma_k| <= 1.00e-30
+      k= 2  eigenvalue 21.0220396388   |eigenvalue - gamma_k| <= 1.00e-30
+      k= 5  eigenvalue 32.9350615877   |eigenvalue - gamma_k| <= 1.00e-30
+      k=10  eigenvalue 49.7738324777   |eigenvalue - gamma_k| <= 1.00e-30
+      k=20  eigenvalue 77.1448400689   |eigenvalue - gamma_k| <= 1.00e-30
+      k=50  eigenvalue 143.1118458076   |eigenvalue - gamma_k| <= 1.00e-30
+      k=100  eigenvalue 236.5242296658   |eigenvalue - gamma_k| <= 1.00e-30
+      k=150  eigenvalue 318.8531042563   |eigenvalue - gamma_k| <= 1.00e-30
+   remaining eigenvalues: [555.858, 562.645, 574.114, 585.324, 599.655, 614.637, 632.812, 652.087, 674.897, 699.384, 728.085, 759.278, 795.799, 836.027, 883.369, 936.352, 999.389, 1071.351, 1158.503, 1260.638, 1387.754, 1542.335, 1743.107, 2001.511, 2362.06, 2874.378, 3696.877, 5151.774, 8619.341, 25536.493]
+
+=== THEOREM lam2=47: N=N_sub=348, edge om_N=567.9129  (207s, prec 3200 bits, Legendre terms 447)
+   prolate eigenvectors enclosed rigorously: ||error||_2 <= 0.0e+00 (psi_0), 0.0e+00 (psi_4); eigenvalue isolation by Sturm count: ok
+   rigorous coefficient error bound B = 0.0e+00; max radius of normalized coefficient balls = 0.0e+00
+   all 348 eigenvalues real, positive and simple: True
+   rigorous count of zeta zeros below the edge (Turing): 318; certified by sign change of xi: 318, enclosures disjoint: True
+   eigenvalues strictly below the edge: 318
+      k= 1  eigenvalue 14.1347251417   |eigenvalue - gamma_k| <= 1.00e-30
+      k= 2  eigenvalue 21.0220396388   |eigenvalue - gamma_k| <= 1.00e-30
+      k= 5  eigenvalue 32.9350615877   |eigenvalue - gamma_k| <= 1.00e-30
+      k=10  eigenvalue 49.7738324777   |eigenvalue - gamma_k| <= 1.00e-30
+      k=20  eigenvalue 77.1448400689   |eigenvalue - gamma_k| <= 1.00e-30
+      k=50  eigenvalue 143.1118458076   |eigenvalue - gamma_k| <= 1.00e-30
+      k=100  eigenvalue 236.5242296658   |eigenvalue - gamma_k| <= 1.00e-30
+      k=150  eigenvalue 318.8531042563   |eigenvalue - gamma_k| <= 1.00e-30
+   remaining eigenvalues: [571.353, 582.557, 592.971, 606.749, 620.667, 638.117, 656.072, 677.853, 700.612, 727.806, 756.628, 790.886, 827.72, 871.571, 919.468, 976.91, 1040.832, 1118.541, 1207.067, 1317.036, 1446.317, 1612.398, 1816.771, 2093.977, 2461.193, 3010.3, 3848.04, 5407.683, 8931.846, 27330.672]
+
+=== THEOREM lam2=48: N=N_sub=357, edge om_N=579.4318  (211s, prec 3200 bits, Legendre terms 450)
+   prolate eigenvectors enclosed rigorously: ||error||_2 <= 0.0e+00 (psi_0), 0.0e+00 (psi_4); eigenvalue isolation by Sturm count: ok
+   rigorous coefficient error bound B = 0.0e+00; max radius of normalized coefficient balls = 0.0e+00
+   all 357 eigenvalues real, positive and simple: True
+   rigorous count of zeta zeros below the edge (Turing): 326; certified by sign change of xi: 326, enclosures disjoint: True
+   eigenvalues strictly below the edge: 326
+      k= 1  eigenvalue 14.1347251417   |eigenvalue - gamma_k| <= 1.00e-30
+      k= 2  eigenvalue 21.0220396388   |eigenvalue - gamma_k| <= 1.00e-30
+      k= 5  eigenvalue 32.9350615877   |eigenvalue - gamma_k| <= 1.00e-30
+      k=10  eigenvalue 49.7738324777   |eigenvalue - gamma_k| <= 1.00e-30
+      k=20  eigenvalue 77.1448400689   |eigenvalue - gamma_k| <= 1.00e-30
+      k=50  eigenvalue 143.1118458076   |eigenvalue - gamma_k| <= 1.00e-30
+      k=100  eigenvalue 236.5242296658   |eigenvalue - gamma_k| <= 1.00e-30
+      k=150  eigenvalue 318.8531042563   |eigenvalue - gamma_k| <= 1.00e-30
+   remaining eigenvalues: [581.116, 590.749, 601.292, 613.803, 627.443, 643.531, 660.951, 681.131, 703.009, 728.171, 755.607, 787.142, 821.816, 861.832, 906.318, 958.089, 1016.466, 1085.3, 1164.378, 1259.44, 1371.458, 1509.996, 1679.295, 1897.97, 2180.686, 2573.206, 3133.331, 4028.458, 5618.51, 9390.823, 27897.8]

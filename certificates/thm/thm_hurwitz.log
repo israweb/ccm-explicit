@@ -1,0 +1,21 @@
+=== lam^2=5: zeros of F in [1,40]x[-1,1] by argument principle: 6.0000 (max arg step 0.03);  zeros of Xi there: 6
+   gamma=14.1347251417: z_lam - gamma = -7.21696e-10   predicted -R/(W Xi') = -7.21696e-10   e^-c = 2.27e-14
+   gamma=21.0220396388: z_lam - gamma = -2.52964e-8   predicted -R/(W Xi') = -2.52964e-8   e^-c = 2.27e-14
+   gamma=25.0108575801: z_lam - gamma = -1.44611e-7   predicted -R/(W Xi') = -1.44611e-7   e^-c = 2.27e-14
+   gamma=30.4248761259: z_lam - gamma = 4.8711e-6   predicted -R/(W Xi') = 4.87107e-6   e^-c = 2.27e-14
+   gamma=32.9350615877: z_lam - gamma = -4.86228e-6   predicted -R/(W Xi') = -4.86221e-6   e^-c = 2.27e-14
+   gamma=37.5861781588: z_lam - gamma = 4.59579e-5   predicted -R/(W Xi') = 4.5953e-5   e^-c = 2.27e-14
+=== lam^2=8: zeros of F in [1,40]x[-1,1] by argument principle: 6.0000 (max arg step 0.03);  zeros of Xi there: 6
+   gamma=14.1347251417: z_lam - gamma = 7.0729e-18   predicted -R/(W Xi') = 7.0729e-18   e^-c = 1.48e-22
+   gamma=21.0220396388: z_lam - gamma = -9.06827e-16   predicted -R/(W Xi') = -9.06827e-16   e^-c = 1.48e-22
+   gamma=25.0108575801: z_lam - gamma = -8.49008e-15   predicted -R/(W Xi') = -8.49008e-15   e^-c = 1.48e-22
+   gamma=30.4248761259: z_lam - gamma = 2.28915e-13   predicted -R/(W Xi') = 2.28915e-13   e^-c = 1.48e-22
+   gamma=32.9350615877: z_lam - gamma = 6.2462e-13   predicted -R/(W Xi') = 6.2462e-13   e^-c = 1.48e-22
+   gamma=37.5861781588: z_lam - gamma = 6.7821e-12   predicted -R/(W Xi') = 6.7821e-12   e^-c = 1.48e-22
+=== lam^2=13: zeros of F in [1,40]x[-1,1] by argument principle: 6.0000 (max arg step 0.03);  zeros of Xi there: 6
+   gamma=14.1347251417: z_lam - gamma = -2.39293e-30   predicted -R/(W Xi') = -2.39293e-30   e^-c = 3.36e-36
+   gamma=21.0220396388: z_lam - gamma = -5.32491e-29   predicted -R/(W Xi') = -5.32491e-29   e^-c = 3.36e-36
+   gamma=25.0108575801: z_lam - gamma = -1.2764e-27   predicted -R/(W Xi') = -1.2764e-27   e^-c = 3.36e-36
+   gamma=30.4248761259: z_lam - gamma = 8.30132e-27   predicted -R/(W Xi') = 8.30132e-27   e^-c = 3.36e-36
+   gamma=32.9350615877: z_lam - gamma = 1.55117e-26   predicted -R/(W Xi') = 1.55117e-26   e^-c = 3.36e-36
+   gamma=37.5861781588: z_lam - gamma = -1.23316e-24   predicted -R/(W Xi') = -1.23316e-24   e^-c = 3.36e-36

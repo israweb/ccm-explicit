@@ -1,0 +1,36 @@
+pd_general.py: partner Rouche theorem and matching for every prime d = 3 mod 4
+A: H = [5.736174925 +/- 4.38e-10], sigma_min = [-2.112295231 +/- 3.56e-10], B = H(1/2 - sigma_min) in [14.98458240 +/- 3.95e-9];  B <= [14.984590000000000000000000000000000 +/- 3.16e-36]: True
+A: ell_d(T) >= ell_7(T) - [14.984590000000000000000000000000000 +/- 3.16e-36] ln(d/7) for T in (600,...,1e30), d in (11, 1000003, 1e40): True
+B: 99 contiguous boxes covering lam^2 in [1040, 1e12/2pi], max ratio lam_hi^2/lam_lo^2 = 2.000000000000 (<= 2: True)
+B: d = 3: min_boxes (V - 2 lam_lo^2) = -4.3316,  min (-ln eps - 2 lam_lo^2) = 146.4458,  min horizontal margin = 2229.69
+B: d = 7: min_boxes (V - 2 lam_lo^2) = -17.4517,  min (-ln eps - 2 lam_lo^2) = 146.0221,  min horizontal margin = 2229.69
+B: shift identities for d = 1000003: V_d >= V_7 - (1/2+B) ln(d/7), eps_d >= eps_7 - (1/2) ln(d/7), Z2_h, Z3_h equal: ok on 100 boxes;  Z1_h(H): d-run lower by at most 0.468 (ball overestimate of |(d/pi)^(it/2)| on t-cells; analytically d-independent, the d = 7 value is used)
+B: shift identities for d = 100000000000000000000: V_d >= V_7 - (1/2+B) ln(d/7), eps_d >= eps_7 - (1/2) ln(d/7), Z2_h, Z3_h equal: ok on 100 boxes;  Z1_h(H): d-run lower by at most 4.158 (ball overestimate of |(d/pi)^(it/2)| on t-cells; analytically d-independent, the d = 7 value is used)
+C: phi(1/2) = [0.684853256372 +/- 2.80e-13] = sqrt3 - pi/3: True
+C: deg L_a <= a+1 for the inner approximant Y_7^(1) (a = 1..7): True
+C: tail family, d = 7, c = 1e+12: min(all margins) - 2 lam^2 = 2.41167e+10  (V = 3.42427e+11)
+C: tail family, d = 7, c = 1e+14: min(all margins) - 2 lam^2 = 2.41167e+12  (V = 3.42427e+13)
+C: tail family, d = 7, c = 1e+20: min(all margins) - 2 lam^2 = 2.41167e+18  (V = 3.42427e+19)
+D: 2 r_d M_d < L(1,chi_d) lower bound for d in (3,7,11,19,23,1000003): True;  closed-form ratio for all d >= 7 <= [0.335408 +/- 1.66e-7] < 1
+D: d = 3: L(1,chi_d) = [0.6045997881 +/- 2.20e-11]; on |s-1| <= 0.3/d: |L| >= 0.5650 > 0 (grid 48x48 + Lipschitz): True
+D: d = 7: L(1,chi_d) = [1.187410412 +/- 2.77e-10]; on |s-1| <= 0.3/d: |L| >= 1.1751 > 0 (grid 48x48 + Lipschitz): True
+D: d = 11: L(1,chi_d) = [0.9472258251 +/- 5.20e-13]; on |s-1| <= 0.3/d: |L| >= 0.9361 > 0 (grid 48x48 + Lipschitz): True
+E: beta_M = 3.5e - 3/2 = [8.0139864 +/- 4.2e-10], kappa_0 = ln(2 zeta(3/2)) + 1/9 = [1.7645182 +/- 5.61e-9], mu = ln(15/pi^2) = [0.41859043 +/- 5.97e-10]
+E: n^0 <= alpha X with alpha = [6.86422 +/- 3.51e-6];  4n_*+2 <= [55.1623 +/- 1.55e-5] X;  Lambda+mu <= [8.28762 +/- 3.13e-7] X;  6 Lambda + 7mu <= [49.7777 +/- 4.55e-5] X
+E: sufficient: lam^2 >= 8.2876 X (ln d + 12.6672 + ln X);  used: 8.29 X (ln d + 12.7 + ln X)
+E: 10(l+20)^2 > 8.29 X (l + 12.7 + ln X) on the grid l = ln 3, ln7 * 1.3^k (k < 80): True
+E: d = 3: lambda_1^2 = 4451.51: N = [4127.64 +/- 3.23e-4], ln delta_chi <= -52.0112, theta <= 3.12e-22, n_* <= 61.28, ln((4n_*+2) delta_chi) <= -46.501 < ln(0.15/d) = -2.996: True
+E: d = 7: lambda_1^2 = 4816.23: N = [4447.41 +/- 4.06e-3], ln delta_chi <= -51.1790, theta <= 7.88e-22, n_* <= 65.10, ln((4n_*+2) delta_chi) <= -45.609 < ln(0.15/d) = -3.843: True
+E: d = 11: lambda_1^2 = 5016.66: N = [4623.91 +/- 4.54e-3], ln delta_chi <= -50.8632, theta <= 1.13e-21, n_* <= 67.13, ln((4n_*+2) delta_chi) <= -45.263 < ln(0.15/d) = -4.295: True
+E: d = 19: lambda_1^2 = 5264.47: N = [4842.86 +/- 4.96e-4], ln delta_chi <= -50.5796, theta <= 1.58e-21, n_* <= 69.57, ln((4n_*+2) delta_chi) <= -44.944 < ln(0.15/d) = -4.842: True
+E: d = 23: lambda_1^2 = 5352.51: N = [4920.82 +/- 1.71e-3], ln delta_chi <= -50.5030, theta <= 1.74e-21, n_* <= 70.42, ln((4n_*+2) delta_chi) <= -44.855 < ln(0.15/d) = -5.033: True
+E: d = 1000003: lambda_1^2 = 11434.9: N = [10447.8 +/- 0.0298], ln delta_chi <= -54.9431, theta <= 4.06e-23, n_* <= 116.40, ln((4n_*+2) delta_chi) <= -48.796 < ln(0.15/d) = -15.713: True
+E: d = 1e100: lambda_1^2 = 626293: N = [6.14598e+5 +/- 0.0283], ln delta_chi <= -313.7695, theta <= 1.67e-134, n_* <= 966.86, ln((4n_*+2) delta_chi) <= -305.509 < ln(0.15/d) = -232.156: True
+E: d = 3: lambda^2 = 1e13/2pi: ln delta_chi <= -6.7397e+09  (<= -4.7e9: True)
+E: d = 7: lambda^2 = 1e13/2pi: ln delta_chi <= -6.5513e+09  (<= -4.7e9: True)
+E: d = 11: lambda^2 = 1e13/2pi: ln delta_chi <= -6.4551e+09  (<= -4.7e9: True)
+E: d = 19: lambda^2 = 1e13/2pi: ln delta_chi <= -6.3424e+09  (<= -4.7e9: True)
+E: d = 23: lambda^2 = 1e13/2pi: ln delta_chi <= -6.3039e+09  (<= -4.7e9: True)
+E: d = 1000003: lambda^2 = 1e13/2pi: ln delta_chi <= -4.7079e+09  (<= -4.7e9: True)
+E: d = 7, t = 60, lambda(t)^2 = 7.047e+14: ln delta_chi <= -2.4154e+12
+pd_general.py: all checks passed

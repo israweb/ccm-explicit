@@ -1,0 +1,8 @@
+S lam2=35: N_crit=248, N_sub=237 (0.956 edges): real 237/237, non-positive 0, complex at []  [7s]
+S lam2=37: N_crit=267, N_sub=255 (0.955 edges): real 255/255, non-positive 0, complex at []  [17s]
+S lam2=39: N_crit=285, N_sub=273 (0.958 edges): real 273/273, non-positive 0, complex at []  [28s]
+S lam2=41: N_crit=304, N_sub=291 (0.957 edges): real 291/291, non-positive 0, complex at []  [42s]
+S lam2=43: N_crit=323, N_sub=310 (0.960 edges): real 310/310, non-positive 0, complex at []  [61s]
+S lam2=45: N_crit=342, N_sub=329 (0.962 edges): real 329/329, non-positive 0, complex at []  [83s]
+S lam2=47: N_crit=361, N_sub=348 (0.964 edges): real 348/348, non-positive 0, complex at []  [110s]
+S lam2=49: N_crit=381, N_sub=367 (0.963 edges): real 367/367, non-positive 0, complex at []  [142s]

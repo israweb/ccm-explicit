@@ -1,0 +1,7 @@
+real zeros of F_lam below 0.98*edge: 58, zeta zeros there: 58; max |z_k - gamma_k| = 4.96e-01
+t = 0.5L (x = 4): operator trace +0.008484, same with zeta zeros +0.008519, primes side +0.001592; trunc tail bound ~ 0.0099
+t = 1.0L (x = 13): operator trace -0.010523, same with zeta zeros -0.010530, primes side -0.012201; trunc tail bound ~ 0.0099
+t = 1.5L (x = 47): operator trace -0.006768, same with zeta zeros -0.006821, primes side -0.007115; trunc tail bound ~ 0.0099
+t = 2.0L (x = 169): operator trace -0.009666, same with zeta zeros -0.009839, primes side -0.010083; trunc tail bound ~ 0.0099
+t = 3.0L (x = 2197): operator trace -0.001736, same with zeta zeros -0.001709, primes side -0.001813; trunc tail bound ~ 0.0099
+t = 4.0L (x = 28561): operator trace +0.004712, same with zeta zeros +0.004463, primes side +0.003729; trunc tail bound ~ 0.0099

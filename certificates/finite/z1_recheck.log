@@ -1,0 +1,6 @@
+A lam2=41: edge=514.4, N_crit=304; ws=2 (below the edge: 0); z1 = 527.4920262226785 = 1.026 edges; conf/first 2: 2   [11s]
+A lam2=46: edge=577.7, N_crit=352; ws=2 (below the edge: 0); z1 = 630.4004254389585 = 1.091 edges; conf/first 2: 2   [27s]
+A lam2=48: edge=602.2, N_crit=371; ws=3 (below the edge: 0); z1 = 653.492799169362 = 1.085 edges; conf/first 3: 3   [47s]
+A lam2=50: edge=628.0, N_crit=391; ws=3 (below the edge: 0); z1 = 650.5161668474409 = 1.036 edges; conf/first 3: 3   [68s]
+A lam2=52: edge=652.0, N_crit=410; ws=4 (below the edge: 1); z1 = 650.744066499725 = 0.998 edges; conf/first 4: 4   [94s]
+A lam2=53: edge=664.7, N_crit=420; ws=4 (below the edge: 0); z1 = 681.8825898057103 = 1.026 edges; conf/first 4: 4   [120s]

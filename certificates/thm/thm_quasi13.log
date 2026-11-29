@@ -1,0 +1,17 @@
+=== lam^2=13.0  c=81.6814  eps=0.07692  (dps 111, 19s)
+  E_0: 6.22531365565  dev=-0.0578717  -eps(n^2+n+3/2)/2=-0.0576923  bound C_K eps^1/2=7.655
+  E_2: 31.1247403872  dev=-0.291186  -eps(n^2+n+3/2)/2=-0.288462  bound C_K eps^1/2=35.54
+  E_4: 55.7090425379  dev=-0.839625  -eps(n^2+n+3/2)/2=-0.826923  bound C_K eps^1/2=63.42
+  E_6: 79.9718934719  dev=-1.70952  -eps(n^2+n+3/2)/2=-1.67308  bound C_K eps^1/2=91.3
+  n=0: ||psi-phi||=0.0019037  bound(L2.4)=0.0044669  ratio=0.426   Delta=24.842
+        |mu-1|=6.589e-27  bound 2||psi-phi||+sqrt(tau)=0.003807
+        Agmon a=1: ||e^|x| psi||^2=1.6737 <= 74.122;   |psi(lam)|=7.8071e-26 <= 358.0
+  n=4: ||psi-phi||=0.016455  bound(L2.4)=0.051333  ratio=0.321   Delta=23.423
+        |mu-1|=1.0063e-26  bound 2||psi-phi||+sqrt(tau)=0.03291
+        Agmon a=1: ||e^|x| psi||^2=5.7876 <= 1330.7;   |psi(lam)|=7.6453e-26 <= 729.2
+  n=0: 1-lambda_n=7.1909e-70  <= 3tau_k=1.37e-18;  Fuchs asympt=7.2298e-70 ratio=0.994617
+  n=4: 1-lambda_n=4.9709e-60  <= 3tau_k=7.372e-15;  Fuchs asympt=5.4925e-60 ratio=0.905046
+  h(0)=2.1269603e-60  (mu0-mu4)psi0(0)psi4(0)=2.1269603e-60
+  n=0: dln(lambda)/dc=1.4337256e-69  2Psi(1)^2/c=1.4337256e-69;  |Psi(1)|=2.4198e-34 vs Gemini26 asympt 2.4301e-34 ratio 0.99576
+  n=4: dln(lambda)/dc=9.6617754e-60  2Psi(1)^2/c=9.6617754e-60;  |Psi(1)|=1.98644e-29 vs Gemini26 asympt 2.1181e-29 ratio 0.93784
+  time 82s

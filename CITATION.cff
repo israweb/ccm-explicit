@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it as below."
+title: "Explicit zero localisation for the Fourier transform of the Connes-Consani-Moscovici kernel - reproducibility package (interval certificates and numerical checks)"
+type: software
+authors:
+  - family-names: "Segal"
+    given-names: "David"
+    email: "dsfdoar@gmail.com"
+    affiliation: "Independent researcher"
+version: "0.1.0"
+date-released: "2026-11-27"
+license: "MIT AND CC-BY-4.0"
+repository-code: "https://example.com/placeholder"
+abstract: "Scripts, logs and data reproducing the computer-assisted claims (ball-arithmetic certificates and numerical checks) of the accompanying paper."

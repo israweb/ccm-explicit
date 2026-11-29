@@ -1,0 +1,7 @@
+M n=4 rho=0.5: B(|p|=0.75,|eta|=1/5) <= 2 (cells 96064);  T <= 6.6e-17;  sum_(j<8)|c| = 5.19e-43
+      M* <= 0.407212 (coef sum),  M* <= 0.289555 (grid+Lipschitz);  grid max |theta|/rho^8 = 0.250752   [98s]
+      split: M80 <= 5.931e-44, M81 <= 1.73469, M9 <= 0.236195, 2T+low <= 1.32e-16
+      G_n(rho) <= 3.57899  (cells 594912)
+M n=4 rho=0.6: B(|p|=0.85,|eta|=1/5) <= 2 (cells 184376);  T <= 7.66e-17;  sum_(j<8)|c| = 5.95e-43
+      M* <= 0.447903 (coef sum),  M* <= 0.320857 (grid+Lipschitz);  grid max |theta|/rho^8 = 0.275817   [132s]
+      split: M80 <= 1.582e-44, M81 <= 1.73469, M9 <= 0.264646, 2T+low <= 1.53e-16

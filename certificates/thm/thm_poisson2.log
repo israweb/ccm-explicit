@@ -1,0 +1,13 @@
+s=(2.0 + 0.7j)   weight v^(-s-1): |R_G - (h0 term + J + G)| = 4.01e-09   (|R_G| = 9.627e-02)
+s=(2.0 + 0.7j)   weight v^(-s-2): |R_G - (h0 term + J + G)| = 7.81e-03   (|R_G| = 9.627e-02)
+s=(0.5 + 3.0j)   weight v^(-s-1): |R_G - (h0 term + J + G)| = 1.20e-04   (|R_G| = 1.387e-01)
+s=(0.5 + 3.0j)   weight v^(-s-2): |R_G - (h0 term + J + G)| = 1.81e-02   (|R_G| = 1.387e-01)
+s=(0.5 + 0.0j)   weight v^(-s-1): |R_G - (h0 term + J + G)| = 8.83e-03   (|R_G| = 7.933e-01)
+s=(0.5 + 0.0j)   weight v^(-s-2): |R_G - (h0 term + J + G)| = 9.10e-03   (|R_G| = 7.933e-01)
+s=(1.2 - 2.0j)   weight v^(-s-1): |R_G - (h0 term + J + G)| = 1.30e-06   (|R_G| = 1.284e-01)
+s=(1.2 - 2.0j)   weight v^(-s-2): |R_G - (h0 term + J + G)| = 1.23e-02   (|R_G| = 1.284e-01)
+s=(2.0 + 0.7j) |R_G|=9.6273e-02   residual with v^(-s-1): 4.70e-13   with v^(-s-2): 7.81e-03
+s=(0.5 + 3.0j) |R_G|=1.4518e-01   residual with v^(-s-1): 1.14e-02   with v^(-s-2): 2.96e-02
+s=(0.5 + 0.0j) |R_G|=7.3300e-01   residual with v^(-s-1): 6.91e-02   with v^(-s-2): 5.12e-02
+s=(1.2 - 2.0j) |R_G|=1.2837e-01   residual with v^(-s-1): 1.76e-10   with v^(-s-2): 1.23e-02
+s=(0.2 + 1.0j) |R_G|=4.5117e-01   residual with v^(-s-1): 1.68e-01   with v^(-s-2): 1.47e-01

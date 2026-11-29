@@ -1,0 +1,6 @@
+disc |zeta-0.1| <= 0.13 (R=0.18):  sup|theta/eps^4| <= 0.17453
+disc |zeta-0.33| <= 0.17 (R=0.22):  sup|theta/eps^4| <= 0.720941
+disc |zeta-0.58| <= 0.32 (R=0.38):  sup|theta/eps^4| <= 4.58183
+disc |zeta-0.86| <= 0.36 (R=0.42):  sup|theta/eps^4| <= 1.75541
+disc |zeta-(0.82-0.33j)| <= 0.22 (R=0.27):  sup|theta/eps^4| <= 18.3893
+M_out^(1) <= 18.3893  (all 5 discs present)
