@@ -94,7 +94,7 @@ covA0	Cover zone n=0, lam^2>=100 (full run)	900	superset	cov_run_A0.out	python3 
 covA4	Cover zone n=4, lam^2>=100 (full run)	900	superset	cov_run_A4.out	python3 cov_run.py 4 100 1.5915494309189536e+19 168.3 auto 0.35 fA4
 pt2A1	Partner cover zone, lam^2>=100 (full run)	900	superset	pt2_run_A1.log	python3 pt2_run.py 100 100000 18.39 auto 0.35 fA1
 remK	Thm 3.7 remainder constants K(c), K_R(c) (ball arithmetic)	5	exact	rev_KB_arb.log	python3 rev_KB_arb.py
-trEstar	Thm 7.15 E* <= 0.031280 and Tab. 5 constants A=B (ball arithmetic)	2	subset	tr_cert.log	python3 tr_cert.py 0.03128
+trEstar	Thm 7.17 E* <= 0.031280 and Tab. 5 constants A=B (ball arithmetic)	2	subset	tr_cert.log	python3 tr_cert.py 0.03128
 trEF	Rem 6.7 single-operator constant E_F <= 0.0163 (ball arithmetic)	5	contains	E_F: certified sup_(t in [0,60]) <= 0.016250||<= [0.013915389 +/- 2.57e-10]	python3 tr_cert_F.py
 partV	Thm 7.8 / Rem 7.9 partner vertical margin closed forms (from stored box logs)	2	exact	rev_partner_V.log	python3 rev_partner_V.py
 # ---- rows added in the round-2 revision: every script cited by the paper (src/...) that had no row; est_s '?' = not yet measured (see certificates/RERUN_REPORT.md)

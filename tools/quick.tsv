@@ -17,7 +17,7 @@ covsum	Cover zone summary table (from stored cov_run pickles)	2	golden	cov_summa
 r12sum	R1/R2 summary table (from stored r12_run pickles)	2	golden	r12_summary.golden	python3 r12_summary.py
 pt2sum	Partner (pt2) summary table	2	golden	pt2_summary.golden	python3 pt2_summary.py
 remK	Thm 3.7 remainder constants K(c), K_R(c) (ball arithmetic)	5	exact	rev_KB_arb.log	python3 rev_KB_arb.py
-trEstar	Thm 7.15 E* <= 0.031280 and Tab. 5 constants A=B (ball arithmetic)	2	subset	tr_cert.log	python3 tr_cert.py 0.03128
+trEstar	Thm 7.17 E* <= 0.031280 and Tab. 5 constants A=B (ball arithmetic)	2	subset	tr_cert.log	python3 tr_cert.py 0.03128
 trEF	Rem 6.7 single-operator constant E_F <= 0.0163 (ball arithmetic)	5	contains	E_F: certified sup_(t in [0,60]) <= 0.016250||<= [0.013915389 +/- 2.57e-10]	python3 tr_cert_F.py
 partV	Thm 7.8 / Rem 7.9 partner vertical margin closed forms (from stored box logs)	2	exact	rev_partner_V.log	python3 rev_partner_V.py
 hlam	h_lambda(lambda)>0 for lambda^2>=23.88 (Sec. 2.5, positivity of h_lambda at the edge)	5	exact	hlam_sign.log	python3 hlam_sign.py .

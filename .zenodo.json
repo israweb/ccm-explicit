@@ -1,0 +1,8 @@
+{
+  "title": "Code, data and interval-arithmetic certificates for \"Explicit zero localisation for the Fourier transform of the Connes-Consani-Moscovici kernel\"",
+  "upload_type": "software",
+  "creators": [{"name": "Segal, David", "affiliation": "Independent researcher"}],
+  "description": "Reproducibility package (scripts, logs, data, ball-arithmetic certificates with python-flint/Arb) for the paper by David Segal. All 147 certificate rows re-run and matched (certificates/RERUN_REPORT.md).",
+  "license": "MIT",
+  "keywords": ["Riemann zeta function", "prolate spheroidal functions", "Connes-Consani-Moscovici", "Rouché theorem", "interval arithmetic", "Arb"]
+}

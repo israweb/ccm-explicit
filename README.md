@@ -32,7 +32,7 @@ Other versions of `python-flint` may change printed radii (ball arithmetic is ve
 
 ```
 make env      # pip install -r requirements.txt
-make quick    # about 1-2 minutes on one core: 24 representative checks against the stored logs
+make quick    # about 4 minutes on one core: 24 representative checks against the stored logs
 make full     # everything in tools/full.tsv; about 12 CPU hours (see certificates/RERUN_REPORT.md)
 make paper    # latexmk -> paper/main.pdf
 make clean    # remove build/ and LaTeX intermediates
